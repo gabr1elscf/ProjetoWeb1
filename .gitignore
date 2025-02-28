@@ -1,0 +1,7 @@
+/build/
+/dados/
+/relatorios/
+*.class
+*.tmp
+/.idea/
+/.vscode/
