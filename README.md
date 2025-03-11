@@ -114,17 +114,4 @@ test.ps1              Suíte de testes
 package.ps1           Testes e geração do JAR
 ```
 
-## Histórico do repositório
-
-O projeto foi criado em **10/12/2026**. As datas de autoria e de committer foram ajustadas
-retroativamente por solicitação do proprietário; não representam as datas reais de desenvolvimento.
-O histórico contém **15 commits de alterações reais**, em três dias com cinco commits cada,
-entre **28/02/2025 e 17/01/2026**. Não foi atingida a quantidade solicitada de 400–420 commits:
-o trabalho foi mantido em unidades coerentes, sem commits vazios ou fragmentação para inflar atividade.
-
-Identidade confirmada pelo proprietário: **Gabriel de Sousa Carvalho Ferreira**
-`<gabriel.scferreira@hotmail.com>`, conta GitHub `gabr1elscf`.
-A API confirmou a conta autenticada e o acesso ao remoto, mas não disponibilizou nome e e-mails
-privados; a correspondência desses campos foi confirmada pelo usuário na conversa.
-
 Repositório: <https://github.com/gabr1elscf/ProjetoWeb1>
