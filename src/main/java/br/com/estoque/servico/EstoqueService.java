@@ -1,0 +1,142 @@
+package br.com.estoque.servico;
+
+import br.com.estoque.modelo.*;
+import br.com.estoque.persistencia.Repositorio;
+import br.com.estoque.persistencia.Repositorio.Estado;
+import java.io.IOException;
+import java.math.BigDecimal;
+import java.text.Normalizer;
+import java.time.*;
+import java.util.*;
+
+/** Só publica o novo estado em memória após salvar com sucesso. */
+public final class EstoqueService {
+    private final Repositorio repositorio;
+    private final Clock relogio;
+    private Estado estado;
+
+    public EstoqueService(Repositorio repositorio) throws IOException {
+        this(repositorio, Clock.systemUTC());
+    }
+
+    public EstoqueService(Repositorio repositorio, Clock relogio) throws IOException {
+        this.repositorio = Objects.requireNonNull(repositorio);
+        this.relogio = Objects.requireNonNull(relogio);
+        estado = repositorio.carregar();
+    }
+
+    public List<Categoria> categorias() { return estado.categorias(); }
+    public List<Produto> produtos() { return estado.produtos(); }
+    public List<Movimentacao> historico() { return estado.movimentos(); }
+
+    private void confirmar(Estado novo) throws IOException {
+        repositorio.salvar(novo);
+        estado = novo;
+    }
+
+    private static String normalizar(String texto) {
+        return Normalizer.normalize(texto.strip(), Normalizer.Form.NFD)
+                .replaceAll("\\p{M}", "").toLowerCase(Locale.ROOT);
+    }
+
+    public Categoria categoria(long id) {
+        return categorias().stream().filter(c -> c.id() == id).findFirst()
+                .orElseThrow(() -> new IllegalArgumentException("Categoria não encontrada."));
+    }
+
+    public Produto produto(long id) {
+        return produtos().stream().filter(p -> p.id() == id).findFirst()
+                .orElseThrow(() -> new IllegalArgumentException("Produto não encontrado."));
+    }
+
+    public Categoria salvarCategoria(Long id, String nome) throws IOException {
+        nome = Categoria.validarNome(nome);
+        if (id != null) categoria(id);
+        String chave = normalizar(nome);
+        if (categorias().stream().anyMatch(c -> !Objects.equals(c.id(), id) && normalizar(c.nome()).equals(chave))) {
+            throw new IllegalArgumentException("Já existe uma categoria com esse nome.");
+        }
+        var nova = new Categoria(id == null ? estado.proximaCategoria() : id, nome);
+        var lista = new ArrayList<>(categorias());
+        lista.removeIf(c -> c.id() == nova.id());
+        lista.add(nova);
+        lista.sort(Comparator.comparingLong(Categoria::id));
+        confirmar(new Estado(lista, produtos(), historico(),
+                id == null ? Math.incrementExact(estado.proximaCategoria()) : estado.proximaCategoria(),
+                estado.proximoProduto(), estado.proximoMovimento()));
+        return nova;
+    }
+
+    public void excluirCategoria(long id) throws IOException {
+        categoria(id);
+        if (produtos().stream().anyMatch(p -> p.categoriaId() == id)) {
+            throw new IllegalArgumentException("A categoria possui produtos vinculados.");
+        }
+        confirmar(new Estado(categorias().stream().filter(c -> c.id() != id).toList(), produtos(), historico(),
+                estado.proximaCategoria(), estado.proximoProduto(), estado.proximoMovimento()));
+    }
+
+    public Produto salvarProduto(Long id, String nome, long categoriaId, BigDecimal preco, int minimo) throws IOException {
+        categoria(categoriaId);
+        int saldo = id == null ? 0 : produto(id).quantidade();
+        var novo = new Produto(id == null ? estado.proximoProduto() : id, nome, categoriaId, preco, saldo, minimo);
+        var lista = new ArrayList<>(produtos());
+        lista.removeIf(p -> p.id() == novo.id());
+        lista.add(novo);
+        lista.sort(Comparator.comparingLong(Produto::id));
+        confirmar(new Estado(categorias(), lista, historico(), estado.proximaCategoria(),
+                id == null ? Math.incrementExact(estado.proximoProduto()) : estado.proximoProduto(), estado.proximoMovimento()));
+        return novo;
+    }
+
+    public void excluirProduto(long id) throws IOException {
+        if (produto(id).quantidade() != 0) {
+            throw new IllegalArgumentException("Registre a saída do saldo antes de excluir o produto.");
+        }
+        confirmar(new Estado(categorias(), produtos().stream().filter(p -> p.id() != id).toList(), historico(),
+                estado.proximaCategoria(), estado.proximoProduto(), estado.proximoMovimento()));
+    }
+
+    public Movimentacao movimentar(long id, Movimentacao.Tipo tipo, int quantidade, String motivo) throws IOException {
+        var produto = produto(id);
+        if (tipo == null || quantidade <= 0) throw new IllegalArgumentException("Informe tipo e quantidade positiva.");
+        if (tipo == Movimentacao.Tipo.SAIDA && quantidade > produto.quantidade()) {
+            throw new IllegalArgumentException("Saldo insuficiente para essa saída.");
+        }
+        int saldo;
+        try {
+            saldo = tipo == Movimentacao.Tipo.ENTRADA ? Math.addExact(produto.quantidade(), quantidade)
+                    : produto.quantidade() - quantidade;
+        } catch (ArithmeticException e) { throw new IllegalArgumentException("Quantidade excede o limite suportado."); }
+        var movimento = new Movimentacao(estado.proximoMovimento(), id, produto.nome(), tipo,
+                quantidade, saldo, relogio.instant(), motivo);
+        var movimentos = new ArrayList<>(historico());
+        movimentos.add(movimento);
+        var produtos = produtos().stream().map(p -> p.id() == id ? p.comQuantidade(saldo) : p).toList();
+        confirmar(new Estado(categorias(), produtos, movimentos, estado.proximaCategoria(),
+                estado.proximoProduto(), Math.incrementExact(estado.proximoMovimento())));
+        return movimento;
+    }
+
+    public List<Produto> consultar(String termo, Long categoriaId, boolean apenasBaixos) {
+        String chave = normalizar(Objects.requireNonNull(termo));
+        if (categoriaId != null) categoria(categoriaId);
+        return produtos().stream()
+                .filter(p -> normalizar(p.nome()).contains(chave) || Long.toString(p.id()).equals(chave))
+                .filter(p -> categoriaId == null || p.categoriaId() == categoriaId)
+                .filter(p -> !apenasBaixos || p.estoqueBaixo()).toList();
+    }
+
+    public List<Movimentacao> consultarMovimentos(Long produtoId, LocalDate inicio, LocalDate fim, ZoneId zona) {
+        if (inicio != null && fim != null && inicio.isAfter(fim)) {
+            throw new IllegalArgumentException("A data inicial deve ser anterior ou igual à final.");
+        }
+        return historico().stream().filter(m -> produtoId == null || m.produtoId() == produtoId)
+                .filter(m -> inicio == null || !m.instante().atZone(zona).toLocalDate().isBefore(inicio))
+                .filter(m -> fim == null || !m.instante().atZone(zona).toLocalDate().isAfter(fim)).toList();
+    }
+
+    public BigDecimal valorTotal() {
+        return produtos().stream().map(Produto::valorEmEstoque).reduce(new BigDecimal("0.00"), BigDecimal::add);
+    }
+}
