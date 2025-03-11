@@ -3,6 +3,7 @@ package br.com.estoque.ui;
 import br.com.estoque.modelo.*;
 import br.com.estoque.relatorio.Relatorios;
 import br.com.estoque.servico.EstoqueService;
+import br.com.estoque.consulta.Consultas;
 import java.io.*;
 import java.math.BigDecimal;
 import java.nio.file.*;
@@ -49,6 +50,7 @@ public final class Console {
                         9 Entrada de mercadoria 10 Saída de mercadoria
                         11 Alertas de estoque   12 Histórico         13 Resumo do estoque
                         14 Relatório de produtos (CSV)   15 Relatório de movimentações (CSV)
+                        16 Consultas avançadas
                         0 Sair""");
                 String opcao = ler("Opção");
                 try {
@@ -83,6 +85,7 @@ public final class Console {
                             Relatorios.movimentos(destino, lista, ZONA);
                             saida.println("Relatório salvo em " + destino.toAbsolutePath());
                         }
+                        case "16" -> consultaAvancada();
                         default -> saida.println("Opção inválida. Escolha um número do menu.");
                     }
                 } catch (NumberFormatException e) {
@@ -99,6 +102,17 @@ public final class Console {
     }
 
     private void sucesso() { saida.println("Operação realizada e salva."); }
+
+    private void consultaAvancada() {
+        var consultas = new Consultas(estoque);
+        consultas.catalogo().forEach(c -> saida.println(c.nome() + " | " + c.descricao()));
+        String nome = ler("Nome da consulta (vazio para voltar)");
+        if (nome.isEmpty()) return;
+        var consulta = consultas.descricao(nome);
+        String[] argumentos = new String[consulta.campos().length];
+        for (int i = 0; i < argumentos.length; i++) argumentos[i] = ler(consulta.campos()[i]);
+        consultas.executar(nome, argumentos).exibir(saida);
+    }
 
     private void listarCategorias() {
         if (estoque.categorias().isEmpty()) saida.println("Nenhuma categoria cadastrada.");

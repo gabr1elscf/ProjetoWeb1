@@ -1,0 +1,31 @@
+package br.com.estoque.consulta;
+
+import java.util.*;
+import java.io.PrintStream;
+
+/** Resultado uniforme de consultas, apropriado para terminal e exportação. */
+public record Tabela(List<String> colunas, List<List<String>> linhas) {
+    public Tabela {
+        colunas = List.copyOf(colunas);
+        if (colunas.isEmpty()) throw new IllegalArgumentException("Informe as colunas.");
+        linhas = linhas.stream().map(List::copyOf).toList();
+        for (var linha : linhas) {
+            if (linha.size() != colunas.size()) throw new IllegalArgumentException("Linha com colunas incompatíveis.");
+        }
+    }
+
+    public static Tabela criar(String[] colunas, Collection<? extends List<?>> linhas) {
+        return new Tabela(List.of(colunas), linhas.stream()
+                .map(l -> l.stream().map(String::valueOf).toList()).toList());
+    }
+
+    public static Tabela valor(String coluna, Object valor) {
+        return criar(new String[]{coluna}, List.of(List.of(valor)));
+    }
+
+    public void exibir(PrintStream saida) {
+        saida.println(String.join(" | ", colunas));
+        linhas.forEach(l -> saida.println(String.join(" | ", l)));
+        saida.println(linhas.size() + " registro(s).");
+    }
+}
