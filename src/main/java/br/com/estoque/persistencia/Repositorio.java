@@ -69,6 +69,7 @@ public final class Repositorio implements AutoCloseable {
     }
 
     public Estado carregar() throws IOException {
+        verificarAberto();
         if (!Files.exists(arquivo)) return Estado.vazio();
         if (Files.size(arquivo) > 64L * 1024 * 1024) throw new IOException("Arquivo excede o limite de 64 MiB.");
         try (var in = new DataInputStream(new BufferedInputStream(Files.newInputStream(arquivo)))) {
@@ -101,6 +102,7 @@ public final class Repositorio implements AutoCloseable {
     }
 
     public void salvar(Estado estado) throws IOException {
+        verificarAberto();
         if (estado.categorias().size() > LIMITE || estado.produtos().size() > LIMITE || estado.movimentos().size() > LIMITE) {
             throw new IOException("Limite de registros atingido.");
         }
@@ -131,7 +133,11 @@ public final class Repositorio implements AutoCloseable {
         } finally { Files.deleteIfExists(temporario); }
     }
 
+    private void verificarAberto() throws IOException {
+        if (!trava.isValid()) throw new IOException("O repositório já foi fechado.");
+    }
+
     @Override public void close() throws IOException {
-        try { trava.release(); } finally { canal.close(); }
+        try { if (trava.isValid()) trava.release(); } finally { canal.close(); }
     }
 }
