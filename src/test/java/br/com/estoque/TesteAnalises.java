@@ -15,6 +15,7 @@ public final class TesteAnalises {
             verificar(ids(q.executar("produtos-sem-estoque")).equals(List.of("2", "4")),
                     "Rupturas incluem produto nunca recebido e produto esgotado");
             verificar(ids(q.executar("produtos-com-saldo")).equals(List.of("1","3","5","6","7")), "Saldo positivo exclui as duas rupturas");
+            verificar(ids(q.executar("produtos-abaixo-minimo")).equals(List.of("1","2")), "Abaixo do mínimo exclui igualdade e mínimo zero");
         }
         System.out.println("OK: cenários de análise do estoque.");
     }
