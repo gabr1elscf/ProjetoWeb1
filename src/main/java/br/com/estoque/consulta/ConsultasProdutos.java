@@ -13,4 +13,10 @@ public final class ConsultasProdutos extends BaseConsultas {
     public Tabela qProdutosComSaldo(String[] args) {
         return produtos(estoque.produtos().stream().filter(p -> p.quantidade() > 0).toList());
     }
+
+    @Consulta(nome="produtos-abaixo-minimo", descricao="Separa os produtos abaixo do estoque mínimo")
+    public Tabela qProdutosAbaixoMinimo(String[] args) {
+        return produtos(estoque.produtos().stream().filter(p -> p.quantidade() < p.estoqueMinimo()).toList());
+    }
+
 }
