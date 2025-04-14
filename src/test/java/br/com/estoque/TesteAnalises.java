@@ -1,0 +1,20 @@
+package br.com.estoque;
+
+import static br.com.estoque.TesteBase.*;
+import java.util.*;
+
+public final class TesteAnalises {
+    static List<String> ids(br.com.estoque.consulta.Tabela tabela) {
+        return tabela.linhas().stream().map(l -> l.get(0)).toList();
+    }
+
+    public static void main(String[] args) throws Exception {
+        try (var c = new CenarioConsultas()) {
+            var q = c.consultas;
+            var s = c.estoque;
+            verificar(ids(q.executar("produtos-sem-estoque")).equals(List.of("2", "4")),
+                    "Rupturas incluem produto nunca recebido e produto esgotado");
+        }
+        System.out.println("OK: cenários de análise do estoque.");
+    }
+}
