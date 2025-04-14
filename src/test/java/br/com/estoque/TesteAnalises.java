@@ -17,6 +17,7 @@ public final class TesteAnalises {
             verificar(ids(q.executar("produtos-com-saldo")).equals(List.of("1","3","5","6","7")), "Saldo positivo exclui as duas rupturas");
             verificar(ids(q.executar("produtos-abaixo-minimo")).equals(List.of("1","2")), "Abaixo do mínimo exclui igualdade e mínimo zero");
             verificar(ids(q.executar("produtos-no-minimo")).equals(List.of("4","6")), "Igualdade inclui mínimo zero e saldo positivo");
+            verificar(ids(q.executar("produtos-sem-preco")).equals(List.of("6")), "Produto gratuito deve aparecer mesmo com saldo");
         }
         System.out.println("OK: cenários de análise do estoque.");
     }
