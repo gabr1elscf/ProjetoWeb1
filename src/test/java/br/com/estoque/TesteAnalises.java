@@ -14,6 +14,7 @@ public final class TesteAnalises {
             var s = c.estoque;
             verificar(ids(q.executar("produtos-sem-estoque")).equals(List.of("2", "4")),
                     "Rupturas incluem produto nunca recebido e produto esgotado");
+            verificar(ids(q.executar("produtos-com-saldo")).equals(List.of("1","3","5","6","7")), "Saldo positivo exclui as duas rupturas");
         }
         System.out.println("OK: cenários de análise do estoque.");
     }
