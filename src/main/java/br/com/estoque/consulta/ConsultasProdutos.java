@@ -31,4 +31,10 @@ public final class ConsultasProdutos extends BaseConsultas {
         return produtos(estoque.produtos().stream().filter(p -> p.preco().signum() == 0).toList());
     }
 
+
+    @Consulta(nome="produtos-sem-minimo", descricao="Lista produtos sem política de estoque mínimo")
+    public Tabela qProdutosSemMinimo(String[] args) {
+        return produtos(estoque.produtos().stream().filter(p -> p.estoqueMinimo() == 0).toList());
+    }
+
 }
