@@ -25,4 +25,10 @@ public final class ConsultasProdutos extends BaseConsultas {
         return produtos(estoque.produtos().stream().filter(p -> p.quantidade() == p.estoqueMinimo()).toList());
     }
 
+
+    @Consulta(nome="produtos-sem-preco", descricao="Identifica produtos cadastrados com preço zero")
+    public Tabela qProdutosSemPreco(String[] args) {
+        return produtos(estoque.produtos().stream().filter(p -> p.preco().signum() == 0).toList());
+    }
+
 }
