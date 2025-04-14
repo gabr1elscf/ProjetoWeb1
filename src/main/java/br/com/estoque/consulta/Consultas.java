@@ -6,28 +6,32 @@ import java.lang.reflect.*;
 import java.util.*;
 
 /** Catálogo de consultas; cada entrada declara os argumentos necessários. */
-public final class Consultas {
-    private final EstoqueService estoque;
-    private final Map<String, Method> metodos = new TreeMap<>();
+public final class Consultas extends BaseConsultas {
+    private record Operacao(Object alvo, Method metodo) { }
+    private final Map<String, Operacao> metodos = new TreeMap<>();
 
     public Consultas(EstoqueService estoque) {
-        this.estoque = Objects.requireNonNull(estoque);
-        for (var metodo : getClass().getDeclaredMethods()) {
+        super(estoque);
+        registrar(this);
+    }
+
+    private void registrar(Object modulo) {
+        for (var metodo : modulo.getClass().getDeclaredMethods()) {
             var consulta = metodo.getAnnotation(Consulta.class);
-            if (consulta != null && metodos.put(consulta.nome(), metodo) != null) {
+            if (consulta != null && metodos.put(consulta.nome(), new Operacao(modulo, metodo)) != null) {
                 throw new IllegalStateException("Consulta duplicada: " + consulta.nome());
             }
         }
     }
 
     public List<Consulta> catalogo() {
-        return metodos.values().stream().map(m -> m.getAnnotation(Consulta.class)).toList();
+        return metodos.values().stream().map(m -> m.metodo().getAnnotation(Consulta.class)).toList();
     }
 
     public Consulta descricao(String nome) {
-        Method metodo = metodos.get(nome);
-        if (metodo == null) throw new IllegalArgumentException("Consulta desconhecida: " + nome);
-        return metodo.getAnnotation(Consulta.class);
+        Operacao operacao = metodos.get(nome);
+        if (operacao == null) throw new IllegalArgumentException("Consulta desconhecida: " + nome);
+        return operacao.metodo().getAnnotation(Consulta.class);
     }
 
     public Tabela executar(String nome, String... argumentos) {
@@ -35,18 +39,12 @@ public final class Consultas {
         if (argumentos.length != consulta.campos().length) {
             throw new IllegalArgumentException("Quantidade incorreta de argumentos para " + nome);
         }
-        try { return (Tabela) metodos.get(nome).invoke(this, (Object) argumentos); }
+        try { return (Tabela) metodos.get(nome).metodo().invoke(metodos.get(nome).alvo(), (Object) argumentos); }
         catch (IllegalAccessException e) { throw new IllegalStateException(e); }
         catch (InvocationTargetException e) {
             if (e.getCause() instanceof RuntimeException causa) throw causa;
             throw new IllegalStateException(e.getCause());
         }
-    }
-
-    private Tabela produtos(List<Produto> produtos) {
-        return Tabela.criar(new String[]{"Código", "Produto", "Categoria", "Preço", "Saldo", "Mínimo", "Valor"},
-                produtos.stream().map(p -> List.of(p.id(), p.nome(), estoque.categoria(p.categoriaId()).nome(),
-                        p.preco(), p.quantidade(), p.estoqueMinimo(), p.valorEmEstoque())).toList());
     }
 
     @Consulta(nome="produtos-sem-estoque", descricao="Lista os produtos sem unidades disponíveis")
