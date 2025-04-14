@@ -1,0 +1,16 @@
+package br.com.estoque.consulta;
+
+import br.com.estoque.modelo.*;
+import br.com.estoque.servico.EstoqueService;
+import java.math.*;
+import java.time.*;
+import java.util.*;
+import java.util.stream.Collectors;
+
+public final class ConsultasProdutos extends BaseConsultas {
+    public ConsultasProdutos(EstoqueService estoque) { super(estoque); }
+    @Consulta(nome="produtos-com-saldo", descricao="Consulta os produtos com unidades em estoque")
+    public Tabela qProdutosComSaldo(String[] args) {
+        return produtos(estoque.produtos().stream().filter(p -> p.quantidade() > 0).toList());
+    }
+}

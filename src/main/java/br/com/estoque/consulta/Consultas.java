@@ -13,6 +13,7 @@ public final class Consultas extends BaseConsultas {
     public Consultas(EstoqueService estoque) {
         super(estoque);
         registrar(this);
+        registrar(new ConsultasProdutos(estoque));
     }
 
     private void registrar(Object modulo) {
