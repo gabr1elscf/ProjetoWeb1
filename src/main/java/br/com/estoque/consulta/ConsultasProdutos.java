@@ -19,4 +19,10 @@ public final class ConsultasProdutos extends BaseConsultas {
         return produtos(estoque.produtos().stream().filter(p -> p.quantidade() < p.estoqueMinimo()).toList());
     }
 
+
+    @Consulta(nome="produtos-no-minimo", descricao="Localiza produtos exatamente no limite mínimo")
+    public Tabela qProdutosNoMinimo(String[] args) {
+        return produtos(estoque.produtos().stream().filter(p -> p.quantidade() == p.estoqueMinimo()).toList());
+    }
+
 }
