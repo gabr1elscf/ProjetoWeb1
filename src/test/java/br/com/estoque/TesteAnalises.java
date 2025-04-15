@@ -21,6 +21,8 @@ public final class TesteAnalises {
             verificar(ids(q.executar("produtos-sem-minimo")).equals(List.of("4")), "Detecta cadastro sem estoque de segurança");
             verificar(ids(q.executar("produtos-faixa-preco","5,00","12.50")).equals(List.of("1","5","7")), "Faixa inclui limites e aceita vírgula");
             rejeitar(IllegalArgumentException.class, () -> q.executar("produtos-faixa-preco","20","10"));
+            verificar(ids(q.executar("produtos-faixa-saldo","0","3")).equals(List.of("2","4","6")), "Intervalo contempla os dois extremos");
+            rejeitar(IllegalArgumentException.class, () -> q.executar("produtos-faixa-saldo","-1","2"));
         }
         System.out.println("OK: cenários de análise do estoque.");
     }
