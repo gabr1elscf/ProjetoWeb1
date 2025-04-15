@@ -74,4 +74,11 @@ public final class ConsultasProdutos extends BaseConsultas {
         return produtos(estoque.produtos().stream().filter(p -> !ids.contains(p.id())).toList());
     }
 
+
+    @Consulta(nome="produtos-acima-valor", descricao="Seleciona produtos com capital imobilizado acima do valor informado", campos={"Valor mínimo exclusivo"})
+    public Tabela qProdutosAcimaValor(String[] args) {
+        var valor = dinheiro(args[0]);
+        return produtos(estoque.produtos().stream().filter(p -> p.valorEmEstoque().compareTo(valor) > 0).toList());
+    }
+
 }
