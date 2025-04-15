@@ -23,6 +23,9 @@ public final class TesteAnalises {
             rejeitar(IllegalArgumentException.class, () -> q.executar("produtos-faixa-preco","20","10"));
             verificar(ids(q.executar("produtos-faixa-saldo","0","3")).equals(List.of("2","4","6")), "Intervalo contempla os dois extremos");
             rejeitar(IllegalArgumentException.class, () -> q.executar("produtos-faixa-saldo","-1","2"));
+            verificar(ids(q.executar("produtos-categoria","1")).equals(List.of("1","2","7")), "Produtos permanecem agrupados após movimentar");
+            verificar(q.executar("produtos-categoria","3").linhas().isEmpty(), "Categoria vazia é consulta válida");
+            rejeitar(IllegalArgumentException.class, () -> q.executar("produtos-categoria","999"));
         }
         System.out.println("OK: cenários de análise do estoque.");
     }
