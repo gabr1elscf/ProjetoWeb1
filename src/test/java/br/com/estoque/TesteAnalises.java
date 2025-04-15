@@ -26,6 +26,7 @@ public final class TesteAnalises {
             verificar(ids(q.executar("produtos-categoria","1")).equals(List.of("1","2","7")), "Produtos permanecem agrupados após movimentar");
             verificar(q.executar("produtos-categoria","3").linhas().isEmpty(), "Categoria vazia é consulta válida");
             rejeitar(IllegalArgumentException.class, () -> q.executar("produtos-categoria","999"));
+            verificar(ids(q.executar("produtos-sem-movimentacao")).equals(List.of("2")), "Produto esgotado tem histórico e não deve aparecer");
         }
         System.out.println("OK: cenários de análise do estoque.");
     }
