@@ -27,6 +27,7 @@ public final class TesteAnalises {
             verificar(q.executar("produtos-categoria","3").linhas().isEmpty(), "Categoria vazia é consulta válida");
             rejeitar(IllegalArgumentException.class, () -> q.executar("produtos-categoria","999"));
             verificar(ids(q.executar("produtos-sem-movimentacao")).equals(List.of("2")), "Produto esgotado tem histórico e não deve aparecer");
+            verificar(ids(q.executar("produtos-sem-saidas")).equals(List.of("2","5","6","7")), "Ausência de saída inclui produto sem histórico");
         }
         System.out.println("OK: cenários de análise do estoque.");
     }
