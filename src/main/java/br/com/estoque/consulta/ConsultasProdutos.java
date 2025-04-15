@@ -53,4 +53,11 @@ public final class ConsultasProdutos extends BaseConsultas {
         return produtos(estoque.produtos().stream().filter(p -> p.quantidade() >= min && p.quantidade() <= max).toList());
     }
 
+
+    @Consulta(nome="produtos-categoria", descricao="Consulta todos os produtos de uma categoria", campos={"Código da categoria"})
+    public Tabela qProdutosCategoria(String[] args) {
+        long id = Long.parseLong(args[0]); estoque.categoria(id);
+        return produtos(estoque.produtos().stream().filter(p -> p.categoriaId() == id).toList());
+    }
+
 }
