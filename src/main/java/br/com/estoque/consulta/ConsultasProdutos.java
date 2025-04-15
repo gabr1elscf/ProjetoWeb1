@@ -37,4 +37,12 @@ public final class ConsultasProdutos extends BaseConsultas {
         return produtos(estoque.produtos().stream().filter(p -> p.estoqueMinimo() == 0).toList());
     }
 
+
+    @Consulta(nome="produtos-faixa-preco", descricao="Filtra os produtos por faixa inclusiva de preço", campos={"Preço mínimo","Preço máximo"})
+    public Tabela qProdutosFaixaPreco(String[] args) {
+        var min = dinheiro(args[0]); var max = dinheiro(args[1]);
+        if (min.compareTo(max) > 0) throw new IllegalArgumentException("Faixa de preço invertida.");
+        return produtos(estoque.produtos().stream().filter(p -> p.preco().compareTo(min) >= 0 && p.preco().compareTo(max) <= 0).toList());
+    }
+
 }
