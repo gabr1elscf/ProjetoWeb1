@@ -67,4 +67,11 @@ public final class ConsultasProdutos extends BaseConsultas {
         return produtos(estoque.produtos().stream().filter(p -> !ids.contains(p.id())).toList());
     }
 
+
+    @Consulta(nome="produtos-sem-saidas", descricao="Identifica produtos que ainda não tiveram saídas")
+    public Tabela qProdutosSemSaidas(String[] args) {
+        var ids = estoque.historico().stream().filter(m -> m.tipo() == Movimentacao.Tipo.SAIDA).map(Movimentacao::produtoId).collect(Collectors.toSet());
+        return produtos(estoque.produtos().stream().filter(p -> !ids.contains(p.id())).toList());
+    }
+
 }
