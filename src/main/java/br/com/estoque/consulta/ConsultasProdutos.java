@@ -45,4 +45,12 @@ public final class ConsultasProdutos extends BaseConsultas {
         return produtos(estoque.produtos().stream().filter(p -> p.preco().compareTo(min) >= 0 && p.preco().compareTo(max) <= 0).toList());
     }
 
+
+    @Consulta(nome="produtos-faixa-saldo", descricao="Consulta produtos por intervalo inclusivo de quantidade", campos={"Quantidade mínima","Quantidade máxima"})
+    public Tabela qProdutosFaixaSaldo(String[] args) {
+        int min = Integer.parseInt(args[0]), max = Integer.parseInt(args[1]);
+        if (min < 0 || max < min) throw new IllegalArgumentException("Faixa de quantidade inválida.");
+        return produtos(estoque.produtos().stream().filter(p -> p.quantidade() >= min && p.quantidade() <= max).toList());
+    }
+
 }
