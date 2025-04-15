@@ -60,4 +60,11 @@ public final class ConsultasProdutos extends BaseConsultas {
         return produtos(estoque.produtos().stream().filter(p -> p.categoriaId() == id).toList());
     }
 
+
+    @Consulta(nome="produtos-sem-movimentacao", descricao="Encontra produtos sem qualquer movimentação")
+    public Tabela qProdutosSemMovimentacao(String[] args) {
+        var ids = estoque.historico().stream().map(Movimentacao::produtoId).collect(Collectors.toSet());
+        return produtos(estoque.produtos().stream().filter(p -> !ids.contains(p.id())).toList());
+    }
+
 }
