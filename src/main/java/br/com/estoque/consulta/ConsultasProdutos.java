@@ -108,4 +108,11 @@ public final class ConsultasProdutos extends BaseConsultas {
         return produtos(estoque.produtos().stream().sorted(Comparator.comparing(Produto::valorEmEstoque).reversed().thenComparingLong(Produto::id)).limit(n).toList());
     }
 
+
+    @Consulta(nome="produtos-maior-deficit", descricao="Prioriza produtos pela quantidade faltante até o mínimo", campos={"Quantidade de resultados"})
+    public Tabela qProdutosMaiorDeficit(String[] args) {
+        int n = limite(args[0]);
+        return produtos(estoque.produtos().stream().filter(p -> p.quantidade() < p.estoqueMinimo()).sorted(Comparator.comparingInt((Produto p) -> p.estoqueMinimo() - p.quantidade()).reversed().thenComparingLong(Produto::id)).limit(n).toList());
+    }
+
 }
