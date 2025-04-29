@@ -31,6 +31,8 @@ public final class TesteAnalises {
             verificar(ids(q.executar("produtos-acima-valor","100")).equals(List.of("3","5")), "Capital usa preço multiplicado por saldo e limite exclusivo");
             verificar(ids(q.executar("produtos-excesso","2")).equals(List.of("3","5","7")), "Excesso ignora política indefinida e compara com múltiplo");
             rejeitar(IllegalArgumentException.class, () -> q.executar("produtos-excesso","0"));
+            verificar(ids(q.executar("produtos-ordenados","saldo")).equals(List.of("2","4","6","7","1","3","5")), "Empates de saldo são resolvidos pelo código");
+            rejeitar(IllegalArgumentException.class, () -> q.executar("produtos-ordenados","invalido"));
         }
         System.out.println("OK: cenários de análise do estoque.");
     }
