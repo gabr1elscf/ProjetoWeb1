@@ -29,6 +29,8 @@ public final class TesteAnalises {
             verificar(ids(q.executar("produtos-sem-movimentacao")).equals(List.of("2")), "Produto esgotado tem histórico e não deve aparecer");
             verificar(ids(q.executar("produtos-sem-saidas")).equals(List.of("2","5","6","7")), "Ausência de saída inclui produto sem histórico");
             verificar(ids(q.executar("produtos-acima-valor","100")).equals(List.of("3","5")), "Capital usa preço multiplicado por saldo e limite exclusivo");
+            verificar(ids(q.executar("produtos-excesso","2")).equals(List.of("3","5","7")), "Excesso ignora política indefinida e compara com múltiplo");
+            rejeitar(IllegalArgumentException.class, () -> q.executar("produtos-excesso","0"));
         }
         System.out.println("OK: cenários de análise do estoque.");
     }
