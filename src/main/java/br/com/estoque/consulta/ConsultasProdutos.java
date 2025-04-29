@@ -88,4 +88,17 @@ public final class ConsultasProdutos extends BaseConsultas {
         return produtos(estoque.produtos().stream().filter(p -> p.estoqueMinimo() > 0 && p.quantidade() > (long)p.estoqueMinimo() * fator).toList());
     }
 
+
+    @Consulta(nome="produtos-ordenados", descricao="Ordena a consulta por nome, preço, saldo ou valor", campos={"Critério: nome, preco, saldo ou valor"})
+    public Tabela qProdutosOrdenados(String[] args) {
+        Comparator<Produto> ordem = switch (args[0].toLowerCase(Locale.ROOT)) {
+        case "nome" -> Comparator.comparing(Produto::nome, String.CASE_INSENSITIVE_ORDER);
+        case "preco" -> Comparator.comparing(Produto::preco);
+        case "saldo" -> Comparator.comparingInt(Produto::quantidade);
+        case "valor" -> Comparator.comparing(Produto::valorEmEstoque);
+        default -> throw new IllegalArgumentException("Critério de ordenação desconhecido.");
+        };
+        return produtos(estoque.produtos().stream().sorted(ordem.thenComparingLong(Produto::id)).toList());
+    }
+
 }
