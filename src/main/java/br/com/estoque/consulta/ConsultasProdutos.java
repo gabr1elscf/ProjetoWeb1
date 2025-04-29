@@ -101,4 +101,11 @@ public final class ConsultasProdutos extends BaseConsultas {
         return produtos(estoque.produtos().stream().sorted(ordem.thenComparingLong(Produto::id)).toList());
     }
 
+
+    @Consulta(nome="produtos-maior-capital", descricao="Apresenta os produtos com maior valor total em estoque", campos={"Quantidade de resultados"})
+    public Tabela qProdutosMaiorCapital(String[] args) {
+        int n = limite(args[0]);
+        return produtos(estoque.produtos().stream().sorted(Comparator.comparing(Produto::valorEmEstoque).reversed().thenComparingLong(Produto::id)).limit(n).toList());
+    }
+
 }
