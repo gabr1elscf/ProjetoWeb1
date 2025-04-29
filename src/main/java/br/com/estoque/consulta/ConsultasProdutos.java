@@ -81,4 +81,11 @@ public final class ConsultasProdutos extends BaseConsultas {
         return produtos(estoque.produtos().stream().filter(p -> p.valorEmEstoque().compareTo(valor) > 0).toList());
     }
 
+
+    @Consulta(nome="produtos-excesso", descricao="Detecta produtos acima de um múltiplo do estoque mínimo", campos={"Multiplicador inteiro positivo"})
+    public Tabela qProdutosExcesso(String[] args) {
+        int fator = limite(args[0]);
+        return produtos(estoque.produtos().stream().filter(p -> p.estoqueMinimo() > 0 && p.quantidade() > (long)p.estoqueMinimo() * fator).toList());
+    }
+
 }
