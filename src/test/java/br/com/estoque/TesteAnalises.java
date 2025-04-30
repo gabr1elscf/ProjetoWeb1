@@ -34,6 +34,7 @@ public final class TesteAnalises {
             verificar(ids(q.executar("produtos-ordenados","saldo")).equals(List.of("2","4","6","7","1","3","5")), "Empates de saldo são resolvidos pelo código");
             rejeitar(IllegalArgumentException.class, () -> q.executar("produtos-ordenados","invalido"));
             verificar(ids(q.executar("produtos-maior-capital","3")).equals(List.of("3","5","1")), "Ranking considera valor total e não preço unitário");
+            verificar(ids(q.executar("produtos-maior-deficit","10")).equals(List.of("2","1")), "Ranking separa déficit de alerta por igualdade");
         }
         System.out.println("OK: cenários de análise do estoque.");
     }
