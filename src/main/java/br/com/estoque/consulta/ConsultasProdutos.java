@@ -121,4 +121,10 @@ public final class ConsultasProdutos extends BaseConsultas {
         return Tabela.criar(new String[]{"Código","Produto","Faltante","Custo pelo preço atual"}, estoque.produtos().stream().filter(p -> p.quantidade() < p.estoqueMinimo()).map(p -> List.of(p.id(), p.nome(), p.estoqueMinimo() - p.quantidade(), p.preco().multiply(BigDecimal.valueOf(p.estoqueMinimo() - p.quantidade())))).toList());
     }
 
+
+    @Consulta(nome="produtos-percentual-minimo", descricao="Exibe o saldo como percentual do estoque mínimo")
+    public Tabela qProdutosPercentualMinimo(String[] args) {
+        return Tabela.criar(new String[]{"Código","Produto","Percentual do mínimo"}, estoque.produtos().stream().map(p -> List.of(p.id(),p.nome(),p.estoqueMinimo() == 0 ? "SEM MÍNIMO" : BigDecimal.valueOf(p.quantidade()).multiply(new BigDecimal("100")).divide(BigDecimal.valueOf(p.estoqueMinimo()),2,RoundingMode.HALF_UP).toPlainString())).toList());
+    }
+
 }
