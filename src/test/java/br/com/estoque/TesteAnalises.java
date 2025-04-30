@@ -35,6 +35,7 @@ public final class TesteAnalises {
             rejeitar(IllegalArgumentException.class, () -> q.executar("produtos-ordenados","invalido"));
             verificar(ids(q.executar("produtos-maior-capital","3")).equals(List.of("3","5","1")), "Ranking considera valor total e não preço unitário");
             verificar(ids(q.executar("produtos-maior-deficit","10")).equals(List.of("2","1")), "Ranking separa déficit de alerta por igualdade");
+            verificar(q.executar("produtos-reposicao").linhas().equals(List.of(List.of("1","Caderno","2","25.00"),List.of("2","Caneta","5","10.00"))), "Plano calcula déficit e valor monetário exato");
         }
         System.out.println("OK: cenários de análise do estoque.");
     }
