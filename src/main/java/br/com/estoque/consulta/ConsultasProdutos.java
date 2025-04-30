@@ -115,4 +115,10 @@ public final class ConsultasProdutos extends BaseConsultas {
         return produtos(estoque.produtos().stream().filter(p -> p.quantidade() < p.estoqueMinimo()).sorted(Comparator.comparingInt((Produto p) -> p.estoqueMinimo() - p.quantidade()).reversed().thenComparingLong(Produto::id)).limit(n).toList());
     }
 
+
+    @Consulta(nome="produtos-reposicao", descricao="Calcula a quantidade e o valor para recompor o mínimo")
+    public Tabela qProdutosReposicao(String[] args) {
+        return Tabela.criar(new String[]{"Código","Produto","Faltante","Custo pelo preço atual"}, estoque.produtos().stream().filter(p -> p.quantidade() < p.estoqueMinimo()).map(p -> List.of(p.id(), p.nome(), p.estoqueMinimo() - p.quantidade(), p.preco().multiply(BigDecimal.valueOf(p.estoqueMinimo() - p.quantidade())))).toList());
+    }
+
 }
