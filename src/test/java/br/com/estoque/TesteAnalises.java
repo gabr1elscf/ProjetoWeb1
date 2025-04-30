@@ -39,6 +39,8 @@ public final class TesteAnalises {
             verificar(q.executar("produtos-percentual-minimo").linhas().get(0).get(2).equals("80.00"), "Cobertura usa percentual com precisão decimal");
             verificar(q.executar("produtos-percentual-minimo").linhas().get(3).get(2).equals("SEM MÍNIMO"), "Sem política não divide por zero");
             verificar(q.executar("produtos-nomes-repetidos").linhas().isEmpty(), "Nomes distintos não geram falsos duplicados");
+            verificar(q.executar("produtos-detalhe","1").linhas().get(0).equals(List.of("1","Caderno","Papelaria","12.50","8","10","100.00")), "Detalhe usa saldo e categoria atuais");
+            rejeitar(IllegalArgumentException.class, () -> q.executar("produtos-detalhe","999"));
         }
         System.out.println("OK: cenários de análise do estoque.");
     }
