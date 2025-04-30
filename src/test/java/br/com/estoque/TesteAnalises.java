@@ -41,6 +41,7 @@ public final class TesteAnalises {
             verificar(q.executar("produtos-nomes-repetidos").linhas().isEmpty(), "Nomes distintos não geram falsos duplicados");
             verificar(q.executar("produtos-detalhe","1").linhas().get(0).equals(List.of("1","Caderno","Papelaria","12.50","8","10","100.00")), "Detalhe usa saldo e categoria atuais");
             rejeitar(IllegalArgumentException.class, () -> q.executar("produtos-detalhe","999"));
+            verificar(ids(q.executar("produtos-preco-igual","0")).equals(List.of("6")), "Comparação monetária aceita escalas diferentes");
         }
         System.out.println("OK: cenários de análise do estoque.");
     }
