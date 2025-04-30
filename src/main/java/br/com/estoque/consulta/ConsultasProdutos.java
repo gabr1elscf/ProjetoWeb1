@@ -134,4 +134,10 @@ public final class ConsultasProdutos extends BaseConsultas {
         return produtos(estoque.produtos().stream().filter(p -> nomes.get(p.nome().toLowerCase(Locale.ROOT)) > 1).toList());
     }
 
+
+    @Consulta(nome="produtos-detalhe", descricao="Mostra o cadastro completo de um produto pelo código", campos={"Código do produto"})
+    public Tabela qProdutosDetalhe(String[] args) {
+        return produtos(List.of(estoque.produto(Long.parseLong(args[0]))));
+    }
+
 }
