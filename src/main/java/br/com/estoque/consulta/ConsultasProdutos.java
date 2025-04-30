@@ -127,4 +127,11 @@ public final class ConsultasProdutos extends BaseConsultas {
         return Tabela.criar(new String[]{"Código","Produto","Percentual do mínimo"}, estoque.produtos().stream().map(p -> List.of(p.id(),p.nome(),p.estoqueMinimo() == 0 ? "SEM MÍNIMO" : BigDecimal.valueOf(p.quantidade()).multiply(new BigDecimal("100")).divide(BigDecimal.valueOf(p.estoqueMinimo()),2,RoundingMode.HALF_UP).toPlainString())).toList());
     }
 
+
+    @Consulta(nome="produtos-nomes-repetidos", descricao="Localiza produtos com nomes repetidos no cadastro")
+    public Tabela qProdutosNomesRepetidos(String[] args) {
+        var nomes = estoque.produtos().stream().collect(Collectors.groupingBy(p -> p.nome().toLowerCase(Locale.ROOT),Collectors.counting()));
+        return produtos(estoque.produtos().stream().filter(p -> nomes.get(p.nome().toLowerCase(Locale.ROOT)) > 1).toList());
+    }
+
 }
