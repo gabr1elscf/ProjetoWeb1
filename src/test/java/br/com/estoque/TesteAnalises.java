@@ -38,6 +38,7 @@ public final class TesteAnalises {
             verificar(q.executar("produtos-reposicao").linhas().equals(List.of(List.of("1","Caderno","2","25.00"),List.of("2","Caneta","5","10.00"))), "Plano calcula déficit e valor monetário exato");
             verificar(q.executar("produtos-percentual-minimo").linhas().get(0).get(2).equals("80.00"), "Cobertura usa percentual com precisão decimal");
             verificar(q.executar("produtos-percentual-minimo").linhas().get(3).get(2).equals("SEM MÍNIMO"), "Sem política não divide por zero");
+            verificar(q.executar("produtos-nomes-repetidos").linhas().isEmpty(), "Nomes distintos não geram falsos duplicados");
         }
         System.out.println("OK: cenários de análise do estoque.");
     }
