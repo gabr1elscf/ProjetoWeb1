@@ -36,6 +36,8 @@ public final class TesteAnalises {
             verificar(ids(q.executar("produtos-maior-capital","3")).equals(List.of("3","5","1")), "Ranking considera valor total e não preço unitário");
             verificar(ids(q.executar("produtos-maior-deficit","10")).equals(List.of("2","1")), "Ranking separa déficit de alerta por igualdade");
             verificar(q.executar("produtos-reposicao").linhas().equals(List.of(List.of("1","Caderno","2","25.00"),List.of("2","Caneta","5","10.00"))), "Plano calcula déficit e valor monetário exato");
+            verificar(q.executar("produtos-percentual-minimo").linhas().get(0).get(2).equals("80.00"), "Cobertura usa percentual com precisão decimal");
+            verificar(q.executar("produtos-percentual-minimo").linhas().get(3).get(2).equals("SEM MÍNIMO"), "Sem política não divide por zero");
         }
         System.out.println("OK: cenários de análise do estoque.");
     }
