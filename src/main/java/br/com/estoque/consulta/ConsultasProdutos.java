@@ -140,4 +140,11 @@ public final class ConsultasProdutos extends BaseConsultas {
         return produtos(List.of(estoque.produto(Long.parseLong(args[0]))));
     }
 
+
+    @Consulta(nome="produtos-preco-igual", descricao="Localiza produtos com um preço unitário exato", campos={"Preço unitário"})
+    public Tabela qProdutosPrecoIgual(String[] args) {
+        var preco = dinheiro(args[0]);
+        return produtos(estoque.produtos().stream().filter(p -> p.preco().compareTo(preco) == 0).toList());
+    }
+
 }
