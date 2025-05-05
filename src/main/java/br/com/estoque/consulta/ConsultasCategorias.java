@@ -14,4 +14,10 @@ public final class ConsultasCategorias extends BaseConsultas {
         var ids = estoque.produtos().stream().map(Produto::categoriaId).collect(Collectors.toSet());
         return categorias(estoque.categorias().stream().filter(c -> !ids.contains(c.id())).toList());
     }
+
+    @Consulta(nome="categorias-resumo", descricao="Resume quantidades e valor do estoque por categoria")
+    public Tabela qCategoriasResumo(String[] args) {
+        return Tabela.criar(new String[]{"Código","Categoria","Produtos","Unidades","Valor"},estoque.categorias().stream().map(c -> { var ps = estoque.produtos().stream().filter(p -> p.categoriaId() == c.id()).toList(); return List.of(c.id(),c.nome(),ps.size(),ps.stream().mapToLong(Produto::quantidade).sum(),ps.stream().map(Produto::valorEmEstoque).reduce(new BigDecimal("0.00"),BigDecimal::add)); }).toList());
+    }
+
 }
