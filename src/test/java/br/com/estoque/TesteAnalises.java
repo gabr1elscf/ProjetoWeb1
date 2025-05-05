@@ -43,6 +43,8 @@ public final class TesteAnalises {
             rejeitar(IllegalArgumentException.class, () -> q.executar("produtos-detalhe","999"));
             verificar(ids(q.executar("produtos-preco-igual","0")).equals(List.of("6")), "Comparação monetária aceita escalas diferentes");
             verificar(ids(q.executar("categorias-vazias")).equals(List.of("3")), "Categoria vazia é diferente de categoria com saldo zerado");
+            verificar(q.executar("categorias-resumo").linhas().get(0).equals(List.of("1","Papelaria","3","13","150.00")), "Resumo soma produtos e valores sem perder centavos");
+            verificar(q.executar("categorias-resumo").linhas().get(2).get(4).equals("0.00"), "Categoria vazia deve ter total monetário zero");
         }
         System.out.println("OK: cenários de análise do estoque.");
     }
