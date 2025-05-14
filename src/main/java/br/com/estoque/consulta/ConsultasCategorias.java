@@ -47,4 +47,10 @@ public final class ConsultasCategorias extends BaseConsultas {
         return Tabela.criar(new String[]{"Código","Categoria","Percentual"},estoque.categorias().stream().map(c -> { var valor = estoque.produtos().stream().filter(p -> p.categoriaId() == c.id()).map(Produto::valorEmEstoque).reduce(BigDecimal.ZERO,BigDecimal::add); return List.of(c.id(),c.nome(),total.signum() == 0 ? "0.00" : valor.multiply(new BigDecimal("100")).divide(total,2,RoundingMode.HALF_UP).toPlainString()); }).toList());
     }
 
+
+    @Consulta(nome="categorias-reposicao", descricao="Consolida a necessidade de reposição por categoria")
+    public Tabela qCategoriasReposicao(String[] args) {
+        return Tabela.criar(new String[]{"Código","Categoria","Unidades faltantes","Valor estimado"},estoque.categorias().stream().map(c -> { var ps = estoque.produtos().stream().filter(p -> p.categoriaId() == c.id() && p.quantidade() < p.estoqueMinimo()).toList(); return List.of(c.id(),c.nome(),ps.stream().mapToLong(p -> p.estoqueMinimo() - p.quantidade()).sum(),ps.stream().map(p -> p.preco().multiply(BigDecimal.valueOf(p.estoqueMinimo() - p.quantidade()))).reduce(new BigDecimal("0.00"),BigDecimal::add)); }).toList());
+    }
+
 }
