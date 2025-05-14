@@ -40,4 +40,11 @@ public final class ConsultasCategorias extends BaseConsultas {
         return Tabela.criar(new String[]{"Código","Categoria","Valor"},estoque.categorias().stream().sorted(Comparator.comparing((Categoria c) -> totais.getOrDefault(c.id(),BigDecimal.ZERO)).reversed().thenComparingLong(Categoria::id)).map(c -> List.of(c.id(),c.nome(),totais.getOrDefault(c.id(),new BigDecimal("0.00")))).toList());
     }
 
+
+    @Consulta(nome="categorias-participacao", descricao="Calcula a participação de cada categoria no valor total")
+    public Tabela qCategoriasParticipacao(String[] args) {
+        var total = estoque.valorTotal();
+        return Tabela.criar(new String[]{"Código","Categoria","Percentual"},estoque.categorias().stream().map(c -> { var valor = estoque.produtos().stream().filter(p -> p.categoriaId() == c.id()).map(Produto::valorEmEstoque).reduce(BigDecimal.ZERO,BigDecimal::add); return List.of(c.id(),c.nome(),total.signum() == 0 ? "0.00" : valor.multiply(new BigDecimal("100")).divide(total,2,RoundingMode.HALF_UP).toPlainString()); }).toList());
+    }
+
 }
