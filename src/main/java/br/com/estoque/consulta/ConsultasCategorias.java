@@ -33,4 +33,11 @@ public final class ConsultasCategorias extends BaseConsultas {
         return Tabela.criar(new String[]{"Código","Categoria","Rupturas"},estoque.categorias().stream().map(c -> List.of(c.id(),c.nome(),estoque.produtos().stream().filter(p -> p.categoriaId() == c.id() && p.quantidade() == 0).count())).toList());
     }
 
+
+    @Consulta(nome="categorias-capital", descricao="Ordena categorias pelo capital imobilizado")
+    public Tabela qCategoriasCapital(String[] args) {
+        var totais = estoque.produtos().stream().collect(Collectors.groupingBy(Produto::categoriaId,Collectors.reducing(new BigDecimal("0.00"),Produto::valorEmEstoque,BigDecimal::add)));
+        return Tabela.criar(new String[]{"Código","Categoria","Valor"},estoque.categorias().stream().sorted(Comparator.comparing((Categoria c) -> totais.getOrDefault(c.id(),BigDecimal.ZERO)).reversed().thenComparingLong(Categoria::id)).map(c -> List.of(c.id(),c.nome(),totais.getOrDefault(c.id(),new BigDecimal("0.00")))).toList());
+    }
+
 }
