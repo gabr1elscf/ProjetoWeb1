@@ -46,6 +46,8 @@ public final class TesteAnalises {
             verificar(q.executar("categorias-resumo").linhas().get(0).equals(List.of("1","Papelaria","3","13","150.00")), "Resumo soma produtos e valores sem perder centavos");
             verificar(q.executar("categorias-resumo").linhas().get(2).get(4).equals("0.00"), "Categoria vazia deve ter total monetário zero");
             verificar(ids(q.executar("categorias-com-alertas")).equals(List.of("1","2","4")), "Categorias afetadas incluem igualdade com o mínimo");
+            verificar(q.executar("categorias-rupturas").linhas().get(0).get(2).equals("1"), "Uma ruptura na papelaria");
+            verificar(q.executar("categorias-rupturas").linhas().get(2).get(2).equals("0"), "Categoria sem produtos não conta como ruptura");
         }
         System.out.println("OK: cenários de análise do estoque.");
     }
