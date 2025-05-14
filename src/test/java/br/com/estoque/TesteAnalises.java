@@ -48,6 +48,7 @@ public final class TesteAnalises {
             verificar(ids(q.executar("categorias-com-alertas")).equals(List.of("1","2","4")), "Categorias afetadas incluem igualdade com o mínimo");
             verificar(q.executar("categorias-rupturas").linhas().get(0).get(2).equals("1"), "Uma ruptura na papelaria");
             verificar(q.executar("categorias-rupturas").linhas().get(2).get(2).equals("0"), "Categoria sem produtos não conta como ruptura");
+            verificar(ids(q.executar("categorias-capital")).equals(List.of("2","1","4","3")), "Ranking resolve empate monetário pelo código");
         }
         System.out.println("OK: cenários de análise do estoque.");
     }
