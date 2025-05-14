@@ -45,6 +45,7 @@ public final class TesteAnalises {
             verificar(ids(q.executar("categorias-vazias")).equals(List.of("3")), "Categoria vazia é diferente de categoria com saldo zerado");
             verificar(q.executar("categorias-resumo").linhas().get(0).equals(List.of("1","Papelaria","3","13","150.00")), "Resumo soma produtos e valores sem perder centavos");
             verificar(q.executar("categorias-resumo").linhas().get(2).get(4).equals("0.00"), "Categoria vazia deve ter total monetário zero");
+            verificar(ids(q.executar("categorias-com-alertas")).equals(List.of("1","2","4")), "Categorias afetadas incluem igualdade com o mínimo");
         }
         System.out.println("OK: cenários de análise do estoque.");
     }
