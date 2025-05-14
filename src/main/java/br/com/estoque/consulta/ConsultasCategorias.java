@@ -27,4 +27,10 @@ public final class ConsultasCategorias extends BaseConsultas {
         return categorias(estoque.categorias().stream().filter(c -> ids.contains(c.id())).toList());
     }
 
+
+    @Consulta(nome="categorias-rupturas", descricao="Conta os produtos em ruptura em cada categoria")
+    public Tabela qCategoriasRupturas(String[] args) {
+        return Tabela.criar(new String[]{"Código","Categoria","Rupturas"},estoque.categorias().stream().map(c -> List.of(c.id(),c.nome(),estoque.produtos().stream().filter(p -> p.categoriaId() == c.id() && p.quantidade() == 0).count())).toList());
+    }
+
 }
