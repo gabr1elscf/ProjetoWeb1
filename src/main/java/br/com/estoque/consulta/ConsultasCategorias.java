@@ -59,4 +59,10 @@ public final class ConsultasCategorias extends BaseConsultas {
         return Tabela.criar(new String[]{"Código","Categoria","Preço médio"},estoque.categorias().stream().map(c -> { var ps = estoque.produtos().stream().filter(p -> p.categoriaId() == c.id()).toList(); return List.of(c.id(),c.nome(),ps.isEmpty() ? "0.00" : ps.stream().map(Produto::preco).reduce(BigDecimal.ZERO,BigDecimal::add).divide(BigDecimal.valueOf(ps.size()),2,RoundingMode.HALF_UP).toPlainString()); }).toList());
     }
 
+
+    @Consulta(nome="categorias-sem-saldo", descricao="Localiza categorias cadastradas cujo saldo total é zero")
+    public Tabela qCategoriasSemSaldo(String[] args) {
+        return categorias(estoque.categorias().stream().filter(c -> estoque.produtos().stream().filter(p -> p.categoriaId() == c.id()).mapToLong(Produto::quantidade).sum() == 0).toList());
+    }
+
 }
