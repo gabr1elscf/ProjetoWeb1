@@ -50,6 +50,7 @@ public final class TesteAnalises {
             verificar(q.executar("categorias-rupturas").linhas().get(2).get(2).equals("0"), "Categoria sem produtos não conta como ruptura");
             verificar(ids(q.executar("categorias-capital")).equals(List.of("2","1","4","3")), "Ranking resolve empate monetário pelo código");
             verificar(q.executar("categorias-participacao").linhas().get(1).get(2).equals("62.50"), "Participação usa o total de todas as categorias");
+            verificar(q.executar("categorias-reposicao").linhas().get(0).equals(List.of("1","Papelaria","7","35.00")), "Reposição agrega dois produtos e seus valores");
         }
         System.out.println("OK: cenários de análise do estoque.");
     }
