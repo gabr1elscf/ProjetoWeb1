@@ -52,6 +52,7 @@ public final class TesteAnalises {
             verificar(q.executar("categorias-participacao").linhas().get(1).get(2).equals("62.50"), "Participação usa o total de todas as categorias");
             verificar(q.executar("categorias-reposicao").linhas().get(0).equals(List.of("1","Papelaria","7","35.00")), "Reposição agrega dois produtos e seus valores");
             verificar(q.executar("categorias-preco-medio").linhas().get(0).get(2).equals("8.17"), "Média considera cadastro sem saldo e arredonda centavos");
+            verificar(ids(q.executar("categorias-sem-saldo")).equals(List.of("3")), "Ausência de saldo considera todos os produtos da categoria");
         }
         System.out.println("OK: cenários de análise do estoque.");
     }
