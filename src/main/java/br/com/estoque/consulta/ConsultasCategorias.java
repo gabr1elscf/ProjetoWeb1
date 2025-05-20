@@ -53,4 +53,10 @@ public final class ConsultasCategorias extends BaseConsultas {
         return Tabela.criar(new String[]{"Código","Categoria","Unidades faltantes","Valor estimado"},estoque.categorias().stream().map(c -> { var ps = estoque.produtos().stream().filter(p -> p.categoriaId() == c.id() && p.quantidade() < p.estoqueMinimo()).toList(); return List.of(c.id(),c.nome(),ps.stream().mapToLong(p -> p.estoqueMinimo() - p.quantidade()).sum(),ps.stream().map(p -> p.preco().multiply(BigDecimal.valueOf(p.estoqueMinimo() - p.quantidade()))).reduce(new BigDecimal("0.00"),BigDecimal::add)); }).toList());
     }
 
+
+    @Consulta(nome="categorias-preco-medio", descricao="Apura o preço médio de cadastro por categoria")
+    public Tabela qCategoriasPrecoMedio(String[] args) {
+        return Tabela.criar(new String[]{"Código","Categoria","Preço médio"},estoque.categorias().stream().map(c -> { var ps = estoque.produtos().stream().filter(p -> p.categoriaId() == c.id()).toList(); return List.of(c.id(),c.nome(),ps.isEmpty() ? "0.00" : ps.stream().map(Produto::preco).reduce(BigDecimal.ZERO,BigDecimal::add).divide(BigDecimal.valueOf(ps.size()),2,RoundingMode.HALF_UP).toPlainString()); }).toList());
+    }
+
 }
