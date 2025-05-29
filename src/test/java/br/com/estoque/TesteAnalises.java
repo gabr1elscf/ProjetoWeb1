@@ -54,6 +54,7 @@ public final class TesteAnalises {
             verificar(q.executar("categorias-preco-medio").linhas().get(0).get(2).equals("8.17"), "Média considera cadastro sem saldo e arredonda centavos");
             verificar(ids(q.executar("categorias-sem-saldo")).equals(List.of("3")), "Ausência de saldo considera todos os produtos da categoria");
             verificar(q.executar("categorias-detalhe","1").linhas().get(0).get(2).equals("3"), "Detalhe contabiliza produtos mesmo sem saldo");
+            verificar(q.executar("movimentos-entradas").linhas().size() == 6, "Histórico de entradas exclui as três saídas");
         }
         System.out.println("OK: cenários de análise do estoque.");
     }
