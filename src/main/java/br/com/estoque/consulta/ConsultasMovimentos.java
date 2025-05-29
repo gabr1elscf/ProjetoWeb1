@@ -1,0 +1,16 @@
+package br.com.estoque.consulta;
+
+import br.com.estoque.modelo.*;
+import br.com.estoque.servico.EstoqueService;
+import java.math.*;
+import java.time.*;
+import java.util.*;
+import java.util.stream.Collectors;
+
+public final class ConsultasMovimentos extends BaseConsultas {
+    public ConsultasMovimentos(EstoqueService estoque) { super(estoque); }
+    @Consulta(nome="movimentos-entradas", descricao="Consulta o histórico de entradas de mercadorias")
+    public Tabela qMovimentosEntradas(String[] args) {
+        return movimentos(estoque.historico().stream().filter(m -> m.tipo() == Movimentacao.Tipo.ENTRADA).toList());
+    }
+}
