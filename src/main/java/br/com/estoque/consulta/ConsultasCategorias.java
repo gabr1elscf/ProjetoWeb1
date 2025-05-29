@@ -65,4 +65,11 @@ public final class ConsultasCategorias extends BaseConsultas {
         return categorias(estoque.categorias().stream().filter(c -> estoque.produtos().stream().filter(p -> p.categoriaId() == c.id()).mapToLong(Produto::quantidade).sum() == 0).toList());
     }
 
+
+    @Consulta(nome="categorias-detalhe", descricao="Apresenta uma categoria e seus vínculos atuais", campos={"Código da categoria"})
+    public Tabela qCategoriasDetalhe(String[] args) {
+        var c = estoque.categoria(Long.parseLong(args[0]));
+        return Tabela.criar(new String[]{"Código","Categoria","Produtos vinculados"},List.of(List.of(c.id(),c.nome(),estoque.produtos().stream().filter(p -> p.categoriaId() == c.id()).count())));
+    }
+
 }
