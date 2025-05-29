@@ -13,4 +13,10 @@ public final class ConsultasMovimentos extends BaseConsultas {
     public Tabela qMovimentosEntradas(String[] args) {
         return movimentos(estoque.historico().stream().filter(m -> m.tipo() == Movimentacao.Tipo.ENTRADA).toList());
     }
+
+    @Consulta(nome="movimentos-saidas", descricao="Consulta o histórico de saídas de mercadorias")
+    public Tabela qMovimentosSaidas(String[] args) {
+        return movimentos(estoque.historico().stream().filter(m -> m.tipo() == Movimentacao.Tipo.SAIDA).toList());
+    }
+
 }
