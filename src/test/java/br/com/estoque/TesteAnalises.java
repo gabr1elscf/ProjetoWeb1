@@ -61,6 +61,7 @@ public final class TesteAnalises {
             verificar(ids(q.executar("movimentos-motivo","CONSUMO")).equals(List.of("9")), "Busca de motivo ignora caixa");
             verificar(ids(q.executar("movimentos-ultimos","2")).equals(List.of("9","8")), "Últimos registros são exibidos do mais novo para o mais antigo");
             verificar(ids(q.executar("movimentos-maiores","2")).equals(List.of("4","1")), "Maiores operações usam quantidade e não saldo resultante");
+            verificar(ids(q.executar("movimentos-zeraram")).equals(List.of("9")), "A ruptura identifica a operação que consumiu o saldo final");
         }
         System.out.println("OK: cenários de análise do estoque.");
     }
