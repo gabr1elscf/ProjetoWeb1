@@ -57,6 +57,7 @@ public final class TesteAnalises {
             verificar(q.executar("movimentos-entradas").linhas().size() == 6, "Histórico de entradas exclui as três saídas");
             verificar(ids(q.executar("movimentos-saidas")).equals(List.of("7","8","9")), "Saídas preservam a ordem cronológica de registro");
             verificar(ids(q.executar("movimentos-produto","1")).equals(List.of("1","7")), "Histórico reúne entrada e saída do mesmo produto");
+            verificar(ids(q.executar("movimentos-periodo","2026-01-17","2026-01-17")).equals(List.of("7","8","9")), "Filtro de um dia não mistura entradas da semana anterior");
         }
         System.out.println("OK: cenários de análise do estoque.");
     }
