@@ -32,4 +32,11 @@ public final class ConsultasMovimentos extends BaseConsultas {
         return movimentos(estoque.consultarMovimentos(null,LocalDate.parse(args[0]),LocalDate.parse(args[1]),ZONA));
     }
 
+
+    @Consulta(nome="movimentos-motivo", descricao="Busca movimentações pelo texto do motivo", campos={"Parte do motivo"})
+    public Tabela qMovimentosMotivo(String[] args) {
+        String termo = args[0].strip().toLowerCase(Locale.ROOT);
+        return movimentos(estoque.historico().stream().filter(m -> m.motivo().toLowerCase(Locale.ROOT).contains(termo)).toList());
+    }
+
 }
