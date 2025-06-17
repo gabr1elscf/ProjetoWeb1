@@ -19,4 +19,11 @@ public final class ConsultasMovimentos extends BaseConsultas {
         return movimentos(estoque.historico().stream().filter(m -> m.tipo() == Movimentacao.Tipo.SAIDA).toList());
     }
 
+
+    @Consulta(nome="movimentos-produto", descricao="Consulta as movimentações de um produto atual ou excluído", campos={"Código do produto"})
+    public Tabela qMovimentosProduto(String[] args) {
+        long id = Long.parseLong(args[0]); if (id <= 0) throw new IllegalArgumentException("Código inválido.");
+        return movimentos(estoque.historico().stream().filter(m -> m.produtoId() == id).toList());
+    }
+
 }
