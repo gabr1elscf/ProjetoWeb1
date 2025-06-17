@@ -46,4 +46,11 @@ public final class ConsultasMovimentos extends BaseConsultas {
         return movimentos(estoque.historico().stream().sorted(Comparator.comparingLong(Movimentacao::id).reversed()).limit(n).toList());
     }
 
+
+    @Consulta(nome="movimentos-maiores", descricao="Destaca as movimentações com maior quantidade", campos={"Quantidade de resultados"})
+    public Tabela qMovimentosMaiores(String[] args) {
+        int n = limite(args[0]);
+        return movimentos(estoque.historico().stream().sorted(Comparator.comparingInt(Movimentacao::quantidade).reversed().thenComparingLong(Movimentacao::id)).limit(n).toList());
+    }
+
 }
