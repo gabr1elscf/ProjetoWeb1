@@ -26,4 +26,10 @@ public final class ConsultasMovimentos extends BaseConsultas {
         return movimentos(estoque.historico().stream().filter(m -> m.produtoId() == id).toList());
     }
 
+
+    @Consulta(nome="movimentos-periodo", descricao="Consulta as movimentações em um período inclusivo", campos={"Data inicial AAAA-MM-DD","Data final AAAA-MM-DD"})
+    public Tabela qMovimentosPeriodo(String[] args) {
+        return movimentos(estoque.consultarMovimentos(null,LocalDate.parse(args[0]),LocalDate.parse(args[1]),ZONA));
+    }
+
 }
