@@ -53,4 +53,10 @@ public final class ConsultasMovimentos extends BaseConsultas {
         return movimentos(estoque.historico().stream().sorted(Comparator.comparingInt(Movimentacao::quantidade).reversed().thenComparingLong(Movimentacao::id)).limit(n).toList());
     }
 
+
+    @Consulta(nome="movimentos-zeraram", descricao="Identifica saídas que zeraram o estoque do produto")
+    public Tabela qMovimentosZeraram(String[] args) {
+        return movimentos(estoque.historico().stream().filter(m -> m.tipo() == Movimentacao.Tipo.SAIDA && m.saldoApos() == 0).toList());
+    }
+
 }
