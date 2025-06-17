@@ -39,4 +39,11 @@ public final class ConsultasMovimentos extends BaseConsultas {
         return movimentos(estoque.historico().stream().filter(m -> m.motivo().toLowerCase(Locale.ROOT).contains(termo)).toList());
     }
 
+
+    @Consulta(nome="movimentos-ultimos", descricao="Exibe as movimentações registradas mais recentemente", campos={"Quantidade de resultados"})
+    public Tabela qMovimentosUltimos(String[] args) {
+        int n = limite(args[0]);
+        return movimentos(estoque.historico().stream().sorted(Comparator.comparingLong(Movimentacao::id).reversed()).limit(n).toList());
+    }
+
 }
