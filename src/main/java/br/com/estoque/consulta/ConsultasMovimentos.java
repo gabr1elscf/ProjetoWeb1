@@ -59,4 +59,11 @@ public final class ConsultasMovimentos extends BaseConsultas {
         return movimentos(estoque.historico().stream().filter(m -> m.tipo() == Movimentacao.Tipo.SAIDA && m.saldoApos() == 0).toList());
     }
 
+
+    @Consulta(nome="movimentos-quantidade", descricao="Filtra movimentações por quantidade mínima", campos={"Quantidade mínima positiva"})
+    public Tabela qMovimentosQuantidade(String[] args) {
+        int n = limite(args[0]);
+        return movimentos(estoque.historico().stream().filter(m -> m.quantidade() >= n).toList());
+    }
+
 }
