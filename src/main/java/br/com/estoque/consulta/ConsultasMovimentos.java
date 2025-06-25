@@ -74,4 +74,11 @@ public final class ConsultasMovimentos extends BaseConsultas {
         return Tabela.criar(new String[]{"Entradas","Saídas","Líquido"},List.of(List.of(entradas,saidas,entradas-saidas)));
     }
 
+
+    @Consulta(nome="movimentos-por-dia", descricao="Agrupa entradas e saídas pela data local da operação")
+    public Tabela qMovimentosPorDia(String[] args) {
+        var grupos = estoque.historico().stream().collect(Collectors.groupingBy(m -> m.instante().atZone(ZONA).toLocalDate(),TreeMap::new,Collectors.toList()));
+        return Tabela.criar(new String[]{"Data","Operações","Entradas","Saídas"},grupos.entrySet().stream().map(e -> List.of(e.getKey(),e.getValue().size(),e.getValue().stream().filter(m -> m.tipo() == Movimentacao.Tipo.ENTRADA).mapToLong(Movimentacao::quantidade).sum(),e.getValue().stream().filter(m -> m.tipo() == Movimentacao.Tipo.SAIDA).mapToLong(Movimentacao::quantidade).sum())).toList());
+    }
+
 }
