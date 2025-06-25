@@ -66,4 +66,12 @@ public final class ConsultasMovimentos extends BaseConsultas {
         return movimentos(estoque.historico().stream().filter(m -> m.quantidade() >= n).toList());
     }
 
+
+    @Consulta(nome="movimentos-resumo", descricao="Resume entradas, saídas e saldo líquido de unidades")
+    public Tabela qMovimentosResumo(String[] args) {
+        long entradas = estoque.historico().stream().filter(m -> m.tipo() == Movimentacao.Tipo.ENTRADA).mapToLong(Movimentacao::quantidade).sum();
+        long saidas = estoque.historico().stream().filter(m -> m.tipo() == Movimentacao.Tipo.SAIDA).mapToLong(Movimentacao::quantidade).sum();
+        return Tabela.criar(new String[]{"Entradas","Saídas","Líquido"},List.of(List.of(entradas,saidas,entradas-saidas)));
+    }
+
 }
