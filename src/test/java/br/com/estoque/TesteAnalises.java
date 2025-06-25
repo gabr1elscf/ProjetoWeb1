@@ -64,6 +64,7 @@ public final class TesteAnalises {
             verificar(ids(q.executar("movimentos-zeraram")).equals(List.of("9")), "A ruptura identifica a operação que consumiu o saldo final");
             verificar(ids(q.executar("movimentos-quantidade","20")).equals(List.of("1","4")), "Quantidade mínima é inclusiva");
             verificar(q.executar("movimentos-resumo").linhas().get(0).equals(List.of("75","19","56")), "Resumo concilia entradas menos saídas com o saldo atual");
+            verificar(q.executar("movimentos-por-dia").linhas().equals(List.of(List.of("2026-01-10","6","75","0"),List.of("2026-01-17","3","0","19"))), "Agrupamento diário separa datas e tipos");
         }
         System.out.println("OK: cenários de análise do estoque.");
     }
