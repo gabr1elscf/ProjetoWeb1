@@ -88,4 +88,11 @@ public final class ConsultasMovimentos extends BaseConsultas {
         return Tabela.criar(new String[]{"Mês","Operações","Unidades movimentadas"},grupos.entrySet().stream().map(e -> List.of(e.getKey(),e.getValue().size(),e.getValue().stream().mapToLong(Movimentacao::quantidade).sum())).toList());
     }
 
+
+    @Consulta(nome="movimentos-por-motivo", descricao="Resume a frequência e o volume por motivo informado")
+    public Tabela qMovimentosPorMotivo(String[] args) {
+        var grupos = estoque.historico().stream().collect(Collectors.groupingBy(Movimentacao::motivo,TreeMap::new,Collectors.toList()));
+        return Tabela.criar(new String[]{"Motivo","Operações","Unidades"},grupos.entrySet().stream().map(e -> List.of(e.getKey(),e.getValue().size(),e.getValue().stream().mapToLong(Movimentacao::quantidade).sum())).toList());
+    }
+
 }
