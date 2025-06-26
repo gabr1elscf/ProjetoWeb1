@@ -81,4 +81,11 @@ public final class ConsultasMovimentos extends BaseConsultas {
         return Tabela.criar(new String[]{"Data","Operações","Entradas","Saídas"},grupos.entrySet().stream().map(e -> List.of(e.getKey(),e.getValue().size(),e.getValue().stream().filter(m -> m.tipo() == Movimentacao.Tipo.ENTRADA).mapToLong(Movimentacao::quantidade).sum(),e.getValue().stream().filter(m -> m.tipo() == Movimentacao.Tipo.SAIDA).mapToLong(Movimentacao::quantidade).sum())).toList());
     }
 
+
+    @Consulta(nome="movimentos-por-mes", descricao="Consolida o volume de movimentações por mês")
+    public Tabela qMovimentosPorMes(String[] args) {
+        var grupos = estoque.historico().stream().collect(Collectors.groupingBy(m -> YearMonth.from(m.instante().atZone(ZONA)),TreeMap::new,Collectors.toList()));
+        return Tabela.criar(new String[]{"Mês","Operações","Unidades movimentadas"},grupos.entrySet().stream().map(e -> List.of(e.getKey(),e.getValue().size(),e.getValue().stream().mapToLong(Movimentacao::quantidade).sum())).toList());
+    }
+
 }
