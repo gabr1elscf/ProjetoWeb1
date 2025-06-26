@@ -68,6 +68,8 @@ public final class TesteAnalises {
             verificar(q.executar("movimentos-por-mes").linhas().get(0).equals(List.of("2026-01","9","94")), "Volume bruto mensal soma entradas e saídas");
             verificar(q.executar("movimentos-por-motivo").linhas().get(0).equals(List.of("Compra inicial","6","75")), "Motivos repetidos são agrupados sem perder quantidades");
             verificar(ids(q.executar("movimentos-nome-historico","teclado")).equals(List.of("3","9")), "Busca usa o nome registrado na operação");
+            verificar(q.executar("movimentos-detalhe","9").linhas().get(0).get(7).equals("Consumo interno"), "Detalhe preserva motivo e saldo da operação");
+            rejeitar(IllegalArgumentException.class, () -> q.executar("movimentos-detalhe","999"));
         }
         System.out.println("OK: cenários de análise do estoque.");
     }
