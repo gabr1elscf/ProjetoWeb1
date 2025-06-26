@@ -95,4 +95,11 @@ public final class ConsultasMovimentos extends BaseConsultas {
         return Tabela.criar(new String[]{"Motivo","Operações","Unidades"},grupos.entrySet().stream().map(e -> List.of(e.getKey(),e.getValue().size(),e.getValue().stream().mapToLong(Movimentacao::quantidade).sum())).toList());
     }
 
+
+    @Consulta(nome="movimentos-nome-historico", descricao="Pesquisa o nome do produto preservado na movimentação", campos={"Parte do nome na operação"})
+    public Tabela qMovimentosNomeHistorico(String[] args) {
+        String termo = args[0].strip().toLowerCase(Locale.ROOT);
+        return movimentos(estoque.historico().stream().filter(m -> m.produtoNome().toLowerCase(Locale.ROOT).contains(termo)).toList());
+    }
+
 }
