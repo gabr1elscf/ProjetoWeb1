@@ -13,4 +13,10 @@ public final class ConsultasIndicadores extends BaseConsultas {
     public Tabela qPrecoMedio(String[] args) {
         return Tabela.valor("Resultado",estoque.produtos().isEmpty() ? new BigDecimal("0.00") : estoque.produtos().stream().map(Produto::preco).reduce(BigDecimal.ZERO,BigDecimal::add).divide(BigDecimal.valueOf(estoque.produtos().size()),2,RoundingMode.HALF_UP));
     }
+
+    @Consulta(nome="preco-amplitude", descricao="Calcula a diferença entre o maior e o menor preço")
+    public Tabela qPrecoAmplitude(String[] args) {
+        return Tabela.valor("Resultado",estoque.produtos().stream().map(Produto::preco).max(BigDecimal::compareTo).orElse(new BigDecimal("0.00")).subtract(estoque.produtos().stream().map(Produto::preco).min(BigDecimal::compareTo).orElse(new BigDecimal("0.00"))));
+    }
+
 }
