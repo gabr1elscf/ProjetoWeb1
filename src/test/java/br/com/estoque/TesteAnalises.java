@@ -70,6 +70,7 @@ public final class TesteAnalises {
             verificar(ids(q.executar("movimentos-nome-historico","teclado")).equals(List.of("3","9")), "Busca usa o nome registrado na operação");
             verificar(q.executar("movimentos-detalhe","9").linhas().get(0).get(7).equals("Consumo interno"), "Detalhe preserva motivo e saldo da operação");
             rejeitar(IllegalArgumentException.class, () -> q.executar("movimentos-detalhe","999"));
+            verificar(q.executar("preco-medio").linhas().get(0).get(0).equals("25.64"), "Apura a média dos preços unitários com saldos heterogêneos");
         }
         System.out.println("OK: cenários de análise do estoque.");
     }
