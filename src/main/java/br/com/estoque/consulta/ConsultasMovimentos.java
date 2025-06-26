@@ -102,4 +102,12 @@ public final class ConsultasMovimentos extends BaseConsultas {
         return movimentos(estoque.historico().stream().filter(m -> m.produtoNome().toLowerCase(Locale.ROOT).contains(termo)).toList());
     }
 
+
+    @Consulta(nome="movimentos-detalhe", descricao="Mostra todos os dados de uma movimentação pelo código", campos={"Código da movimentação"})
+    public Tabela qMovimentosDetalhe(String[] args) {
+        long id = Long.parseLong(args[0]);
+        var m = estoque.historico().stream().filter(x -> x.id() == id).findFirst().orElseThrow(() -> new IllegalArgumentException("Movimentação não encontrada."));
+        return movimentos(List.of(m));
+    }
+
 }
