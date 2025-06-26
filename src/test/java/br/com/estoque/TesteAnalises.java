@@ -67,6 +67,7 @@ public final class TesteAnalises {
             verificar(q.executar("movimentos-por-dia").linhas().equals(List.of(List.of("2026-01-10","6","75","0"),List.of("2026-01-17","3","0","19"))), "Agrupamento diário separa datas e tipos");
             verificar(q.executar("movimentos-por-mes").linhas().get(0).equals(List.of("2026-01","9","94")), "Volume bruto mensal soma entradas e saídas");
             verificar(q.executar("movimentos-por-motivo").linhas().get(0).equals(List.of("Compra inicial","6","75")), "Motivos repetidos são agrupados sem perder quantidades");
+            verificar(ids(q.executar("movimentos-nome-historico","teclado")).equals(List.of("3","9")), "Busca usa o nome registrado na operação");
         }
         System.out.println("OK: cenários de análise do estoque.");
     }
