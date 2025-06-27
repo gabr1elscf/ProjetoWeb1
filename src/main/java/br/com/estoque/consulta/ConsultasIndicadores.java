@@ -37,4 +37,10 @@ public final class ConsultasIndicadores extends BaseConsultas {
         return Tabela.valor("Resultado",estoque.produtos().stream().map(p -> p.preco().multiply(BigDecimal.valueOf(Math.max(0,p.estoqueMinimo() - p.quantidade())))).reduce(new BigDecimal("0.00"),BigDecimal::add));
     }
 
+
+    @Consulta(nome="estoque-valor-minimo", descricao="Estima o capital correspondente ao mínimo de todos os produtos")
+    public Tabela qEstoqueValorMinimo(String[] args) {
+        return Tabela.valor("Resultado",estoque.produtos().stream().map(p -> p.preco().multiply(BigDecimal.valueOf(p.estoqueMinimo()))).reduce(new BigDecimal("0.00"),BigDecimal::add));
+    }
+
 }
