@@ -76,6 +76,7 @@ public final class TesteAnalises {
             verificar(q.executar("reposicao-unidades").linhas().get(0).get(0).equals("7"), "Totaliza as unidades faltantes até o estoque mínimo com saldos heterogêneos");
             verificar(q.executar("reposicao-valor").linhas().get(0).get(0).equals("35.00"), "Estima o valor total para recompor o estoque mínimo com saldos heterogêneos");
             verificar(q.executar("estoque-valor-minimo").linhas().get(0).get(0).equals("305.00"), "Estima o capital correspondente ao mínimo de todos os produtos com saldos heterogêneos");
+            verificar(q.executar("estoque-unidades-excedentes").linhas().get(0).get(0).equals("31"), "Soma as unidades que excedem os mínimos definidos com saldos heterogêneos");
         }
         System.out.println("OK: cenários de análise do estoque.");
     }
