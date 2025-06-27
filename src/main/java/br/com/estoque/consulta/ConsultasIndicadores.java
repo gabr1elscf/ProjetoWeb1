@@ -43,4 +43,10 @@ public final class ConsultasIndicadores extends BaseConsultas {
         return Tabela.valor("Resultado",estoque.produtos().stream().map(p -> p.preco().multiply(BigDecimal.valueOf(p.estoqueMinimo()))).reduce(new BigDecimal("0.00"),BigDecimal::add));
     }
 
+
+    @Consulta(nome="estoque-unidades-excedentes", descricao="Soma as unidades que excedem os mínimos definidos")
+    public Tabela qEstoqueUnidadesExcedentes(String[] args) {
+        return Tabela.valor("Resultado",estoque.produtos().stream().filter(p -> p.estoqueMinimo() > 0).mapToLong(p -> Math.max(0,p.quantidade() - p.estoqueMinimo())).sum());
+    }
+
 }
