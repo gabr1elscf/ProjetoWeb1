@@ -74,6 +74,7 @@ public final class TesteAnalises {
             verificar(q.executar("preco-amplitude").linhas().get(0).get(0).equals("100.00"), "Calcula a diferença entre o maior e o menor preço com saldos heterogêneos");
             verificar(q.executar("preco-ponderado").linhas().get(0).get(0).equals("14.29"), "Calcula o preço médio ponderado pelas unidades em estoque com saldos heterogêneos");
             verificar(q.executar("reposicao-unidades").linhas().get(0).get(0).equals("7"), "Totaliza as unidades faltantes até o estoque mínimo com saldos heterogêneos");
+            verificar(q.executar("reposicao-valor").linhas().get(0).get(0).equals("35.00"), "Estima o valor total para recompor o estoque mínimo com saldos heterogêneos");
         }
         System.out.println("OK: cenários de análise do estoque.");
     }
