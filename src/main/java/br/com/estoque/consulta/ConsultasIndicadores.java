@@ -49,4 +49,10 @@ public final class ConsultasIndicadores extends BaseConsultas {
         return Tabela.valor("Resultado",estoque.produtos().stream().filter(p -> p.estoqueMinimo() > 0).mapToLong(p -> Math.max(0,p.quantidade() - p.estoqueMinimo())).sum());
     }
 
+
+    @Consulta(nome="estoque-capital-excedente", descricao="Estima o valor do saldo acima dos mínimos definidos")
+    public Tabela qEstoqueCapitalExcedente(String[] args) {
+        return Tabela.valor("Resultado",estoque.produtos().stream().filter(p -> p.estoqueMinimo() > 0).map(p -> p.preco().multiply(BigDecimal.valueOf(Math.max(0,p.quantidade() - p.estoqueMinimo())))).reduce(new BigDecimal("0.00"),BigDecimal::add));
+    }
+
 }
