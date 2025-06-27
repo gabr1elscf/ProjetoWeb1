@@ -72,6 +72,7 @@ public final class TesteAnalises {
             rejeitar(IllegalArgumentException.class, () -> q.executar("movimentos-detalhe","999"));
             verificar(q.executar("preco-medio").linhas().get(0).get(0).equals("25.64"), "Apura a média dos preços unitários com saldos heterogêneos");
             verificar(q.executar("preco-amplitude").linhas().get(0).get(0).equals("100.00"), "Calcula a diferença entre o maior e o menor preço com saldos heterogêneos");
+            verificar(q.executar("preco-ponderado").linhas().get(0).get(0).equals("14.29"), "Calcula o preço médio ponderado pelas unidades em estoque com saldos heterogêneos");
         }
         System.out.println("OK: cenários de análise do estoque.");
     }
