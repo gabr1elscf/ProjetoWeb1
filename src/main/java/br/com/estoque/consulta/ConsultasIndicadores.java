@@ -25,4 +25,10 @@ public final class ConsultasIndicadores extends BaseConsultas {
         return Tabela.valor("Resultado",estoque.produtos().stream().mapToLong(Produto::quantidade).sum() == 0 ? new BigDecimal("0.00") : estoque.valorTotal().divide(BigDecimal.valueOf(estoque.produtos().stream().mapToLong(Produto::quantidade).sum()),2,RoundingMode.HALF_UP));
     }
 
+
+    @Consulta(nome="reposicao-unidades", descricao="Totaliza as unidades faltantes até o estoque mínimo")
+    public Tabela qReposicaoUnidades(String[] args) {
+        return Tabela.valor("Resultado",estoque.produtos().stream().mapToLong(p -> Math.max(0,p.estoqueMinimo() - p.quantidade())).sum());
+    }
+
 }
