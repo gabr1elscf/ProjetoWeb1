@@ -71,6 +71,7 @@ public final class TesteAnalises {
             verificar(q.executar("movimentos-detalhe","9").linhas().get(0).get(7).equals("Consumo interno"), "Detalhe preserva motivo e saldo da operação");
             rejeitar(IllegalArgumentException.class, () -> q.executar("movimentos-detalhe","999"));
             verificar(q.executar("preco-medio").linhas().get(0).get(0).equals("25.64"), "Apura a média dos preços unitários com saldos heterogêneos");
+            verificar(q.executar("preco-amplitude").linhas().get(0).get(0).equals("100.00"), "Calcula a diferença entre o maior e o menor preço com saldos heterogêneos");
         }
         System.out.println("OK: cenários de análise do estoque.");
     }
