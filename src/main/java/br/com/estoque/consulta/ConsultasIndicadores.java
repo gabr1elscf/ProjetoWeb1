@@ -31,4 +31,10 @@ public final class ConsultasIndicadores extends BaseConsultas {
         return Tabela.valor("Resultado",estoque.produtos().stream().mapToLong(p -> Math.max(0,p.estoqueMinimo() - p.quantidade())).sum());
     }
 
+
+    @Consulta(nome="reposicao-valor", descricao="Estima o valor total para recompor o estoque mínimo")
+    public Tabela qReposicaoValor(String[] args) {
+        return Tabela.valor("Resultado",estoque.produtos().stream().map(p -> p.preco().multiply(BigDecimal.valueOf(Math.max(0,p.estoqueMinimo() - p.quantidade())))).reduce(new BigDecimal("0.00"),BigDecimal::add));
+    }
+
 }
