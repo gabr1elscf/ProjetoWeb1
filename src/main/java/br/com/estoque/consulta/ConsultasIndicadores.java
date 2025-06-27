@@ -19,4 +19,10 @@ public final class ConsultasIndicadores extends BaseConsultas {
         return Tabela.valor("Resultado",estoque.produtos().stream().map(Produto::preco).max(BigDecimal::compareTo).orElse(new BigDecimal("0.00")).subtract(estoque.produtos().stream().map(Produto::preco).min(BigDecimal::compareTo).orElse(new BigDecimal("0.00"))));
     }
 
+
+    @Consulta(nome="preco-ponderado", descricao="Calcula o preço médio ponderado pelas unidades em estoque")
+    public Tabela qPrecoPonderado(String[] args) {
+        return Tabela.valor("Resultado",estoque.produtos().stream().mapToLong(Produto::quantidade).sum() == 0 ? new BigDecimal("0.00") : estoque.valorTotal().divide(BigDecimal.valueOf(estoque.produtos().stream().mapToLong(Produto::quantidade).sum()),2,RoundingMode.HALF_UP));
+    }
+
 }
