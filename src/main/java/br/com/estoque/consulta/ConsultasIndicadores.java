@@ -61,4 +61,10 @@ public final class ConsultasIndicadores extends BaseConsultas {
         return Tabela.valor("Resultado",estoque.produtos().stream().filter(p -> p.preco().signum() == 0).mapToLong(Produto::quantidade).sum());
     }
 
+
+    @Consulta(nome="saldo-amplitude", descricao="Mede a diferença entre os maiores e menores saldos")
+    public Tabela qSaldoAmplitude(String[] args) {
+        return Tabela.valor("Resultado",estoque.produtos().stream().mapToInt(Produto::quantidade).max().orElse(0) - estoque.produtos().stream().mapToInt(Produto::quantidade).min().orElse(0));
+    }
+
 }
