@@ -81,6 +81,7 @@ public final class TesteAnalises {
             verificar(q.executar("estoque-unidades-sem-preco").linhas().get(0).get(0).equals("3"), "Conta unidades disponíveis cujo preço não foi definido com saldos heterogêneos");
             verificar(q.executar("saldo-amplitude").linhas().get(0).get(0).equals("30"), "Mede a diferença entre os maiores e menores saldos com saldos heterogêneos");
             verificar(q.executar("taxa-ruptura").linhas().get(0).get(0).equals("28.57"), "Calcula o percentual de produtos em ruptura sem arredondar antes da divisão");
+            verificar(q.executar("taxa-alertas").linhas().get(0).get(0).equals("57.14"), "Mede a proporção de produtos em estoque baixo sem arredondar antes da divisão");
         }
         System.out.println("OK: cenários de análise do estoque.");
     }
