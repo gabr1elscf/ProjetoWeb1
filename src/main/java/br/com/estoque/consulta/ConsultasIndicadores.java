@@ -67,4 +67,10 @@ public final class ConsultasIndicadores extends BaseConsultas {
         return Tabela.valor("Resultado",estoque.produtos().stream().mapToInt(Produto::quantidade).max().orElse(0) - estoque.produtos().stream().mapToInt(Produto::quantidade).min().orElse(0));
     }
 
+
+    @Consulta(nome="taxa-ruptura", descricao="Calcula o percentual de produtos em ruptura")
+    public Tabela qTaxaRuptura(String[] args) {
+        return Tabela.valor("Percentual",estoque.produtos().isEmpty() ? new BigDecimal("0.00") : BigDecimal.valueOf(estoque.produtos().stream().filter(p -> p.quantidade() == 0).count()).multiply(new BigDecimal("100")).divide(BigDecimal.valueOf(estoque.produtos().size()),2,RoundingMode.HALF_UP));
+    }
+
 }
