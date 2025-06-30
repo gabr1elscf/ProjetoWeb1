@@ -55,4 +55,10 @@ public final class ConsultasIndicadores extends BaseConsultas {
         return Tabela.valor("Resultado",estoque.produtos().stream().filter(p -> p.estoqueMinimo() > 0).map(p -> p.preco().multiply(BigDecimal.valueOf(Math.max(0,p.quantidade() - p.estoqueMinimo())))).reduce(new BigDecimal("0.00"),BigDecimal::add));
     }
 
+
+    @Consulta(nome="estoque-unidades-sem-preco", descricao="Conta unidades disponíveis cujo preço não foi definido")
+    public Tabela qEstoqueUnidadesSemPreco(String[] args) {
+        return Tabela.valor("Resultado",estoque.produtos().stream().filter(p -> p.preco().signum() == 0).mapToLong(Produto::quantidade).sum());
+    }
+
 }
