@@ -106,4 +106,12 @@ public final class ConsultasIndicadores extends BaseConsultas {
         return Tabela.valor("Mediana",mediana);
     }
 
+
+    @Consulta(nome="capital-concentracao", descricao="Calcula a concentração do capital nos maiores produtos", campos={"Quantidade de produtos"})
+    public Tabela qCapitalConcentracao(String[] args) {
+        int n = limite(args[0]);
+        var valor = estoque.produtos().stream().map(Produto::valorEmEstoque).sorted(Comparator.reverseOrder()).limit(n).reduce(BigDecimal.ZERO,BigDecimal::add);
+        return Tabela.valor("Percentual",estoque.valorTotal().signum() == 0 ? new BigDecimal("0.00") : valor.multiply(new BigDecimal("100")).divide(estoque.valorTotal(),2,RoundingMode.HALF_UP));
+    }
+
 }
