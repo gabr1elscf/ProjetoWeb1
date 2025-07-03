@@ -130,4 +130,10 @@ public final class ConsultasIndicadores extends BaseConsultas {
         return Tabela.criar(new String[]{"Orçamento","Necessário","Diferença","Situação"},List.of(List.of(orcamento,custo,orcamento.subtract(custo),orcamento.compareTo(custo) >= 0 ? "SUFICIENTE" : "INSUFICIENTE")));
     }
 
+
+    @Consulta(nome="politicas-valor-seguranca", descricao="Compara o valor atual com o capital de segurança por produto")
+    public Tabela qPoliticasValorSeguranca(String[] args) {
+        return Tabela.criar(new String[]{"Código","Produto","Valor atual","Valor mínimo","Diferença"},estoque.produtos().stream().map(p -> { var minimo = p.preco().multiply(BigDecimal.valueOf(p.estoqueMinimo())); return List.of(p.id(),p.nome(),p.valorEmEstoque(),minimo,p.valorEmEstoque().subtract(minimo)); }).toList());
+    }
+
 }
