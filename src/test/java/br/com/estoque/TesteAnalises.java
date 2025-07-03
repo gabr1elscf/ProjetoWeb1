@@ -90,6 +90,7 @@ public final class TesteAnalises {
             verificar(q.executar("saldo-mediano").linhas().get(0).get(0).equals("5.00"), "Mediana de saldo considera produtos em ruptura");
             verificar(q.executar("reposicao-orcamento","35.00").linhas().get(0).get(3).equals("SUFICIENTE"), "Orçamento exatamente igual cobre a reposição");
             verificar(q.executar("reposicao-orcamento","34.99").linhas().get(0).get(3).equals("INSUFICIENTE"), "Um centavo pode tornar o orçamento insuficiente");
+            verificar(q.executar("politicas-valor-seguranca").linhas().get(0).get(4).equals("-25.00"), "Déficit monetário conserva o sinal negativo");
         }
         System.out.println("OK: cenários de análise do estoque.");
     }
