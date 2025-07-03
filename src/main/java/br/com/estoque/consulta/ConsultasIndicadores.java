@@ -85,4 +85,10 @@ public final class ConsultasIndicadores extends BaseConsultas {
         return Tabela.valor("Percentual",estoque.produtos().isEmpty() ? new BigDecimal("0.00") : BigDecimal.valueOf(estoque.produtos().stream().filter(p -> p.estoqueMinimo() == 0).count()).multiply(new BigDecimal("100")).divide(BigDecimal.valueOf(estoque.produtos().size()),2,RoundingMode.HALF_UP));
     }
 
+
+    @Consulta(nome="taxa-sem-preco", descricao="Mede a proporção de produtos com preço zerado")
+    public Tabela qTaxaSemPreco(String[] args) {
+        return Tabela.valor("Percentual",estoque.produtos().isEmpty() ? new BigDecimal("0.00") : BigDecimal.valueOf(estoque.produtos().stream().filter(p -> p.preco().signum() == 0).count()).multiply(new BigDecimal("100")).divide(BigDecimal.valueOf(estoque.produtos().size()),2,RoundingMode.HALF_UP));
+    }
+
 }
