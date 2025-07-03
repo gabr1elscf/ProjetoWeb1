@@ -114,4 +114,12 @@ public final class ConsultasIndicadores extends BaseConsultas {
         return Tabela.valor("Percentual",estoque.valorTotal().signum() == 0 ? new BigDecimal("0.00") : valor.multiply(new BigDecimal("100")).divide(estoque.valorTotal(),2,RoundingMode.HALF_UP));
     }
 
+
+    @Consulta(nome="saldo-mediano", descricao="Apura a mediana das quantidades disponíveis")
+    public Tabela qSaldoMediano(String[] args) {
+        var valores = estoque.produtos().stream().map(Produto::quantidade).sorted().toList();
+        int n = valores.size();
+        return Tabela.valor("Mediana",n == 0 ? new BigDecimal("0.00") : n % 2 == 1 ? BigDecimal.valueOf(valores.get(n/2)).setScale(2) : BigDecimal.valueOf((long)valores.get(n/2-1)+valores.get(n/2)).divide(new BigDecimal("2"),2,RoundingMode.HALF_UP));
+    }
+
 }
