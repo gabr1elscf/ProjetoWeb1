@@ -122,4 +122,12 @@ public final class ConsultasIndicadores extends BaseConsultas {
         return Tabela.valor("Mediana",n == 0 ? new BigDecimal("0.00") : n % 2 == 1 ? BigDecimal.valueOf(valores.get(n/2)).setScale(2) : BigDecimal.valueOf((long)valores.get(n/2-1)+valores.get(n/2)).divide(new BigDecimal("2"),2,RoundingMode.HALF_UP));
     }
 
+
+    @Consulta(nome="reposicao-orcamento", descricao="Mostra se um orçamento cobre a recomposição do mínimo", campos={"Orçamento disponível"})
+    public Tabela qReposicaoOrcamento(String[] args) {
+        var orcamento = dinheiro(args[0]);
+        var custo = estoque.produtos().stream().map(p -> p.preco().multiply(BigDecimal.valueOf(Math.max(0,p.estoqueMinimo()-p.quantidade())))).reduce(new BigDecimal("0.00"),BigDecimal::add);
+        return Tabela.criar(new String[]{"Orçamento","Necessário","Diferença","Situação"},List.of(List.of(orcamento,custo,orcamento.subtract(custo),orcamento.compareTo(custo) >= 0 ? "SUFICIENTE" : "INSUFICIENTE")));
+    }
+
 }
