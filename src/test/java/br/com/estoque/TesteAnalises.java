@@ -86,6 +86,7 @@ public final class TesteAnalises {
             verificar(q.executar("taxa-sem-preco").linhas().get(0).get(0).equals("14.29"), "Mede a proporção de produtos com preço zerado sem arredondar antes da divisão");
             verificar(q.executar("taxa-atendimento-minimo").linhas().get(0).get(0).equals("71.43"), "Calcula a proporção de produtos cujo mínimo está atendido sem arredondar antes da divisão");
             verificar(q.executar("preco-mediano").linhas().get(0).get(0).equals("10.00"), "Mediana não é distorcida pelo produto mais caro");
+            verificar(q.executar("capital-concentracao","2").linhas().get(0).get(0).equals("81.25"), "Dois produtos concentram a maior parte do capital");
         }
         System.out.println("OK: cenários de análise do estoque.");
     }
