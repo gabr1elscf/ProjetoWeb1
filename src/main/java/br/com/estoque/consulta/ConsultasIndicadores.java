@@ -97,4 +97,13 @@ public final class ConsultasIndicadores extends BaseConsultas {
         return Tabela.valor("Percentual",estoque.produtos().isEmpty() ? new BigDecimal("0.00") : BigDecimal.valueOf(estoque.produtos().stream().filter(p -> p.quantidade() >= p.estoqueMinimo()).count()).multiply(new BigDecimal("100")).divide(BigDecimal.valueOf(estoque.produtos().size()),2,RoundingMode.HALF_UP));
     }
 
+
+    @Consulta(nome="preco-mediano", descricao="Calcula a mediana dos preços cadastrados")
+    public Tabela qPrecoMediano(String[] args) {
+        var valores = estoque.produtos().stream().map(Produto::preco).sorted().toList();
+        int n = valores.size();
+        var mediana = n == 0 ? new BigDecimal("0.00") : n % 2 == 1 ? valores.get(n/2) : valores.get(n/2-1).add(valores.get(n/2)).divide(new BigDecimal("2"),2,RoundingMode.HALF_UP);
+        return Tabela.valor("Mediana",mediana);
+    }
+
 }
