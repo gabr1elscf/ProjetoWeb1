@@ -87,6 +87,7 @@ public final class TesteAnalises {
             verificar(q.executar("taxa-atendimento-minimo").linhas().get(0).get(0).equals("71.43"), "Calcula a proporção de produtos cujo mínimo está atendido sem arredondar antes da divisão");
             verificar(q.executar("preco-mediano").linhas().get(0).get(0).equals("10.00"), "Mediana não é distorcida pelo produto mais caro");
             verificar(q.executar("capital-concentracao","2").linhas().get(0).get(0).equals("81.25"), "Dois produtos concentram a maior parte do capital");
+            verificar(q.executar("saldo-mediano").linhas().get(0).get(0).equals("5.00"), "Mediana de saldo considera produtos em ruptura");
         }
         System.out.println("OK: cenários de análise do estoque.");
     }
