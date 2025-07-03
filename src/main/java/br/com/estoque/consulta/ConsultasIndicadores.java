@@ -91,4 +91,10 @@ public final class ConsultasIndicadores extends BaseConsultas {
         return Tabela.valor("Percentual",estoque.produtos().isEmpty() ? new BigDecimal("0.00") : BigDecimal.valueOf(estoque.produtos().stream().filter(p -> p.preco().signum() == 0).count()).multiply(new BigDecimal("100")).divide(BigDecimal.valueOf(estoque.produtos().size()),2,RoundingMode.HALF_UP));
     }
 
+
+    @Consulta(nome="taxa-atendimento-minimo", descricao="Calcula a proporção de produtos cujo mínimo está atendido")
+    public Tabela qTaxaAtendimentoMinimo(String[] args) {
+        return Tabela.valor("Percentual",estoque.produtos().isEmpty() ? new BigDecimal("0.00") : BigDecimal.valueOf(estoque.produtos().stream().filter(p -> p.quantidade() >= p.estoqueMinimo()).count()).multiply(new BigDecimal("100")).divide(BigDecimal.valueOf(estoque.produtos().size()),2,RoundingMode.HALF_UP));
+    }
+
 }
