@@ -1,0 +1,30 @@
+package br.com.estoque.consulta;
+
+import java.lang.reflect.*;
+import java.util.*;
+
+public final class FerramentasTabela {
+    private final Tabela tabela;
+    private final Map<String,Method> operacoes = new TreeMap<>();
+    public FerramentasTabela(Tabela tabela) {
+        this.tabela = Objects.requireNonNull(tabela);
+        for (var m : getClass().getDeclaredMethods()) {
+            var info = m.getAnnotation(Consulta.class);
+            if (info != null) operacoes.put(info.nome(),m);
+        }
+    }
+    public List<Consulta> catalogo() { return operacoes.values().stream().map(m -> m.getAnnotation(Consulta.class)).toList(); }
+    public Consulta descricao(String nome) {
+        if (!operacoes.containsKey(nome)) throw new IllegalArgumentException("Ferramenta desconhecida.");
+        return operacoes.get(nome).getAnnotation(Consulta.class);
+    }
+    public Object executar(String nome, String... args) {
+        if (descricao(nome).campos().length != args.length) throw new IllegalArgumentException("Argumentos incorretos.");
+        try { return operacoes.get(nome).invoke(this,(Object)args); }
+        catch (IllegalAccessException e) { throw new IllegalStateException(e); }
+        catch (InvocationTargetException e) {
+            if (e.getCause() instanceof RuntimeException causa) throw causa;
+            throw new IllegalStateException(e.getCause());
+        }
+    }
+}
