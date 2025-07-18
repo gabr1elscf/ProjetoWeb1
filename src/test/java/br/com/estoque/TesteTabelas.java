@@ -14,6 +14,7 @@ public final class TesteTabelas {
     public static void main(String[] args) throws Exception {
         verificar(exemplo().linhas().size() == 4,"Duplicatas permanecem no resultado original");
         rejeitar(IllegalArgumentException.class, () -> exemplo().indice("Ausente"));
+        { var t = exemplo(); verificar(t.primeiras(0).linhas().isEmpty(),"Limite zero preserva cabeçalho"); verificar(t.primeiras(2).linhas().size()==2,"Limita sem alterar origem"); }
         System.out.println("OK: transformações de relatórios.");
     }
 }
