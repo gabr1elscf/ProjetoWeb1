@@ -13,6 +13,7 @@ public final class TesteTabelas {
     }
     public static void main(String[] args) throws Exception {
         verificar(exemplo().linhas().size() == 4,"Duplicatas permanecem no resultado original");
+        rejeitar(IllegalArgumentException.class, () -> exemplo().indice("Ausente"));
         System.out.println("OK: transformações de relatórios.");
     }
 }
