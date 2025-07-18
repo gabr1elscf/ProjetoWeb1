@@ -1,0 +1,18 @@
+package br.com.estoque;
+
+import br.com.estoque.consulta.*;
+import java.util.*;
+import java.math.*;
+import static br.com.estoque.TesteBase.*;
+
+public final class TesteTabelas {
+    private static Tabela exemplo() {
+        return Tabela.criar(new String[]{"Código","Cor","Valor"}, List.of(
+            List.of("B"," azul ","10"),List.of("A","vermelho","2.50"),
+            List.of("B"," azul ","10"),List.of("C","","-3")));
+    }
+    public static void main(String[] args) throws Exception {
+        verificar(exemplo().linhas().size() == 4,"Duplicatas permanecem no resultado original");
+        System.out.println("OK: transformações de relatórios.");
+    }
+}
