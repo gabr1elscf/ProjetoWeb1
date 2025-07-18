@@ -35,4 +35,10 @@ public record Tabela(List<String> colunas, List<List<String>> linhas) {
         return indice;
     }
 
+
+    public Tabela primeiras(int quantidade) {
+        if (quantidade < 0) throw new IllegalArgumentException("Quantidade negativa.");
+        return new Tabela(colunas,linhas.stream().limit(quantidade).toList());
+    }
+
 }
