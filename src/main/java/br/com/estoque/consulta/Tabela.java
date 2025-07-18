@@ -28,4 +28,11 @@ public record Tabela(List<String> colunas, List<List<String>> linhas) {
         linhas.forEach(l -> saida.println(String.join(" | ", l)));
         saida.println(linhas.size() + " registro(s).");
     }
+
+    public int indice(String nome) {
+        int indice = colunas.indexOf(nome);
+        if (indice < 0) throw new IllegalArgumentException("Coluna não encontrada: " + nome);
+        return indice;
+    }
+
 }
