@@ -3,7 +3,7 @@ package br.com.estoque.ui;
 import br.com.estoque.modelo.*;
 import br.com.estoque.relatorio.Relatorios;
 import br.com.estoque.servico.EstoqueService;
-import br.com.estoque.consulta.Consultas;
+import br.com.estoque.consulta.*;
 import java.io.*;
 import java.math.BigDecimal;
 import java.nio.file.*;
@@ -111,7 +111,23 @@ public final class Console {
         var consulta = consultas.descricao(nome);
         String[] argumentos = new String[consulta.campos().length];
         for (int i = 0; i < argumentos.length; i++) argumentos[i] = ler(consulta.campos()[i]);
-        consultas.executar(nome, argumentos).exibir(saida);
+        Tabela resultado = consultas.executar(nome, argumentos);
+        while (true) {
+            resultado.exibir(saida);
+            String ferramenta = ler("Ferramenta de relatório (ajuda para listar, vazio para voltar)");
+            if (ferramenta.isEmpty()) return;
+            var ferramentas = new FerramentasTabela(resultado);
+            if (ferramenta.equalsIgnoreCase("ajuda")) {
+                ferramentas.catalogo().forEach(f -> saida.println(f.nome() + " | " + f.descricao()));
+                continue;
+            }
+            var info = ferramentas.descricao(ferramenta);
+            String[] params = new String[info.campos().length];
+            for (int i = 0; i < params.length; i++) params[i] = ler(info.campos()[i]);
+            Object retorno = ferramentas.executar(ferramenta,params);
+            if (retorno instanceof Tabela nova) resultado = nova;
+            else saida.println(retorno);
+        }
     }
 
     private void listarCategorias() {
