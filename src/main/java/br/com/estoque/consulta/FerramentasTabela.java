@@ -35,4 +35,8 @@ public final class FerramentasTabela {
     @Consulta(nome="ultimas", descricao="Seleciona as últimas linhas do relatório", campos={"Quantidade"})
     public Object ultimas(String[] args) { return tabela.ultimas(Integer.parseInt(args[0])); }
 
+
+    @Consulta(nome="pagina", descricao="Divide os relatórios em páginas de tamanho definido", campos={"Número da página","Tamanho"})
+    public Object pagina(String[] args) { return tabela.pagina(Integer.parseInt(args[0]),Integer.parseInt(args[1])); }
+
 }
