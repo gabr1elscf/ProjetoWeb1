@@ -27,4 +27,8 @@ public final class FerramentasTabela {
             throw new IllegalStateException(e.getCause());
         }
     }
+
+    @Consulta(nome="primeiras", descricao="Limita o relatório às primeiras linhas", campos={"Quantidade"})
+    public Object primeiras(String[] args) { return tabela.primeiras(Integer.parseInt(args[0])); }
+
 }
