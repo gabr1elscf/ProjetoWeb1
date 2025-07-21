@@ -60,4 +60,11 @@ public record Tabela(List<String> colunas, List<List<String>> linhas) {
         return new Tabela(List.of(nomes),linhas.stream().map(l -> Arrays.stream(indices).mapToObj(l::get).toList()).toList());
     }
 
+
+    public Tabela semColuna(String nome) {
+        int n = indice(nome);
+        var novas = new ArrayList<>(colunas); novas.remove(n);
+        return new Tabela(novas,linhas.stream().map(l -> {var r=new ArrayList<>(l);r.remove(n);return (List<String>)r;}).toList());
+    }
+
 }
