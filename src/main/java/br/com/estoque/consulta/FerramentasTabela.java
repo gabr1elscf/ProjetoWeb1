@@ -39,4 +39,8 @@ public final class FerramentasTabela {
     @Consulta(nome="pagina", descricao="Divide os relatórios em páginas de tamanho definido", campos={"Número da página","Tamanho"})
     public Object pagina(String[] args) { return tabela.pagina(Integer.parseInt(args[0]),Integer.parseInt(args[1])); }
 
+
+    @Consulta(nome="selecionar", descricao="Escolhe e reordena as colunas do relatório", campos={"Colunas separadas por vírgula"})
+    public Object selecionar(String[] args) { return tabela.selecionar(args[0].split(",")); }
+
 }
