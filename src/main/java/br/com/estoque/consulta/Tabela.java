@@ -41,4 +41,10 @@ public record Tabela(List<String> colunas, List<List<String>> linhas) {
         return new Tabela(colunas,linhas.stream().limit(quantidade).toList());
     }
 
+
+    public Tabela ultimas(int quantidade) {
+        if (quantidade < 0) throw new IllegalArgumentException("Quantidade negativa.");
+        return new Tabela(colunas,linhas.subList(Math.max(0,linhas.size()-quantidade),linhas.size()));
+    }
+
 }
