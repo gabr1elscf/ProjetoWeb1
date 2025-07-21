@@ -47,4 +47,11 @@ public record Tabela(List<String> colunas, List<List<String>> linhas) {
         return new Tabela(colunas,linhas.subList(Math.max(0,linhas.size()-quantidade),linhas.size()));
     }
 
+
+    public Tabela pagina(int numero, int tamanho) {
+        if (numero < 1 || tamanho < 1) throw new IllegalArgumentException("Página e tamanho devem ser positivos.");
+        long inicio = (long)(numero-1)*tamanho;
+        return new Tabela(colunas,linhas.stream().skip(inicio).limit(tamanho).toList());
+    }
+
 }
