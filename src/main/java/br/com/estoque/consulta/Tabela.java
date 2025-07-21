@@ -54,4 +54,10 @@ public record Tabela(List<String> colunas, List<List<String>> linhas) {
         return new Tabela(colunas,linhas.stream().skip(inicio).limit(tamanho).toList());
     }
 
+
+    public Tabela selecionar(String... nomes) {
+        var indices = Arrays.stream(nomes).mapToInt(this::indice).toArray();
+        return new Tabela(List.of(nomes),linhas.stream().map(l -> Arrays.stream(indices).mapToObj(l::get).toList()).toList());
+    }
+
 }
