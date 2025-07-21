@@ -31,4 +31,8 @@ public final class FerramentasTabela {
     @Consulta(nome="primeiras", descricao="Limita o relatório às primeiras linhas", campos={"Quantidade"})
     public Object primeiras(String[] args) { return tabela.primeiras(Integer.parseInt(args[0])); }
 
+
+    @Consulta(nome="ultimas", descricao="Seleciona as últimas linhas do relatório", campos={"Quantidade"})
+    public Object ultimas(String[] args) { return tabela.ultimas(Integer.parseInt(args[0])); }
+
 }
