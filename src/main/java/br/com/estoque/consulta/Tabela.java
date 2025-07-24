@@ -67,4 +67,11 @@ public record Tabela(List<String> colunas, List<List<String>> linhas) {
         return new Tabela(novas,linhas.stream().map(l -> {var r=new ArrayList<>(l);r.remove(n);return (List<String>)r;}).toList());
     }
 
+
+    public Tabela renomear(String atual, String novo) {
+        if (novo == null || novo.isBlank()) throw new IllegalArgumentException("Nome de coluna vazio.");
+        int n = indice(atual); var novas = new ArrayList<>(colunas); novas.set(n,novo.strip());
+        return new Tabela(novas,linhas);
+    }
+
 }
