@@ -21,6 +21,7 @@ public final class TesteTabelas {
         { var t = exemplo(); verificar(t.semColuna("Cor").linhas().get(1).equals(List.of("A","2.50")),"Remoção mantém associação entre código e valor"); }
         { var t = exemplo(); verificar(t.renomear("Valor","Preço").colunas().get(2).equals("Preço"),"Renomeia sem mudar dados"); rejeitar(IllegalArgumentException.class,()->t.renomear("Valor"," ")); }
         { var t = exemplo(); verificar(t.inverter().linhas().get(0).get(0).equals("C"),"Inversão mantém o cabeçalho"); verificar(t.linhas().get(0).get(0).equals("B"),"Origem permanece imutável"); }
+        { var t = exemplo(); verificar(t.distintas().linhas().size()==3,"Duplicata completa é removida"); verificar(t.linhas().size()==4,"Consulta original não muda"); }
         System.out.println("OK: transformações de relatórios.");
     }
 }
