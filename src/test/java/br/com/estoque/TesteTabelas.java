@@ -19,6 +19,7 @@ public final class TesteTabelas {
         { var t = exemplo(); verificar(t.pagina(2,3).linhas().size()==1,"Última página pode ser parcial"); verificar(t.pagina(9,3).linhas().isEmpty(),"Página fora do total é vazia"); rejeitar(IllegalArgumentException.class,()->t.pagina(0,3)); }
         { var t = exemplo(); verificar(t.selecionar("Valor","Código").linhas().get(0).equals(List.of("10","B")),"Projeção respeita ordem solicitada"); }
         { var t = exemplo(); verificar(t.semColuna("Cor").linhas().get(1).equals(List.of("A","2.50")),"Remoção mantém associação entre código e valor"); }
+        { var t = exemplo(); verificar(t.renomear("Valor","Preço").colunas().get(2).equals("Preço"),"Renomeia sem mudar dados"); rejeitar(IllegalArgumentException.class,()->t.renomear("Valor"," ")); }
         System.out.println("OK: transformações de relatórios.");
     }
 }
