@@ -85,4 +85,10 @@ public record Tabela(List<String> colunas, List<List<String>> linhas) {
         return new Tabela(colunas,linhas.stream().distinct().toList());
     }
 
+
+    public Tabela distintasPor(String coluna) {
+        int n = indice(coluna); Set<String> vistos = new HashSet<>();
+        return new Tabela(colunas,linhas.stream().filter(l -> vistos.add(l.get(n))).toList());
+    }
+
 }
