@@ -43,4 +43,8 @@ public final class FerramentasTabela {
     @Consulta(nome="selecionar", descricao="Escolhe e reordena as colunas do relatório", campos={"Colunas separadas por vírgula"})
     public Object selecionar(String[] args) { return tabela.selecionar(args[0].split(",")); }
 
+
+    @Consulta(nome="remover-coluna", descricao="Remove uma coluna da visualização", campos={"Coluna"})
+    public Object remover_coluna(String[] args) { return tabela.semColuna(args[0]); }
+
 }
