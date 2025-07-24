@@ -80,4 +80,9 @@ public record Tabela(List<String> colunas, List<List<String>> linhas) {
         return new Tabela(colunas,novas);
     }
 
+
+    public Tabela distintas() {
+        return new Tabela(colunas,linhas.stream().distinct().toList());
+    }
+
 }
