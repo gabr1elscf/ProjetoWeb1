@@ -51,4 +51,8 @@ public final class FerramentasTabela {
     @Consulta(nome="renomear-coluna", descricao="Renomeia um cabeçalho do relatório", campos={"Coluna atual","Novo nome"})
     public Object renomear_coluna(String[] args) { return tabela.renomear(args[0],args[1]); }
 
+
+    @Consulta(nome="inverter", descricao="Inverte a ordem das linhas sem mudar as colunas")
+    public Object inverter(String[] args) { return tabela.inverter(); }
+
 }
