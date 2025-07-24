@@ -74,4 +74,10 @@ public record Tabela(List<String> colunas, List<List<String>> linhas) {
         return new Tabela(novas,linhas);
     }
 
+
+    public Tabela inverter() {
+        var novas = new ArrayList<>(linhas); Collections.reverse(novas);
+        return new Tabela(colunas,novas);
+    }
+
 }
