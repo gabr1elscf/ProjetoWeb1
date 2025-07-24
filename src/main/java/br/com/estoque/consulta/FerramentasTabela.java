@@ -55,4 +55,8 @@ public final class FerramentasTabela {
     @Consulta(nome="inverter", descricao="Inverte a ordem das linhas sem mudar as colunas")
     public Object inverter(String[] args) { return tabela.inverter(); }
 
+
+    @Consulta(nome="distintas", descricao="Remove as linhas integralmente repetidas")
+    public Object distintas(String[] args) { return tabela.distintas(); }
+
 }
