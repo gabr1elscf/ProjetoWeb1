@@ -47,4 +47,8 @@ public final class FerramentasTabela {
     @Consulta(nome="remover-coluna", descricao="Remove uma coluna da visualização", campos={"Coluna"})
     public Object remover_coluna(String[] args) { return tabela.semColuna(args[0]); }
 
+
+    @Consulta(nome="renomear-coluna", descricao="Renomeia um cabeçalho do relatório", campos={"Coluna atual","Novo nome"})
+    public Object renomear_coluna(String[] args) { return tabela.renomear(args[0],args[1]); }
+
 }
