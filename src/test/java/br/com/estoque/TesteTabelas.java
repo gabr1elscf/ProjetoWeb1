@@ -24,6 +24,7 @@ public final class TesteTabelas {
         { var t = exemplo(); verificar(t.distintas().linhas().size()==3,"Duplicata completa é removida"); verificar(t.linhas().size()==4,"Consulta original não muda"); }
         { var t = exemplo(); verificar(t.distintasPor("Código").linhas().size()==3,"Mantém primeira ocorrência de cada código"); }
         { var t = exemplo(); verificar(t.ordenarTexto("Código").linhas().get(0).get(0).equals("A"),"Ordenação textual preserva linhas completas"); }
+        { var t = exemplo(); verificar(t.ordenarNumero("Valor").linhas().get(0).get(0).equals("C"),"Ordenação considera números negativos e decimais"); }
         System.out.println("OK: transformações de relatórios.");
     }
 }
