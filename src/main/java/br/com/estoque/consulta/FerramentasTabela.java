@@ -67,4 +67,8 @@ public final class FerramentasTabela {
     @Consulta(nome="ordenar-texto", descricao="Ordena alfabeticamente por uma coluna", campos={"Coluna"})
     public Object ordenar_texto(String[] args) { return tabela.ordenarTexto(args[0]); }
 
+
+    @Consulta(nome="ordenar-numero", descricao="Ordena valores como números decimais", campos={"Coluna numérica"})
+    public Object ordenar_numero(String[] args) { return tabela.ordenarNumero(args[0]); }
+
 }
