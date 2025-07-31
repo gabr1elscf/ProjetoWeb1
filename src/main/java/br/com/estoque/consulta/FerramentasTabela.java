@@ -63,4 +63,8 @@ public final class FerramentasTabela {
     @Consulta(nome="distintas-por", descricao="Mantém a primeira linha para cada valor de uma coluna", campos={"Coluna"})
     public Object distintas_por(String[] args) { return tabela.distintasPor(args[0]); }
 
+
+    @Consulta(nome="ordenar-texto", descricao="Ordena alfabeticamente por uma coluna", campos={"Coluna"})
+    public Object ordenar_texto(String[] args) { return tabela.ordenarTexto(args[0]); }
+
 }
