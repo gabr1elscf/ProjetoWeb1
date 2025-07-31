@@ -91,4 +91,10 @@ public record Tabela(List<String> colunas, List<List<String>> linhas) {
         return new Tabela(colunas,linhas.stream().filter(l -> vistos.add(l.get(n))).toList());
     }
 
+
+    public Tabela ordenarTexto(String coluna) {
+        int n = indice(coluna);
+        return new Tabela(colunas,linhas.stream().sorted(Comparator.comparing(l -> l.get(n),String.CASE_INSENSITIVE_ORDER)).toList());
+    }
+
 }
