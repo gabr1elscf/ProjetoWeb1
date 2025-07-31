@@ -59,4 +59,8 @@ public final class FerramentasTabela {
     @Consulta(nome="distintas", descricao="Remove as linhas integralmente repetidas")
     public Object distintas(String[] args) { return tabela.distintas(); }
 
+
+    @Consulta(nome="distintas-por", descricao="Mantém a primeira linha para cada valor de uma coluna", campos={"Coluna"})
+    public Object distintas_por(String[] args) { return tabela.distintasPor(args[0]); }
+
 }
