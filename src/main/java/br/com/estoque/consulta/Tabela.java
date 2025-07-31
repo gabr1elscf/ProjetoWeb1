@@ -97,4 +97,10 @@ public record Tabela(List<String> colunas, List<List<String>> linhas) {
         return new Tabela(colunas,linhas.stream().sorted(Comparator.comparing(l -> l.get(n),String.CASE_INSENSITIVE_ORDER)).toList());
     }
 
+
+    public Tabela ordenarNumero(String coluna) {
+        int n = indice(coluna);
+        return new Tabela(colunas,linhas.stream().sorted(Comparator.comparing(l -> new java.math.BigDecimal(l.get(n).replace(',','.')))).toList());
+    }
+
 }
