@@ -83,4 +83,8 @@ public final class FerramentasTabela {
     @Consulta(nome="expressao", descricao="Filtra células usando uma expressão regular", campos={"Coluna","Expressão regular"})
     public Object expressao(String[] args) { return tabela.expressao(args[0],args[1]); }
 
+
+    @Consulta(nome="faixa", descricao="Filtra uma coluna por intervalo numérico inclusivo", campos={"Coluna","Mínimo","Máximo"})
+    public Object faixa(String[] args) { return tabela.faixa(args[0],args[1],args[2]); }
+
 }
