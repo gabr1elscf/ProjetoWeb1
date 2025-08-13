@@ -115,4 +115,10 @@ public record Tabela(List<String> colunas, List<List<String>> linhas) {
         return new Tabela(colunas,linhas.stream().filter(l -> l.get(n).toLowerCase(Locale.ROOT).contains(busca)).toList());
     }
 
+
+    public Tabela expressao(String coluna, String regex) {
+        int n = indice(coluna); var padrao = java.util.regex.Pattern.compile(regex);
+        return new Tabela(colunas,linhas.stream().filter(l -> padrao.matcher(l.get(n)).find()).toList());
+    }
+
 }
