@@ -71,4 +71,8 @@ public final class FerramentasTabela {
     @Consulta(nome="ordenar-numero", descricao="Ordena valores como números decimais", campos={"Coluna numérica"})
     public Object ordenar_numero(String[] args) { return tabela.ordenarNumero(args[0]); }
 
+
+    @Consulta(nome="igual", descricao="Filtra linhas pelo valor exato de uma coluna", campos={"Coluna","Valor exato"})
+    public Object igual(String[] args) { return tabela.igual(args[0],args[1]); }
+
 }
