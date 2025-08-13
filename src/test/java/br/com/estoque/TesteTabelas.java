@@ -27,6 +27,7 @@ public final class TesteTabelas {
         { var t = exemplo(); verificar(t.ordenarNumero("Valor").linhas().get(0).get(0).equals("C"),"Ordenação considera números negativos e decimais"); }
         { var t = exemplo(); verificar(t.igual("Código","B").linhas().size()==2,"Filtro preserva ambas as ocorrências"); verificar(t.igual("Código","Z").linhas().isEmpty(),"Ausência produz tabela vazia"); }
         { var t = exemplo(); verificar(t.contem("Cor","AZUL").linhas().size()==2,"Busca ignora diferença entre maiúsculas e minúsculas"); }
+        { var t = exemplo(); verificar(t.expressao("Código","^[AC]$").linhas().size()==2,"Expressão pode selecionar múltiplos códigos"); rejeitar(IllegalArgumentException.class,()->t.expressao("Código","[")); }
         System.out.println("OK: transformações de relatórios.");
     }
 }
