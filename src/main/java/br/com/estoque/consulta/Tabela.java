@@ -128,4 +128,10 @@ public record Tabela(List<String> colunas, List<List<String>> linhas) {
         return new Tabela(colunas,linhas.stream().filter(l -> {var v=new java.math.BigDecimal(l.get(n).replace(',','.'));return v.compareTo(min)>=0 && v.compareTo(max)<=0;}).toList());
     }
 
+
+    public java.math.BigDecimal somar(String coluna) {
+        int n=indice(coluna);
+        return linhas.stream().map(l -> new java.math.BigDecimal(l.get(n).replace(',','.'))).reduce(java.math.BigDecimal.ZERO,java.math.BigDecimal::add);
+    }
+
 }
