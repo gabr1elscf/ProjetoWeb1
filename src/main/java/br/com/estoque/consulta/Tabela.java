@@ -109,4 +109,10 @@ public record Tabela(List<String> colunas, List<List<String>> linhas) {
         return new Tabela(colunas,linhas.stream().filter(l -> l.get(n).equals(valor)).toList());
     }
 
+
+    public Tabela contem(String coluna, String trecho) {
+        int n = indice(coluna); String busca = trecho.toLowerCase(Locale.ROOT);
+        return new Tabela(colunas,linhas.stream().filter(l -> l.get(n).toLowerCase(Locale.ROOT).contains(busca)).toList());
+    }
+
 }
