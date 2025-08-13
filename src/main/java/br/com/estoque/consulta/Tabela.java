@@ -121,4 +121,11 @@ public record Tabela(List<String> colunas, List<List<String>> linhas) {
         return new Tabela(colunas,linhas.stream().filter(l -> padrao.matcher(l.get(n)).find()).toList());
     }
 
+
+    public Tabela faixa(String coluna, String minimo, String maximo) {
+        int n = indice(coluna); var min = new java.math.BigDecimal(minimo.replace(',','.')); var max = new java.math.BigDecimal(maximo.replace(',','.'));
+        if (min.compareTo(max)>0) throw new IllegalArgumentException("Faixa invertida.");
+        return new Tabela(colunas,linhas.stream().filter(l -> {var v=new java.math.BigDecimal(l.get(n).replace(',','.'));return v.compareTo(min)>=0 && v.compareTo(max)<=0;}).toList());
+    }
+
 }
