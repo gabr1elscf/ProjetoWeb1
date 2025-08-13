@@ -79,4 +79,8 @@ public final class FerramentasTabela {
     @Consulta(nome="contem", descricao="Busca um trecho de texto em uma coluna", campos={"Coluna","Parte do texto"})
     public Object contem(String[] args) { return tabela.contem(args[0],args[1]); }
 
+
+    @Consulta(nome="expressao", descricao="Filtra células usando uma expressão regular", campos={"Coluna","Expressão regular"})
+    public Object expressao(String[] args) { return tabela.expressao(args[0],args[1]); }
+
 }
