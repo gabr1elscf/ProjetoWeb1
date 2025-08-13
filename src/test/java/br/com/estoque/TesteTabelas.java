@@ -26,6 +26,7 @@ public final class TesteTabelas {
         { var t = exemplo(); verificar(t.ordenarTexto("Código").linhas().get(0).get(0).equals("A"),"Ordenação textual preserva linhas completas"); }
         { var t = exemplo(); verificar(t.ordenarNumero("Valor").linhas().get(0).get(0).equals("C"),"Ordenação considera números negativos e decimais"); }
         { var t = exemplo(); verificar(t.igual("Código","B").linhas().size()==2,"Filtro preserva ambas as ocorrências"); verificar(t.igual("Código","Z").linhas().isEmpty(),"Ausência produz tabela vazia"); }
+        { var t = exemplo(); verificar(t.contem("Cor","AZUL").linhas().size()==2,"Busca ignora diferença entre maiúsculas e minúsculas"); }
         System.out.println("OK: transformações de relatórios.");
     }
 }
