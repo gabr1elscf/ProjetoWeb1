@@ -28,6 +28,7 @@ public final class TesteTabelas {
         { var t = exemplo(); verificar(t.igual("Código","B").linhas().size()==2,"Filtro preserva ambas as ocorrências"); verificar(t.igual("Código","Z").linhas().isEmpty(),"Ausência produz tabela vazia"); }
         { var t = exemplo(); verificar(t.contem("Cor","AZUL").linhas().size()==2,"Busca ignora diferença entre maiúsculas e minúsculas"); }
         { var t = exemplo(); verificar(t.expressao("Código","^[AC]$").linhas().size()==2,"Expressão pode selecionar múltiplos códigos"); rejeitar(IllegalArgumentException.class,()->t.expressao("Código","[")); }
+        { var t = exemplo(); verificar(t.faixa("Valor","2,50","10").linhas().size()==3,"Faixa aceita vírgula e inclui os limites"); }
         System.out.println("OK: transformações de relatórios.");
     }
 }
