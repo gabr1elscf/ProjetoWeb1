@@ -75,4 +75,8 @@ public final class FerramentasTabela {
     @Consulta(nome="igual", descricao="Filtra linhas pelo valor exato de uma coluna", campos={"Coluna","Valor exato"})
     public Object igual(String[] args) { return tabela.igual(args[0],args[1]); }
 
+
+    @Consulta(nome="contem", descricao="Busca um trecho de texto em uma coluna", campos={"Coluna","Parte do texto"})
+    public Object contem(String[] args) { return tabela.contem(args[0],args[1]); }
+
 }
