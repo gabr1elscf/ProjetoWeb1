@@ -87,4 +87,8 @@ public final class FerramentasTabela {
     @Consulta(nome="faixa", descricao="Filtra uma coluna por intervalo numérico inclusivo", campos={"Coluna","Mínimo","Máximo"})
     public Object faixa(String[] args) { return tabela.faixa(args[0],args[1],args[2]); }
 
+
+    @Consulta(nome="somar", descricao="Calcula a soma decimal de uma coluna", campos={"Coluna numérica"})
+    public Object somar(String[] args) { return Tabela.valor("Resultado",tabela.somar(args[0])); }
+
 }
