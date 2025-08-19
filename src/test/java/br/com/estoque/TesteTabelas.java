@@ -29,6 +29,7 @@ public final class TesteTabelas {
         { var t = exemplo(); verificar(t.contem("Cor","AZUL").linhas().size()==2,"Busca ignora diferença entre maiúsculas e minúsculas"); }
         { var t = exemplo(); verificar(t.expressao("Código","^[AC]$").linhas().size()==2,"Expressão pode selecionar múltiplos códigos"); rejeitar(IllegalArgumentException.class,()->t.expressao("Código","[")); }
         { var t = exemplo(); verificar(t.faixa("Valor","2,50","10").linhas().size()==3,"Faixa aceita vírgula e inclui os limites"); }
+        { var t = exemplo(); verificar(t.somar("Valor").compareTo(new BigDecimal("19.50"))==0,"Agregação preserva valores negativos e decimais"); verificar(t.primeiras(0).somar("Valor").signum()==0,"Agregação vazia retorna zero"); }
         System.out.println("OK: transformações de relatórios.");
     }
 }
