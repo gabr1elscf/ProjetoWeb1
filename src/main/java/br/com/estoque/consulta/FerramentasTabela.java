@@ -91,4 +91,8 @@ public final class FerramentasTabela {
     @Consulta(nome="somar", descricao="Calcula a soma decimal de uma coluna", campos={"Coluna numérica"})
     public Object somar(String[] args) { return Tabela.valor("Resultado",tabela.somar(args[0])); }
 
+
+    @Consulta(nome="menor", descricao="Calcula o menor valor de uma coluna", campos={"Coluna numérica"})
+    public Object menor(String[] args) { return Tabela.valor("Resultado",tabela.menor(args[0])); }
+
 }
