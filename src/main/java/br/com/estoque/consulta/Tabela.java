@@ -134,4 +134,10 @@ public record Tabela(List<String> colunas, List<List<String>> linhas) {
         return linhas.stream().map(l -> new java.math.BigDecimal(l.get(n).replace(',','.'))).reduce(java.math.BigDecimal.ZERO,java.math.BigDecimal::add);
     }
 
+
+    public java.math.BigDecimal menor(String coluna) {
+        int n=indice(coluna);
+        return linhas.stream().map(l -> new java.math.BigDecimal(l.get(n).replace(',','.'))).min(java.math.BigDecimal::compareTo).orElse(java.math.BigDecimal.ZERO);
+    }
+
 }
