@@ -146,4 +146,9 @@ public record Tabela(List<String> colunas, List<List<String>> linhas) {
         return linhas.stream().map(l -> new java.math.BigDecimal(l.get(n).replace(',','.'))).max(java.math.BigDecimal::compareTo).orElse(java.math.BigDecimal.ZERO);
     }
 
+
+    public java.math.BigDecimal media(String coluna) {
+        return linhas.isEmpty() ? new java.math.BigDecimal("0.00") : somar(coluna).divide(java.math.BigDecimal.valueOf(linhas.size()),2,java.math.RoundingMode.HALF_UP);
+    }
+
 }
