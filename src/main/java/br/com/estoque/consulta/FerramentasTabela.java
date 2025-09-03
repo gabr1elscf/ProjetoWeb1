@@ -99,4 +99,8 @@ public final class FerramentasTabela {
     @Consulta(nome="maior", descricao="Calcula o maior valor de uma coluna", campos={"Coluna numérica"})
     public Object maior(String[] args) { return Tabela.valor("Resultado",tabela.maior(args[0])); }
 
+
+    @Consulta(nome="media", descricao="Calcula a média dos valores de uma coluna", campos={"Coluna numérica"})
+    public Object media(String[] args) { return Tabela.valor("Média",tabela.media(args[0])); }
+
 }
