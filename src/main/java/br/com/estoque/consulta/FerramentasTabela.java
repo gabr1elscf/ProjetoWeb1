@@ -107,4 +107,8 @@ public final class FerramentasTabela {
     @Consulta(nome="contar-por", descricao="Conta as ocorrências de cada valor de uma coluna", campos={"Coluna"})
     public Object contar_por(String[] args) { return tabela.contarPor(args[0]); }
 
+
+    @Consulta(nome="somar-por", descricao="Totaliza uma coluna numérica por grupo", campos={"Coluna de grupo","Coluna numérica"})
+    public Object somar_por(String[] args) { return tabela.somarPor(args[0],args[1]); }
+
 }
