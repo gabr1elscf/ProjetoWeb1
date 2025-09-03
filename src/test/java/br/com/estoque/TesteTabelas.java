@@ -34,6 +34,7 @@ public final class TesteTabelas {
         { var t = exemplo(); verificar(t.maior("Valor").compareTo(new BigDecimal("10"))==0,"Agregação preserva valores negativos e decimais"); verificar(t.primeiras(0).maior("Valor").signum()==0,"Agregação vazia retorna zero"); }
         { var t = exemplo(); verificar(t.media("Valor").equals(new BigDecimal("4.88")),"Média arredonda somente o resultado final"); }
         { var t = exemplo(); verificar(t.contarPor("Código").linhas().get(0).equals(List.of("B","2")),"Grupos preservam a ordem da primeira ocorrência"); }
+        { var t = exemplo(); verificar(t.somarPor("Código","Valor").linhas().get(0).equals(List.of("B","20")),"Soma agrupa linhas repetidas e conserva sinais"); }
         System.out.println("OK: transformações de relatórios.");
     }
 }
