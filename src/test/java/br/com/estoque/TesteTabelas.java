@@ -32,6 +32,7 @@ public final class TesteTabelas {
         { var t = exemplo(); verificar(t.somar("Valor").compareTo(new BigDecimal("19.50"))==0,"Agregação preserva valores negativos e decimais"); verificar(t.primeiras(0).somar("Valor").signum()==0,"Agregação vazia retorna zero"); }
         { var t = exemplo(); verificar(t.menor("Valor").compareTo(new BigDecimal("-3"))==0,"Agregação preserva valores negativos e decimais"); verificar(t.primeiras(0).menor("Valor").signum()==0,"Agregação vazia retorna zero"); }
         { var t = exemplo(); verificar(t.maior("Valor").compareTo(new BigDecimal("10"))==0,"Agregação preserva valores negativos e decimais"); verificar(t.primeiras(0).maior("Valor").signum()==0,"Agregação vazia retorna zero"); }
+        { var t = exemplo(); verificar(t.media("Valor").equals(new BigDecimal("4.88")),"Média arredonda somente o resultado final"); }
         System.out.println("OK: transformações de relatórios.");
     }
 }
