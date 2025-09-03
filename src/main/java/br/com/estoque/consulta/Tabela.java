@@ -164,4 +164,11 @@ public record Tabela(List<String> colunas, List<List<String>> linhas) {
         return Tabela.criar(new String[]{grupo,"Total de "+valor},grupos.entrySet().stream().map(e -> List.of(e.getKey(),e.getValue())).toList());
     }
 
+
+    public Tabela transpor() {
+        var cabecalho=new ArrayList<String>(); cabecalho.add("Campo"); for(int i=0;i<linhas.size();i++) cabecalho.add("Registro "+(i+1));
+        var resultado=new ArrayList<List<String>>(); for(int c=0;c<colunas.size();c++){var linha=new ArrayList<String>();linha.add(colunas.get(c));for(var original:linhas) linha.add(original.get(c));resultado.add(linha);}
+        return new Tabela(cabecalho,resultado);
+    }
+
 }
