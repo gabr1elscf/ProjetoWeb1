@@ -103,4 +103,8 @@ public final class FerramentasTabela {
     @Consulta(nome="media", descricao="Calcula a média dos valores de uma coluna", campos={"Coluna numérica"})
     public Object media(String[] args) { return Tabela.valor("Média",tabela.media(args[0])); }
 
+
+    @Consulta(nome="contar-por", descricao="Conta as ocorrências de cada valor de uma coluna", campos={"Coluna"})
+    public Object contar_por(String[] args) { return tabela.contarPor(args[0]); }
+
 }
