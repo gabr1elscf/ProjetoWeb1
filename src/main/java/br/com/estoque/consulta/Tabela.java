@@ -151,4 +151,10 @@ public record Tabela(List<String> colunas, List<List<String>> linhas) {
         return linhas.isEmpty() ? new java.math.BigDecimal("0.00") : somar(coluna).divide(java.math.BigDecimal.valueOf(linhas.size()),2,java.math.RoundingMode.HALF_UP);
     }
 
+
+    public Tabela contarPor(String coluna) {
+        int n=indice(coluna); var grupos=new LinkedHashMap<String,Long>(); linhas.forEach(l -> grupos.merge(l.get(n),1L,Long::sum));
+        return Tabela.criar(new String[]{coluna,"Ocorrências"},grupos.entrySet().stream().map(e -> List.of(e.getKey(),e.getValue())).toList());
+    }
+
 }
