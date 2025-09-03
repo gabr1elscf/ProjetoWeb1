@@ -157,4 +157,11 @@ public record Tabela(List<String> colunas, List<List<String>> linhas) {
         return Tabela.criar(new String[]{coluna,"Ocorrências"},grupos.entrySet().stream().map(e -> List.of(e.getKey(),e.getValue())).toList());
     }
 
+
+    public Tabela somarPor(String grupo, String valor) {
+        int g=indice(grupo),v=indice(valor); var grupos=new LinkedHashMap<String,java.math.BigDecimal>();
+        linhas.forEach(l -> grupos.merge(l.get(g),new java.math.BigDecimal(l.get(v).replace(',','.')),java.math.BigDecimal::add));
+        return Tabela.criar(new String[]{grupo,"Total de "+valor},grupos.entrySet().stream().map(e -> List.of(e.getKey(),e.getValue())).toList());
+    }
+
 }
