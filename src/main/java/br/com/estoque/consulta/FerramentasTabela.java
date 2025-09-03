@@ -95,4 +95,8 @@ public final class FerramentasTabela {
     @Consulta(nome="menor", descricao="Calcula o menor valor de uma coluna", campos={"Coluna numérica"})
     public Object menor(String[] args) { return Tabela.valor("Resultado",tabela.menor(args[0])); }
 
+
+    @Consulta(nome="maior", descricao="Calcula o maior valor de uma coluna", campos={"Coluna numérica"})
+    public Object maior(String[] args) { return Tabela.valor("Resultado",tabela.maior(args[0])); }
+
 }
