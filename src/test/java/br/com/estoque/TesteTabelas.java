@@ -36,6 +36,7 @@ public final class TesteTabelas {
         { var t = exemplo(); verificar(t.contarPor("Código").linhas().get(0).equals(List.of("B","2")),"Grupos preservam a ordem da primeira ocorrência"); }
         { var t = exemplo(); verificar(t.somarPor("Código","Valor").linhas().get(0).equals(List.of("B","20")),"Soma agrupa linhas repetidas e conserva sinais"); }
         { var t = exemplo(); verificar(t.transpor().linhas().get(2).equals(List.of("Valor","10","2.50","10","-3")),"Transposição preserva cabeçalhos como primeira célula"); }
+        { var t = exemplo(); verificar(t.csv().startsWith("\uFEFF\"Código\";"),"CSV inclui BOM e cabeçalho"); verificar(t.csv().contains("\"'-3\""),"CSV protege valores iniciados por sinal"); }
         System.out.println("OK: transformações de relatórios.");
     }
 }
