@@ -123,4 +123,8 @@ public final class FerramentasTabela {
     @Consulta(nome="tsv", descricao="Converte o resultado para texto separado por tabulações")
     public Object tsv(String[] args) { return tabela.tsv(); }
 
+
+    @Consulta(nome="json", descricao="Exporta as linhas como objetos JSON")
+    public Object json(String[] args) { return tabela.json(); }
+
 }
