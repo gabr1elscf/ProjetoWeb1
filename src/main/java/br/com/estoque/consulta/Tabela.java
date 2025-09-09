@@ -183,4 +183,10 @@ public record Tabela(List<String> colunas, List<List<String>> linhas) {
         return todas.stream().map(l -> l.stream().map(s -> s.replace('\t',' ').replace('\r',' ').replace('\n',' ')).collect(java.util.stream.Collectors.joining("\t"))).collect(java.util.stream.Collectors.joining("\n"))+"\n";
     }
 
+
+    public String json() {
+        java.util.function.Function<String,String> citar=s -> {var b=new StringBuilder("\"");for(int i=0;i<s.length();i++){char c=s.charAt(i);switch(c){case '\\' -> b.append("\\\\");case '"' -> b.append("\\\"");case '\n' -> b.append("\\n");case '\r' -> b.append("\\r");case '\t' -> b.append("\\t");default -> {if(c<32)b.append(String.format("\\u%04x",(int)c));else b.append(c);}}}return b.append('"').toString();};
+        return linhas.stream().map(l -> {var pares=new ArrayList<String>();for(int i=0;i<colunas.size();i++)pares.add(citar.apply(colunas.get(i))+":"+citar.apply(l.get(i)));return "{"+String.join(",",pares)+"}";}).collect(java.util.stream.Collectors.joining(",","[","]"));
+    }
+
 }
