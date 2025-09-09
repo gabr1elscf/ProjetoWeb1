@@ -111,4 +111,8 @@ public final class FerramentasTabela {
     @Consulta(nome="somar-por", descricao="Totaliza uma coluna numérica por grupo", campos={"Coluna de grupo","Coluna numérica"})
     public Object somar_por(String[] args) { return tabela.somarPor(args[0],args[1]); }
 
+
+    @Consulta(nome="transpor", descricao="Alterna linhas e colunas para facilitar a comparação")
+    public Object transpor(String[] args) { return tabela.transpor(); }
+
 }
