@@ -119,4 +119,8 @@ public final class FerramentasTabela {
     @Consulta(nome="csv", descricao="Converte a visualização para CSV com proteção contra fórmulas")
     public Object csv(String[] args) { return tabela.csv(); }
 
+
+    @Consulta(nome="tsv", descricao="Converte o resultado para texto separado por tabulações")
+    public Object tsv(String[] args) { return tabela.tsv(); }
+
 }
