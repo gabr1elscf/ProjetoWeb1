@@ -115,4 +115,8 @@ public final class FerramentasTabela {
     @Consulta(nome="transpor", descricao="Alterna linhas e colunas para facilitar a comparação")
     public Object transpor(String[] args) { return tabela.transpor(); }
 
+
+    @Consulta(nome="csv", descricao="Converte a visualização para CSV com proteção contra fórmulas")
+    public Object csv(String[] args) { return tabela.csv(); }
+
 }
