@@ -127,4 +127,8 @@ public final class FerramentasTabela {
     @Consulta(nome="json", descricao="Exporta as linhas como objetos JSON")
     public Object json(String[] args) { return tabela.json(); }
 
+
+    @Consulta(nome="markdown", descricao="Formata o relatório como uma tabela Markdown")
+    public Object markdown(String[] args) { return tabela.markdown(); }
+
 }
