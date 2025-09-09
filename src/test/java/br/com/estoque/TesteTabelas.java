@@ -38,6 +38,7 @@ public final class TesteTabelas {
         { var t = exemplo(); verificar(t.transpor().linhas().get(2).equals(List.of("Valor","10","2.50","10","-3")),"Transposição preserva cabeçalhos como primeira célula"); }
         { var t = exemplo(); verificar(t.csv().startsWith("\uFEFF\"Código\";"),"CSV inclui BOM e cabeçalho"); verificar(t.csv().contains("\"'-3\""),"CSV protege valores iniciados por sinal"); }
         { var t = exemplo(); verificar(t.tsv().startsWith("Código\tCor\tValor\n"),"TSV usa tabulação entre colunas"); }
+        { var t = exemplo(); verificar(t.json().startsWith("[{\"Código\":\"B\""),"JSON associa nomes de coluna aos valores"); verificar(t.primeiras(0).json().equals("[]"),"JSON vazio é uma lista válida"); }
         System.out.println("OK: transformações de relatórios.");
     }
 }
