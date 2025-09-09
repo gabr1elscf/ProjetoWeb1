@@ -189,4 +189,10 @@ public record Tabela(List<String> colunas, List<List<String>> linhas) {
         return linhas.stream().map(l -> {var pares=new ArrayList<String>();for(int i=0;i<colunas.size();i++)pares.add(citar.apply(colunas.get(i))+":"+citar.apply(l.get(i)));return "{"+String.join(",",pares)+"}";}).collect(java.util.stream.Collectors.joining(",","[","]"));
     }
 
+
+    public String markdown() {
+        java.util.function.Function<List<String>,String> linha=l -> "| "+l.stream().map(s -> s.replace("&","&amp;").replace("<","&lt;").replace(">","&gt;").replace("|","\\|").replace("\r","").replace("\n","<br>")).collect(java.util.stream.Collectors.joining(" | "))+" |\n";
+        var texto=new StringBuilder(linha.apply(colunas));texto.append(linha.apply(Collections.nCopies(colunas.size(),"---")));linhas.forEach(l -> texto.append(linha.apply(l)));return texto.toString();
+    }
+
 }
