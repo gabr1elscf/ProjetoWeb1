@@ -177,4 +177,10 @@ public record Tabela(List<String> colunas, List<List<String>> linhas) {
         return "\uFEFF"+todas.stream().map(l -> l.stream().map(s -> {String inicio=s.stripLeading();String seguro=!inicio.isEmpty() && "=+-@".indexOf(inicio.charAt(0))>=0 ? "'"+s:s;return "\""+seguro.replace("\"","\"\"")+"\"";}).collect(java.util.stream.Collectors.joining(";"))).collect(java.util.stream.Collectors.joining("\r\n"))+"\r\n";
     }
 
+
+    public String tsv() {
+        var todas=new ArrayList<List<String>>();todas.add(colunas);todas.addAll(linhas);
+        return todas.stream().map(l -> l.stream().map(s -> s.replace('\t',' ').replace('\r',' ').replace('\n',' ')).collect(java.util.stream.Collectors.joining("\t"))).collect(java.util.stream.Collectors.joining("\n"))+"\n";
+    }
+
 }
