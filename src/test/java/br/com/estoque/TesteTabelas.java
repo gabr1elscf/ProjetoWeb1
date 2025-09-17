@@ -41,6 +41,7 @@ public final class TesteTabelas {
         { var t = exemplo(); verificar(t.json().startsWith("[{\"Código\":\"B\""),"JSON associa nomes de coluna aos valores"); verificar(t.primeiras(0).json().equals("[]"),"JSON vazio é uma lista válida"); }
         { var t = exemplo(); verificar(t.markdown().contains("| --- | --- | --- |"),"Markdown tem linha separadora de cabeçalho"); }
         { var t = exemplo(); verificar(t.html().contains("<th>Código</th>"),"HTML diferencia cabeçalho e dados"); verificar(Tabela.criar(new String[]{"<"},List.of(List.of("<script>"))).html().contains("&lt;script&gt;"),"HTML escapa conteúdo do usuário"); }
+        { var t = exemplo(); verificar(t.aparar("Cor").linhas().get(0).get(1).equals("azul"),"Transformação textual preserva as outras colunas"); }
         System.out.println("OK: transformações de relatórios.");
     }
 }
