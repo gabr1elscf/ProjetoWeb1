@@ -139,4 +139,8 @@ public final class FerramentasTabela {
     @Consulta(nome="aparar", descricao="Aplica a remoção de espaços nas células de uma coluna", campos={"Coluna"})
     public Object aparar(String[] args) { return tabela.aparar(args[0]); }
 
+
+    @Consulta(nome="maiusculas", descricao="Aplica a conversão para maiúsculas de uma coluna", campos={"Coluna"})
+    public Object maiusculas(String[] args) { return tabela.maiusculas(args[0]); }
+
 }
