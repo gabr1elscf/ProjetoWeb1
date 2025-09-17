@@ -201,4 +201,10 @@ public record Tabela(List<String> colunas, List<List<String>> linhas) {
         var b=new StringBuilder("<table><thead><tr>");colunas.forEach(c -> b.append("<th>").append(escapar.apply(c)).append("</th>"));b.append("</tr></thead><tbody>");for(var l:linhas){b.append("<tr>");l.forEach(v -> b.append("<td>").append(escapar.apply(v)).append("</td>"));b.append("</tr>");}return b.append("</tbody></table>").toString();
     }
 
+
+    public Tabela aparar(String coluna) {
+        int n=indice(coluna);
+        return new Tabela(colunas,linhas.stream().map(l -> {var nova=new ArrayList<>(l);nova.set(n,l.get(n).strip());return (List<String>)nova;}).toList());
+    }
+
 }
