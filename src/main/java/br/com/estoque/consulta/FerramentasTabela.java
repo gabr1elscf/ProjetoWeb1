@@ -135,4 +135,8 @@ public final class FerramentasTabela {
     @Consulta(nome="html", descricao="Formata a visualização como HTML com caracteres escapados")
     public Object html(String[] args) { return tabela.html(); }
 
+
+    @Consulta(nome="aparar", descricao="Aplica a remoção de espaços nas células de uma coluna", campos={"Coluna"})
+    public Object aparar(String[] args) { return tabela.aparar(args[0]); }
+
 }
