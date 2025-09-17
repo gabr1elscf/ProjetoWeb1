@@ -195,4 +195,10 @@ public record Tabela(List<String> colunas, List<List<String>> linhas) {
         var texto=new StringBuilder(linha.apply(colunas));texto.append(linha.apply(Collections.nCopies(colunas.size(),"---")));linhas.forEach(l -> texto.append(linha.apply(l)));return texto.toString();
     }
 
+
+    public String html() {
+        java.util.function.Function<String,String> escapar=s -> s.replace("&","&amp;").replace("<","&lt;").replace(">","&gt;").replace("\"","&quot;").replace("'","&#39;");
+        var b=new StringBuilder("<table><thead><tr>");colunas.forEach(c -> b.append("<th>").append(escapar.apply(c)).append("</th>"));b.append("</tr></thead><tbody>");for(var l:linhas){b.append("<tr>");l.forEach(v -> b.append("<td>").append(escapar.apply(v)).append("</td>"));b.append("</tr>");}return b.append("</tbody></table>").toString();
+    }
+
 }
