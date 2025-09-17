@@ -207,4 +207,10 @@ public record Tabela(List<String> colunas, List<List<String>> linhas) {
         return new Tabela(colunas,linhas.stream().map(l -> {var nova=new ArrayList<>(l);nova.set(n,l.get(n).strip());return (List<String>)nova;}).toList());
     }
 
+
+    public Tabela maiusculas(String coluna) {
+        int n=indice(coluna);
+        return new Tabela(colunas,linhas.stream().map(l -> {var nova=new ArrayList<>(l);nova.set(n,l.get(n).toUpperCase(Locale.ROOT));return (List<String>)nova;}).toList());
+    }
+
 }
