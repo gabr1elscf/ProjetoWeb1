@@ -131,4 +131,8 @@ public final class FerramentasTabela {
     @Consulta(nome="markdown", descricao="Formata o relatório como uma tabela Markdown")
     public Object markdown(String[] args) { return tabela.markdown(); }
 
+
+    @Consulta(nome="html", descricao="Formata a visualização como HTML com caracteres escapados")
+    public Object html(String[] args) { return tabela.html(); }
+
 }
