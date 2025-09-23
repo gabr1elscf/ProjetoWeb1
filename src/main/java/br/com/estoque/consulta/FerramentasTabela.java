@@ -143,4 +143,8 @@ public final class FerramentasTabela {
     @Consulta(nome="maiusculas", descricao="Aplica a conversão para maiúsculas de uma coluna", campos={"Coluna"})
     public Object maiusculas(String[] args) { return tabela.maiusculas(args[0]); }
 
+
+    @Consulta(nome="minusculas", descricao="Aplica a conversão para minúsculas de uma coluna", campos={"Coluna"})
+    public Object minusculas(String[] args) { return tabela.minusculas(args[0]); }
+
 }
