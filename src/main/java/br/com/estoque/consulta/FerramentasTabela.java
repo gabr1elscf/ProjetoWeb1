@@ -155,4 +155,8 @@ public final class FerramentasTabela {
     @Consulta(nome="preenchidas", descricao="Mantém somente linhas com uma coluna preenchida", campos={"Coluna"})
     public Object preenchidas(String[] args) { return tabela.preenchidas(args[0]); }
 
+
+    @Consulta(nome="truncar", descricao="Limita o tamanho do texto exibido em uma coluna", campos={"Coluna","Quantidade de caracteres"})
+    public Object truncar(String[] args) { return tabela.truncar(args[0],Integer.parseInt(args[1])); }
+
 }
