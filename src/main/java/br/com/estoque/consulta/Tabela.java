@@ -225,4 +225,9 @@ public record Tabela(List<String> colunas, List<List<String>> linhas) {
         int n=indice(coluna);return new Tabela(colunas,linhas.stream().map(l -> {var r=new ArrayList<>(l);r.set(n,l.get(n).replace(antigo,novo));return (List<String>)r;}).toList());
     }
 
+
+    public Tabela preenchidas(String coluna) {
+        int n=indice(coluna);return new Tabela(colunas,linhas.stream().filter(l -> !l.get(n).isBlank()).toList());
+    }
+
 }
