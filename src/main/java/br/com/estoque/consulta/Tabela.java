@@ -230,4 +230,10 @@ public record Tabela(List<String> colunas, List<List<String>> linhas) {
         int n=indice(coluna);return new Tabela(colunas,linhas.stream().filter(l -> !l.get(n).isBlank()).toList());
     }
 
+
+    public Tabela truncar(String coluna, int tamanho) {
+        if(tamanho<1)throw new IllegalArgumentException("Tamanho deve ser positivo.");int n=indice(coluna);
+        return new Tabela(colunas,linhas.stream().map(l -> {var r=new ArrayList<>(l);String v=l.get(n);r.set(n,v.length()>tamanho?v.substring(0,tamanho):v);return (List<String>)r;}).toList());
+    }
+
 }
