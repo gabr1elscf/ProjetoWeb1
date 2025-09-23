@@ -46,6 +46,7 @@ public final class TesteTabelas {
         { var t = exemplo(); verificar(t.minusculas("Cor").linhas().get(0).get(1).equals(" azul "),"Transformação textual preserva as outras colunas"); }
         { var t = exemplo(); verificar(t.substituir("Cor","azul","verde").linhas().get(0).get(1).equals(" verde "),"Substituição é literal e mantém espaços"); }
         { var t = exemplo(); verificar(t.preenchidas("Cor").linhas().size()==3,"Filtra linha com célula vazia sem remover duplicatas"); }
+        { var t = exemplo(); verificar(t.truncar("Cor",3).linhas().get(1).get(1).equals("ver"),"Truncamento limita a coluna escolhida"); }
         System.out.println("OK: transformações de relatórios.");
     }
 }
