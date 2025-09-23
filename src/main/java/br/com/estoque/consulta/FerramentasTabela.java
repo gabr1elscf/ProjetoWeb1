@@ -147,4 +147,8 @@ public final class FerramentasTabela {
     @Consulta(nome="minusculas", descricao="Aplica a conversão para minúsculas de uma coluna", campos={"Coluna"})
     public Object minusculas(String[] args) { return tabela.minusculas(args[0]); }
 
+
+    @Consulta(nome="substituir", descricao="Substitui um trecho literal nas células de uma coluna", campos={"Coluna","Texto atual","Novo texto"})
+    public Object substituir(String[] args) { return tabela.substituir(args[0],args[1],args[2]); }
+
 }
