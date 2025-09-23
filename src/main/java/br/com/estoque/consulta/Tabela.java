@@ -219,4 +219,10 @@ public record Tabela(List<String> colunas, List<List<String>> linhas) {
         return new Tabela(colunas,linhas.stream().map(l -> {var nova=new ArrayList<>(l);nova.set(n,l.get(n).toLowerCase(Locale.ROOT));return (List<String>)nova;}).toList());
     }
 
+
+    public Tabela substituir(String coluna, String antigo, String novo) {
+        if(antigo.isEmpty())throw new IllegalArgumentException("Informe o trecho a substituir.");
+        int n=indice(coluna);return new Tabela(colunas,linhas.stream().map(l -> {var r=new ArrayList<>(l);r.set(n,l.get(n).replace(antigo,novo));return (List<String>)r;}).toList());
+    }
+
 }
