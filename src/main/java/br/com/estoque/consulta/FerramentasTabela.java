@@ -151,4 +151,8 @@ public final class FerramentasTabela {
     @Consulta(nome="substituir", descricao="Substitui um trecho literal nas células de uma coluna", campos={"Coluna","Texto atual","Novo texto"})
     public Object substituir(String[] args) { return tabela.substituir(args[0],args[1],args[2]); }
 
+
+    @Consulta(nome="preenchidas", descricao="Mantém somente linhas com uma coluna preenchida", campos={"Coluna"})
+    public Object preenchidas(String[] args) { return tabela.preenchidas(args[0]); }
+
 }
