@@ -253,4 +253,10 @@ public record Tabela(List<String> colunas, List<List<String>> linhas) {
         return new Tabela(colunas,linhas.stream().map(l -> {var r=new ArrayList<>(l);r.set(n,new java.math.BigDecimal(l.get(n).replace(',','.')).setScale(casas,java.math.RoundingMode.HALF_UP).toPlainString());return (List<String>)r;}).toList());
     }
 
+
+    public Tabela percentual(String coluna) {
+        int n=indice(coluna);var total=somar(coluna);var nomes=new ArrayList<>(colunas);nomes.set(n,coluna+" (%)");
+        return new Tabela(nomes,linhas.stream().map(l -> {var r=new ArrayList<>(l);var v=new java.math.BigDecimal(l.get(n).replace(',','.'));r.set(n,total.signum()==0?"0.00":v.multiply(new java.math.BigDecimal("100")).divide(total,2,java.math.RoundingMode.HALF_UP).toPlainString());return (List<String>)r;}).toList());
+    }
+
 }
