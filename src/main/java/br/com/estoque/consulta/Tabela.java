@@ -242,4 +242,9 @@ public record Tabela(List<String> colunas, List<List<String>> linhas) {
         return new Tabela(novas,linhas.stream().map(l -> {var r=new ArrayList<>(l);r.add(valor);return (List<String>)r;}).toList());
     }
 
+
+    public Tabela acrescentar(List<String> linha) {
+        var novas=new ArrayList<>(linhas);novas.add(List.copyOf(linha));return new Tabela(colunas,novas);
+    }
+
 }
