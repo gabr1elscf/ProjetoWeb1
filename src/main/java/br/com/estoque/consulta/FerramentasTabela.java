@@ -159,4 +159,8 @@ public final class FerramentasTabela {
     @Consulta(nome="truncar", descricao="Limita o tamanho do texto exibido em uma coluna", campos={"Coluna","Quantidade de caracteres"})
     public Object truncar(String[] args) { return tabela.truncar(args[0],Integer.parseInt(args[1])); }
 
+
+    @Consulta(nome="constante", descricao="Acrescenta uma coluna com um valor constante", campos={"Nome da coluna","Valor"})
+    public Object constante(String[] args) { return tabela.constante(args[0],args[1]); }
+
 }
