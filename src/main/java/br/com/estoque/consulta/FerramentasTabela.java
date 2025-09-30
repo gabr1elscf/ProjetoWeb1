@@ -167,4 +167,8 @@ public final class FerramentasTabela {
     @Consulta(nome="acrescentar", descricao="Inclui uma linha manual na visualização do relatório", campos={"Valores separados por ponto e vírgula"})
     public Object acrescentar(String[] args) { return tabela.acrescentar(List.of(args[0].split(";",-1))); }
 
+
+    @Consulta(nome="decimais", descricao="Padroniza as casas decimais de uma coluna numérica", campos={"Coluna","Casas decimais"})
+    public Object decimais(String[] args) { return tabela.decimais(args[0],Integer.parseInt(args[1])); }
+
 }
