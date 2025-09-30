@@ -236,4 +236,10 @@ public record Tabela(List<String> colunas, List<List<String>> linhas) {
         return new Tabela(colunas,linhas.stream().map(l -> {var r=new ArrayList<>(l);String v=l.get(n);r.set(n,v.length()>tamanho?v.substring(0,tamanho):v);return (List<String>)r;}).toList());
     }
 
+
+    public Tabela constante(String nome, String valor) {
+        if(nome.isBlank() || colunas.contains(nome))throw new IllegalArgumentException("Nome de coluna inválido ou repetido.");var novas=new ArrayList<>(colunas);novas.add(nome);
+        return new Tabela(novas,linhas.stream().map(l -> {var r=new ArrayList<>(l);r.add(valor);return (List<String>)r;}).toList());
+    }
+
 }
