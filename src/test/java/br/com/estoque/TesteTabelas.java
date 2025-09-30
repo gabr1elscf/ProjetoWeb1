@@ -50,6 +50,7 @@ public final class TesteTabelas {
         { var t = exemplo(); verificar(t.constante("Origem","Local").linhas().get(0).get(3).equals("Local"),"Coluna constante aparece em todas as linhas"); rejeitar(IllegalArgumentException.class,()->t.constante("Cor","X")); }
         { var t = exemplo(); verificar(t.acrescentar(List.of("D","verde","1")).linhas().size()==5,"Linha é acrescentada ao final"); rejeitar(IllegalArgumentException.class,()->t.acrescentar(List.of("D"))); }
         { var t = exemplo(); verificar(t.decimais("Valor",0).linhas().get(1).get(2).equals("3"),"Arredondamento decimal usa HALF_UP"); }
+        { var t = exemplo(); verificar(t.percentual("Valor").linhas().get(0).get(2).equals("51.28"),"Percentual considera a soma decimal completa"); }
         System.out.println("OK: transformações de relatórios.");
     }
 }
