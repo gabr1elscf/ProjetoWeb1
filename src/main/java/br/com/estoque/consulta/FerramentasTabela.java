@@ -163,4 +163,8 @@ public final class FerramentasTabela {
     @Consulta(nome="constante", descricao="Acrescenta uma coluna com um valor constante", campos={"Nome da coluna","Valor"})
     public Object constante(String[] args) { return tabela.constante(args[0],args[1]); }
 
+
+    @Consulta(nome="acrescentar", descricao="Inclui uma linha manual na visualização do relatório", campos={"Valores separados por ponto e vírgula"})
+    public Object acrescentar(String[] args) { return tabela.acrescentar(List.of(args[0].split(";",-1))); }
+
 }
