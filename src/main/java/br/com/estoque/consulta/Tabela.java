@@ -247,4 +247,10 @@ public record Tabela(List<String> colunas, List<List<String>> linhas) {
         var novas=new ArrayList<>(linhas);novas.add(List.copyOf(linha));return new Tabela(colunas,novas);
     }
 
+
+    public Tabela decimais(String coluna, int casas) {
+        if(casas<0||casas>8)throw new IllegalArgumentException("Informe de zero a oito casas decimais.");int n=indice(coluna);
+        return new Tabela(colunas,linhas.stream().map(l -> {var r=new ArrayList<>(l);r.set(n,new java.math.BigDecimal(l.get(n).replace(',','.')).setScale(casas,java.math.RoundingMode.HALF_UP).toPlainString());return (List<String>)r;}).toList());
+    }
+
 }
