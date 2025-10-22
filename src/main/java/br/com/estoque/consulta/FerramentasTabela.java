@@ -171,4 +171,8 @@ public final class FerramentasTabela {
     @Consulta(nome="decimais", descricao="Padroniza as casas decimais de uma coluna numérica", campos={"Coluna","Casas decimais"})
     public Object decimais(String[] args) { return tabela.decimais(args[0],Integer.parseInt(args[1])); }
 
+
+    @Consulta(nome="percentual", descricao="Converte uma coluna numérica para participação no total", campos={"Coluna numérica"})
+    public Object percentual(String[] args) { return tabela.percentual(args[0]); }
+
 }
