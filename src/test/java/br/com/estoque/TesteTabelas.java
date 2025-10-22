@@ -52,6 +52,7 @@ public final class TesteTabelas {
         { var t = exemplo(); verificar(t.decimais("Valor",0).linhas().get(1).get(2).equals("3"),"Arredondamento decimal usa HALF_UP"); }
         { var t = exemplo(); verificar(t.percentual("Valor").linhas().get(0).get(2).equals("51.28"),"Percentual considera a soma decimal completa"); }
         { var t = exemplo(); verificar(t.acumulado("Valor").linhas().get(3).get(2).equals("19.50"),"Acumulado inclui valores negativos na ordem atual"); }
+        { var t = exemplo(); verificar(t.combinar("Código","Cor",":").linhas().get(1).get(0).equals("A:vermelho"),"Combinação mantém a segunda coluna disponível"); }
         System.out.println("OK: transformações de relatórios.");
     }
 }
