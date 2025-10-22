@@ -259,4 +259,9 @@ public record Tabela(List<String> colunas, List<List<String>> linhas) {
         return new Tabela(nomes,linhas.stream().map(l -> {var r=new ArrayList<>(l);var v=new java.math.BigDecimal(l.get(n).replace(',','.'));r.set(n,total.signum()==0?"0.00":v.multiply(new java.math.BigDecimal("100")).divide(total,2,java.math.RoundingMode.HALF_UP).toPlainString());return (List<String>)r;}).toList());
     }
 
+
+    public Tabela acumulado(String coluna) {
+        int n=indice(coluna);var resultado=new ArrayList<List<String>>();var soma=java.math.BigDecimal.ZERO;for(var l:linhas){soma=soma.add(new java.math.BigDecimal(l.get(n).replace(',','.')));var r=new ArrayList<>(l);r.set(n,soma.toPlainString());resultado.add(r);}return new Tabela(colunas,resultado);
+    }
+
 }
