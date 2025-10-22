@@ -264,4 +264,9 @@ public record Tabela(List<String> colunas, List<List<String>> linhas) {
         int n=indice(coluna);var resultado=new ArrayList<List<String>>();var soma=java.math.BigDecimal.ZERO;for(var l:linhas){soma=soma.add(new java.math.BigDecimal(l.get(n).replace(',','.')));var r=new ArrayList<>(l);r.set(n,soma.toPlainString());resultado.add(r);}return new Tabela(colunas,resultado);
     }
 
+
+    public Tabela combinar(String primeira, String segunda, String separador) {
+        int a=indice(primeira),b=indice(segunda);return new Tabela(colunas,linhas.stream().map(l -> {var r=new ArrayList<>(l);r.set(a,l.get(a)+separador+l.get(b));return (List<String>)r;}).toList());
+    }
+
 }
