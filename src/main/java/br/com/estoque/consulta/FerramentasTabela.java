@@ -175,4 +175,8 @@ public final class FerramentasTabela {
     @Consulta(nome="percentual", descricao="Converte uma coluna numérica para participação no total", campos={"Coluna numérica"})
     public Object percentual(String[] args) { return tabela.percentual(args[0]); }
 
+
+    @Consulta(nome="acumulado", descricao="Calcula o acumulado linha a linha de uma coluna", campos={"Coluna numérica"})
+    public Object acumulado(String[] args) { return tabela.acumulado(args[0]); }
+
 }
