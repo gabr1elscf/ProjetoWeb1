@@ -50,7 +50,7 @@ public final class Console {
                         9 Entrada de mercadoria 10 Saída de mercadoria
                         11 Alertas de estoque   12 Histórico         13 Resumo do estoque
                         14 Relatório de produtos (CSV)   15 Relatório de movimentações (CSV)
-                        16 Consultas avançadas
+                        16 Consultas avançadas   17 Operações de estoque
                         0 Sair""");
                 String opcao = ler("Opção");
                 try {
@@ -86,6 +86,7 @@ public final class Console {
                             saida.println("Relatório salvo em " + destino.toAbsolutePath());
                         }
                         case "16" -> consultaAvancada();
+                        case "17" -> operacaoAvancada();
                         default -> saida.println("Opção inválida. Escolha um número do menu.");
                     }
                 } catch (NumberFormatException e) {
@@ -200,5 +201,18 @@ public final class Console {
 
     private Path destino(String tipo) {
         return relatorios.resolve(tipo + "-" + UUID.randomUUID() + ".csv");
+    }
+
+    private void operacaoAvancada() throws IOException {
+        var operacoes=new OperacoesEstoque(estoque);
+        operacoes.catalogo().forEach(o -> saida.println(o.nome()+" | "+o.descricao()));
+        String nome=ler("Operação (vazio para voltar)");
+        if(nome.isEmpty())return;
+        var info=operacoes.descricao(nome);
+        String[] argumentos=new String[info.campos().length];
+        for(int i=0;i<argumentos.length;i++)argumentos[i]=ler(info.campos()[i]);
+        if(!ler("Confirmar operação? Digite SIM").equalsIgnoreCase("SIM")){saida.println("Operação cancelada.");return;}
+        operacoes.executar(nome,argumentos).exibir(saida);
+        sucesso();
     }
 }
