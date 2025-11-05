@@ -183,4 +183,8 @@ public final class FerramentasTabela {
     @Consulta(nome="combinar", descricao="Combina o conteúdo de duas colunas com um separador", campos={"Primeira coluna","Segunda coluna","Separador"})
     public Object combinar(String[] args) { return tabela.combinar(args[0],args[1],args[2]); }
 
+
+    @Consulta(nome="alinhado", descricao="Alinha as colunas usando a largura dos dados e cabeçalhos")
+    public Object alinhado(String[] args) { return tabela.alinhado(); }
+
 }
