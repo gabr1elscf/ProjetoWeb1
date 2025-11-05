@@ -20,4 +20,10 @@ public final class OperacoesEstoque extends BaseConsultas {
         catch(IllegalAccessException e){throw new IllegalStateException(e);}
         catch(InvocationTargetException e){if(e.getCause() instanceof IOException causa)throw causa;if(e.getCause() instanceof RuntimeException causa)throw causa;throw new IllegalStateException(e.getCause());}
     }
+
+    @Consulta(nome="alterar-preco", descricao="Permite alterar somente o preço de um produto", campos={"Código do produto","Novo preço"})
+    public Tabela alterar_preco(String[] args) throws java.io.IOException {
+        return produtos(List.of(estoque.alterarPreco(Long.parseLong(args[0]),dinheiro(args[1]))));
+    }
+
 }
