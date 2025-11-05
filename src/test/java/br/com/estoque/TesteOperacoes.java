@@ -16,4 +16,15 @@ public final class TesteOperacoes {
         }
         System.out.println("OK: operações de estoque.");
     }
+
+    private static void casoAlterarPreco() throws Exception {
+        try(var t=new TesteBase()) {
+            var s=t.estoque;
+            var c=s.salvarCategoria(null,"Geral");
+            var p=s.salvarProduto(null,"Produto",c.id(),new BigDecimal("10.00"),2);
+            s.movimentar(p.id(),Tipo.ENTRADA,10,"Compra");
+            s.alterarPreco(p.id(),new BigDecimal("9.99")); verificar(s.produto(p.id()).quantidade()==10,"Preço não altera saldo"); verificar(new EstoqueService(t.repositorio).produto(p.id()).preco().equals(new BigDecimal("9.99")),"Novo preço persiste"); rejeitar(IllegalArgumentException.class,()->s.alterarPreco(p.id(),new BigDecimal("1.001")));
+        }
+    }
+
 }
