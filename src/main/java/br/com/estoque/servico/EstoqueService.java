@@ -139,4 +139,9 @@ public final class EstoqueService {
     public BigDecimal valorTotal() {
         return produtos().stream().map(Produto::valorEmEstoque).reduce(new BigDecimal("0.00"), BigDecimal::add);
     }
+
+    public Produto alterarPreco(long id, BigDecimal preco) throws IOException {
+        var p=produto(id);return salvarProduto(id,p.nome(),p.categoriaId(),preco,p.estoqueMinimo());
+    }
+
 }
