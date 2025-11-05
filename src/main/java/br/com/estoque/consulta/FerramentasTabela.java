@@ -179,4 +179,8 @@ public final class FerramentasTabela {
     @Consulta(nome="acumulado", descricao="Calcula o acumulado linha a linha de uma coluna", campos={"Coluna numérica"})
     public Object acumulado(String[] args) { return tabela.acumulado(args[0]); }
 
+
+    @Consulta(nome="combinar", descricao="Combina o conteúdo de duas colunas com um separador", campos={"Primeira coluna","Segunda coluna","Separador"})
+    public Object combinar(String[] args) { return tabela.combinar(args[0],args[1],args[2]); }
+
 }
