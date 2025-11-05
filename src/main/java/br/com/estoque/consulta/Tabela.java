@@ -269,4 +269,10 @@ public record Tabela(List<String> colunas, List<List<String>> linhas) {
         int a=indice(primeira),b=indice(segunda);return new Tabela(colunas,linhas.stream().map(l -> {var r=new ArrayList<>(l);r.set(a,l.get(a)+separador+l.get(b));return (List<String>)r;}).toList());
     }
 
+
+    public String alinhado() {
+        int[] larguras=new int[colunas.size()];for(int i=0;i<larguras.length;i++){larguras[i]=colunas.get(i).length();for(var l:linhas)larguras[i]=Math.max(larguras[i],l.get(i).length());}
+        var todas=new ArrayList<List<String>>();todas.add(colunas);todas.addAll(linhas);var texto=new StringBuilder();for(var l:todas){for(int i=0;i<l.size();i++){if(i>0)texto.append(" | ");texto.append(l.get(i)).append(" ".repeat(larguras[i]-l.get(i).length()));}texto.append(System.lineSeparator());}return texto.toString();
+    }
+
 }
