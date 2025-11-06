@@ -38,4 +38,15 @@ public final class TesteOperacoes {
         }
     }
 
+
+    private static void casoRenomearProduto() throws Exception {
+        try(var t=new TesteBase()) {
+            var s=t.estoque;
+            var c=s.salvarCategoria(null,"Geral");
+            var p=s.salvarProduto(null,"Produto",c.id(),new BigDecimal("10.00"),2);
+            s.movimentar(p.id(),Tipo.ENTRADA,10,"Compra");
+            s.renomearProduto(p.id()," Novo nome "); verificar(s.produto(p.id()).nome().equals("Novo nome"),"Novo nome é normalizado"); verificar(s.historico().get(0).produtoNome().equals("Produto"),"Renomeação preserva nome histórico");
+        }
+    }
+
 }
