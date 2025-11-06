@@ -27,4 +27,15 @@ public final class TesteOperacoes {
         }
     }
 
+
+    private static void casoAlterarMinimo() throws Exception {
+        try(var t=new TesteBase()) {
+            var s=t.estoque;
+            var c=s.salvarCategoria(null,"Geral");
+            var p=s.salvarProduto(null,"Produto",c.id(),new BigDecimal("10.00"),2);
+            s.movimentar(p.id(),Tipo.ENTRADA,10,"Compra");
+            s.alterarMinimo(p.id(),10); verificar(s.produto(p.id()).estoqueBaixo(),"Novo mínimo pode ativar alerta sem movimentar"); verificar(s.historico().size()==1,"Política não é movimentação"); rejeitar(IllegalArgumentException.class,()->s.alterarMinimo(p.id(),-1));
+        }
+    }
+
 }
