@@ -71,4 +71,15 @@ public final class TesteOperacoes {
         }
     }
 
+
+    private static void casoReajustarCategoria() throws Exception {
+        try(var t=new TesteBase()) {
+            var s=t.estoque;
+            var c=s.salvarCategoria(null,"Geral");
+            var p=s.salvarProduto(null,"Produto",c.id(),new BigDecimal("10.00"),2);
+            s.movimentar(p.id(),Tipo.ENTRADA,10,"Compra");
+            var outro=s.salvarProduto(null,"Outro",c.id(),new BigDecimal("1.01"),0); verificar(s.reajustarCategoria(c.id(),new BigDecimal("5"))==2,"Reajuste alcança todos os produtos da categoria"); verificar(s.produto(outro.id()).preco().equals(new BigDecimal("1.06")),"Preço é arredondado para centavos"); rejeitar(IllegalArgumentException.class,()->s.reajustarCategoria(c.id(),new BigDecimal("-101")));
+        }
+    }
+
 }
