@@ -164,4 +164,13 @@ public final class EstoqueService {
         var p=produto(id);return salvarProduto(null,nome,p.categoriaId(),p.preco(),p.estoqueMinimo());
     }
 
+
+    public int reajustarCategoria(long categoriaId, BigDecimal percentual) throws IOException {
+        categoria(categoriaId);if(percentual==null || percentual.compareTo(new BigDecimal("-100"))<0)throw new IllegalArgumentException("Reajuste não pode reduzir o preço além de cem por cento.");
+        var fator=BigDecimal.ONE.add(percentual.divide(new BigDecimal("100")));
+        var novos=produtos().stream().map(p -> p.categoriaId()!=categoriaId?p:new Produto(p.id(),p.nome(),p.categoriaId(),p.preco().multiply(fator).setScale(2,java.math.RoundingMode.HALF_UP),p.quantidade(),p.estoqueMinimo())).toList();
+        confirmar(new Estado(categorias(),novos,historico(),estado.proximaCategoria(),estado.proximoProduto(),estado.proximoMovimento()));
+        return (int)novos.stream().filter(p -> p.categoriaId()==categoriaId).count();
+    }
+
 }
