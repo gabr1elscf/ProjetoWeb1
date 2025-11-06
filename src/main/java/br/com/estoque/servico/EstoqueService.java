@@ -149,4 +149,9 @@ public final class EstoqueService {
         var p=produto(id);return salvarProduto(id,p.nome(),p.categoriaId(),p.preco(),minimo);
     }
 
+
+    public Produto renomearProduto(long id, String nome) throws IOException {
+        var p=produto(id);return salvarProduto(id,nome,p.categoriaId(),p.preco(),p.estoqueMinimo());
+    }
+
 }
