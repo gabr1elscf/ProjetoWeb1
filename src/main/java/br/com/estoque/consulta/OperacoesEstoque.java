@@ -38,4 +38,10 @@ public final class OperacoesEstoque extends BaseConsultas {
         return produtos(List.of(estoque.renomearProduto(Long.parseLong(args[0]),args[1])));
     }
 
+
+    @Consulta(nome="trocar-categoria", descricao="Reclassifica um produto em outra categoria", campos={"Código do produto","Código da nova categoria"})
+    public Tabela trocar_categoria(String[] args) throws java.io.IOException {
+        return produtos(List.of(estoque.trocarCategoria(Long.parseLong(args[0]),Long.parseLong(args[1]))));
+    }
+
 }
