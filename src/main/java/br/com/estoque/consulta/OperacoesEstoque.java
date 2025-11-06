@@ -26,4 +26,10 @@ public final class OperacoesEstoque extends BaseConsultas {
         return produtos(List.of(estoque.alterarPreco(Long.parseLong(args[0]),dinheiro(args[1]))));
     }
 
+
+    @Consulta(nome="alterar-minimo", descricao="Atualiza somente o estoque mínimo de um produto", campos={"Código do produto","Novo mínimo"})
+    public Tabela alterar_minimo(String[] args) throws java.io.IOException {
+        return produtos(List.of(estoque.alterarMinimo(Long.parseLong(args[0]),Integer.parseInt(args[1]))));
+    }
+
 }
