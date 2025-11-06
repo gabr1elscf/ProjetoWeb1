@@ -144,4 +144,9 @@ public final class EstoqueService {
         var p=produto(id);return salvarProduto(id,p.nome(),p.categoriaId(),preco,p.estoqueMinimo());
     }
 
+
+    public Produto alterarMinimo(long id, int minimo) throws IOException {
+        var p=produto(id);return salvarProduto(id,p.nome(),p.categoriaId(),p.preco(),minimo);
+    }
+
 }
