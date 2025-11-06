@@ -32,4 +32,10 @@ public final class OperacoesEstoque extends BaseConsultas {
         return produtos(List.of(estoque.alterarMinimo(Long.parseLong(args[0]),Integer.parseInt(args[1]))));
     }
 
+
+    @Consulta(nome="renomear-produto", descricao="Renomeia um produto sem preencher novamente os demais campos", campos={"Código do produto","Novo nome"})
+    public Tabela renomear_produto(String[] args) throws java.io.IOException {
+        return produtos(List.of(estoque.renomearProduto(Long.parseLong(args[0]),args[1])));
+    }
+
 }
