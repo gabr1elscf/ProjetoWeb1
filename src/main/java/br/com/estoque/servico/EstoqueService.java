@@ -159,4 +159,9 @@ public final class EstoqueService {
         var p=produto(id);return salvarProduto(id,p.nome(),categoriaId,p.preco(),p.estoqueMinimo());
     }
 
+
+    public Produto duplicarProduto(long id, String nome) throws IOException {
+        var p=produto(id);return salvarProduto(null,nome,p.categoriaId(),p.preco(),p.estoqueMinimo());
+    }
+
 }
