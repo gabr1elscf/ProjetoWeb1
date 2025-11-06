@@ -44,4 +44,10 @@ public final class OperacoesEstoque extends BaseConsultas {
         return produtos(List.of(estoque.trocarCategoria(Long.parseLong(args[0]),Long.parseLong(args[1]))));
     }
 
+
+    @Consulta(nome="duplicar-produto", descricao="Cria um novo produto a partir de um cadastro existente", campos={"Código do produto de referência","Nome do novo produto"})
+    public Tabela duplicar_produto(String[] args) throws java.io.IOException {
+        return produtos(List.of(estoque.duplicarProduto(Long.parseLong(args[0]),args[1])));
+    }
+
 }
