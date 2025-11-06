@@ -60,4 +60,15 @@ public final class TesteOperacoes {
         }
     }
 
+
+    private static void casoDuplicarProduto() throws Exception {
+        try(var t=new TesteBase()) {
+            var s=t.estoque;
+            var c=s.salvarCategoria(null,"Geral");
+            var p=s.salvarProduto(null,"Produto",c.id(),new BigDecimal("10.00"),2);
+            s.movimentar(p.id(),Tipo.ENTRADA,10,"Compra");
+            var copia=s.duplicarProduto(p.id(),"Cópia"); verificar(copia.id()!=p.id() && copia.quantidade()==0,"Cópia recebe novo código e não duplica estoque"); verificar(copia.preco().equals(p.preco()) && s.historico().size()==1,"Cópia reaproveita cadastro sem inventar movimentos");
+        }
+    }
+
 }
