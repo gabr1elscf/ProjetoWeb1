@@ -173,4 +173,11 @@ public final class EstoqueService {
         return (int)novos.stream().filter(p -> p.categoriaId()==categoriaId).count();
     }
 
+
+    public int minimoCategoria(long categoriaId, int minimo) throws IOException {
+        categoria(categoriaId);if(minimo<0)throw new IllegalArgumentException("O mínimo não pode ser negativo.");
+        var novos=produtos().stream().map(p -> p.categoriaId()!=categoriaId?p:new Produto(p.id(),p.nome(),p.categoriaId(),p.preco(),p.quantidade(),minimo)).toList();
+        confirmar(new Estado(categorias(),novos,historico(),estado.proximaCategoria(),estado.proximoProduto(),estado.proximoMovimento()));return (int)novos.stream().filter(p -> p.categoriaId()==categoriaId).count();
+    }
+
 }
