@@ -93,4 +93,15 @@ public final class TesteOperacoes {
         }
     }
 
+
+    private static void casoTransferirSaldo() throws Exception {
+        try(var t=new TesteBase()) {
+            var s=t.estoque;
+            var c=s.salvarCategoria(null,"Geral");
+            var p=s.salvarProduto(null,"Produto",c.id(),new BigDecimal("10.00"),2);
+            s.movimentar(p.id(),Tipo.ENTRADA,10,"Compra");
+            var destino=s.salvarProduto(null,"Destino",c.id(),BigDecimal.ONE,0);s.transferirSaldo(p.id(),destino.id(),4,"Reclassificação"); verificar(s.produto(p.id()).quantidade()==6 && s.produto(destino.id()).quantidade()==4,"Transferência conserva unidades"); verificar(s.historico().size()==3,"Transferência registra as duas pontas"); rejeitar(IllegalArgumentException.class,()->s.transferirSaldo(p.id(),p.id(),1,"Inválida"));
+        }
+    }
+
 }
