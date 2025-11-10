@@ -82,4 +82,15 @@ public final class TesteOperacoes {
         }
     }
 
+
+    private static void casoMinimoCategoria() throws Exception {
+        try(var t=new TesteBase()) {
+            var s=t.estoque;
+            var c=s.salvarCategoria(null,"Geral");
+            var p=s.salvarProduto(null,"Produto",c.id(),new BigDecimal("10.00"),2);
+            s.movimentar(p.id(),Tipo.ENTRADA,10,"Compra");
+            s.minimoCategoria(c.id(),12); verificar(s.produto(p.id()).estoqueBaixo() && s.produto(p.id()).quantidade()==10,"Política atualiza alerta sem criar mercadoria"); rejeitar(IllegalArgumentException.class,()->s.minimoCategoria(c.id(),-1));
+        }
+    }
+
 }
