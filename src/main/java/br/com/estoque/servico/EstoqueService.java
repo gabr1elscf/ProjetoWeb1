@@ -180,4 +180,16 @@ public final class EstoqueService {
         confirmar(new Estado(categorias(),novos,historico(),estado.proximaCategoria(),estado.proximoProduto(),estado.proximoMovimento()));return (int)novos.stream().filter(p -> p.categoriaId()==categoriaId).count();
     }
 
+
+    public List<Movimentacao> transferirSaldo(long origem, long destino, int quantidade, String motivo) throws IOException {
+        if(origem==destino || quantidade<=0)throw new IllegalArgumentException("Informe produtos diferentes e quantidade positiva.");
+        var de=produto(origem);var para=produto(destino);if(de.quantidade()<quantidade)throw new IllegalArgumentException("Saldo insuficiente na origem.");
+        int saldo;try{saldo=Math.addExact(para.quantidade(),quantidade);}catch(ArithmeticException e){throw new IllegalArgumentException("Saldo de destino excede o limite.");}
+        long proximo=Math.addExact(estado.proximoMovimento(),2);
+        var saida=new Movimentacao(estado.proximoMovimento(),origem,de.nome(),Movimentacao.Tipo.SAIDA,quantidade,de.quantidade()-quantidade,relogio.instant(),"Transferência para #"+destino+": "+motivo);
+        var entrada=new Movimentacao(proximo-1,destino,para.nome(),Movimentacao.Tipo.ENTRADA,quantidade,saldo,relogio.instant(),"Transferência de #"+origem+": "+motivo);
+        var novos=produtos().stream().map(p -> p.id()==origem?p.comQuantidade(de.quantidade()-quantidade):p.id()==destino?p.comQuantidade(saldo):p).toList();
+        var ms=new ArrayList<>(historico());ms.add(saida);ms.add(entrada);confirmar(new Estado(categorias(),novos,ms,estado.proximaCategoria(),estado.proximoProduto(),proximo));return List.of(saida,entrada);
+    }
+
 }
