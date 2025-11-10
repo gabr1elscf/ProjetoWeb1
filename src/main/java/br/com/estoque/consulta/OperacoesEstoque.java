@@ -62,4 +62,10 @@ public final class OperacoesEstoque extends BaseConsultas {
         return Tabela.valor("Produtos atualizados",estoque.minimoCategoria(Long.parseLong(args[0]),Integer.parseInt(args[1])));
     }
 
+
+    @Consulta(nome="transferir-saldo", descricao="Transfere unidades entre dois cadastros com uma única gravação", campos={"Produto de origem","Produto de destino","Quantidade","Motivo"})
+    public Tabela transferir_saldo(String[] args) throws java.io.IOException {
+        return movimentos(estoque.transferirSaldo(Long.parseLong(args[0]),Long.parseLong(args[1]),Integer.parseInt(args[2]),args[3]));
+    }
+
 }
