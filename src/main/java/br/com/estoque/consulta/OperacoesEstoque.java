@@ -50,4 +50,10 @@ public final class OperacoesEstoque extends BaseConsultas {
         return produtos(List.of(estoque.duplicarProduto(Long.parseLong(args[0]),args[1])));
     }
 
+
+    @Consulta(nome="reajustar-categoria", descricao="Aplica um reajuste percentual aos preços de uma categoria", campos={"Categoria","Reajuste percentual, negativo para desconto"})
+    public Tabela reajustar_categoria(String[] args) throws java.io.IOException {
+        return Tabela.valor("Produtos atualizados",estoque.reajustarCategoria(Long.parseLong(args[0]),new BigDecimal(args[1].replace(',','.'))));
+    }
+
 }
