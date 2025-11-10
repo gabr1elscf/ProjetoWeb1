@@ -56,4 +56,10 @@ public final class OperacoesEstoque extends BaseConsultas {
         return Tabela.valor("Produtos atualizados",estoque.reajustarCategoria(Long.parseLong(args[0]),new BigDecimal(args[1].replace(',','.'))));
     }
 
+
+    @Consulta(nome="minimo-categoria", descricao="Aplica o mesmo estoque mínimo aos produtos de uma categoria", campos={"Categoria","Novo mínimo"})
+    public Tabela minimo_categoria(String[] args) throws java.io.IOException {
+        return Tabela.valor("Produtos atualizados",estoque.minimoCategoria(Long.parseLong(args[0]),Integer.parseInt(args[1])));
+    }
+
 }
