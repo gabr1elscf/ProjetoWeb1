@@ -199,4 +199,9 @@ public final class EstoqueService {
         return movimentar(id,diferenca>0?Movimentacao.Tipo.ENTRADA:Movimentacao.Tipo.SAIDA,Math.abs(diferenca),"Contagem: "+motivo);
     }
 
+
+    public Movimentacao zerarProduto(long id, String motivo) throws IOException {
+        int quantidade=produto(id).quantidade();if(quantidade==0)throw new IllegalArgumentException("Produto já está sem saldo.");return movimentar(id,Movimentacao.Tipo.SAIDA,quantidade,motivo);
+    }
+
 }
