@@ -192,4 +192,11 @@ public final class EstoqueService {
         var ms=new ArrayList<>(historico());ms.add(saida);ms.add(entrada);confirmar(new Estado(categorias(),novos,ms,estado.proximaCategoria(),estado.proximoProduto(),proximo));return List.of(saida,entrada);
     }
 
+
+    public Movimentacao conferirContagem(long id, int contado, String motivo) throws IOException {
+        if(contado<0)throw new IllegalArgumentException("Contagem não pode ser negativa.");int diferenca=contado-produto(id).quantidade();
+        if(diferenca==0)throw new IllegalArgumentException("Contagem confere com o saldo; nenhum ajuste necessário.");
+        return movimentar(id,diferenca>0?Movimentacao.Tipo.ENTRADA:Movimentacao.Tipo.SAIDA,Math.abs(diferenca),"Contagem: "+motivo);
+    }
+
 }
