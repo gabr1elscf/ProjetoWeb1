@@ -115,4 +115,15 @@ public final class TesteOperacoes {
         }
     }
 
+
+    private static void casoZerarProduto() throws Exception {
+        try(var t=new TesteBase()) {
+            var s=t.estoque;
+            var c=s.salvarCategoria(null,"Geral");
+            var p=s.salvarProduto(null,"Produto",c.id(),new BigDecimal("10.00"),2);
+            s.movimentar(p.id(),Tipo.ENTRADA,10,"Compra");
+            s.zerarProduto(p.id(),"Perda identificada"); verificar(s.produto(p.id()).quantidade()==0,"Baixa consome todo o saldo"); rejeitar(IllegalArgumentException.class,()->s.zerarProduto(p.id(),"Segunda baixa")); verificar(s.historico().size()==2,"Não cria baixa vazia");
+        }
+    }
+
 }
