@@ -126,4 +126,15 @@ public final class TesteOperacoes {
         }
     }
 
+
+    private static void casoEstornar() throws Exception {
+        try(var t=new TesteBase()) {
+            var s=t.estoque;
+            var c=s.salvarCategoria(null,"Geral");
+            var p=s.salvarProduto(null,"Produto",c.id(),new BigDecimal("10.00"),2);
+            s.movimentar(p.id(),Tipo.ENTRADA,10,"Compra");
+            s.estornarMovimentacao(1,"Entrada duplicada"); verificar(s.produto(p.id()).quantidade()==0 && s.historico().size()==2,"Estorno compensa sem apagar o original"); rejeitar(IllegalArgumentException.class,()->s.estornarMovimentacao(1,"Repetido"));
+        }
+    }
+
 }
