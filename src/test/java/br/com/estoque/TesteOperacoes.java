@@ -104,4 +104,15 @@ public final class TesteOperacoes {
         }
     }
 
+
+    private static void casoConferirContagem() throws Exception {
+        try(var t=new TesteBase()) {
+            var s=t.estoque;
+            var c=s.salvarCategoria(null,"Geral");
+            var p=s.salvarProduto(null,"Produto",c.id(),new BigDecimal("10.00"),2);
+            s.movimentar(p.id(),Tipo.ENTRADA,10,"Compra");
+            s.conferirContagem(p.id(),7,"Inventário"); verificar(s.produto(p.id()).quantidade()==7 && s.historico().get(1).quantidade()==3,"Contagem registra apenas a diferença"); rejeitar(IllegalArgumentException.class,()->s.conferirContagem(p.id(),7,"Sem diferença"));
+        }
+    }
+
 }
