@@ -211,4 +211,12 @@ public final class EstoqueService {
         Categoria.validarNome(motivo);return movimentar(original.produtoId(),original.tipo()==Movimentacao.Tipo.ENTRADA?Movimentacao.Tipo.SAIDA:Movimentacao.Tipo.ENTRADA,original.quantidade(),prefixo+motivo);
     }
 
+
+    public int unirCategorias(long origem, long destino) throws IOException {
+        if(origem==destino)throw new IllegalArgumentException("As categorias devem ser diferentes.");categoria(origem);categoria(destino);
+        int quantidade=(int)produtos().stream().filter(p -> p.categoriaId()==origem).count();
+        var novos=produtos().stream().map(p -> p.categoriaId()==origem?new Produto(p.id(),p.nome(),destino,p.preco(),p.quantidade(),p.estoqueMinimo()):p).toList();
+        confirmar(new Estado(categorias().stream().filter(c -> c.id()!=origem).toList(),novos,historico(),estado.proximaCategoria(),estado.proximoProduto(),estado.proximoMovimento()));return quantidade;
+    }
+
 }
