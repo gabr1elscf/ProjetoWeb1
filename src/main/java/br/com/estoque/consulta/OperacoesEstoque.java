@@ -68,4 +68,10 @@ public final class OperacoesEstoque extends BaseConsultas {
         return movimentos(estoque.transferirSaldo(Long.parseLong(args[0]),Long.parseLong(args[1]),Integer.parseInt(args[2]),args[3]));
     }
 
+
+    @Consulta(nome="conferir-contagem", descricao="Ajusta o saldo a partir da quantidade encontrada no inventário", campos={"Produto","Quantidade contada","Motivo"})
+    public Tabela conferir_contagem(String[] args) throws java.io.IOException {
+        return movimentos(List.of(estoque.conferirContagem(Long.parseLong(args[0]),Integer.parseInt(args[1]),args[2])));
+    }
+
 }
