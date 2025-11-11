@@ -80,4 +80,10 @@ public final class OperacoesEstoque extends BaseConsultas {
         return movimentos(List.of(estoque.zerarProduto(Long.parseLong(args[0]),args[1])));
     }
 
+
+    @Consulta(nome="estornar", descricao="Compensa uma movimentação e impede estornar o mesmo registro duas vezes", campos={"Código da movimentação","Motivo do estorno"})
+    public Tabela estornar(String[] args) throws java.io.IOException {
+        return movimentos(List.of(estoque.estornarMovimentacao(Long.parseLong(args[0]),args[1])));
+    }
+
 }
