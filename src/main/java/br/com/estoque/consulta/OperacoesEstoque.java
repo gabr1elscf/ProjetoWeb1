@@ -74,4 +74,10 @@ public final class OperacoesEstoque extends BaseConsultas {
         return movimentos(List.of(estoque.conferirContagem(Long.parseLong(args[0]),Integer.parseInt(args[1]),args[2])));
     }
 
+
+    @Consulta(nome="zerar-produto", descricao="Registra uma saída correspondente ao saldo completo do produto", campos={"Produto","Motivo da baixa"})
+    public Tabela zerar_produto(String[] args) throws java.io.IOException {
+        return movimentos(List.of(estoque.zerarProduto(Long.parseLong(args[0]),args[1])));
+    }
+
 }
