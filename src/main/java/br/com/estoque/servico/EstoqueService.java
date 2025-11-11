@@ -204,4 +204,11 @@ public final class EstoqueService {
         int quantidade=produto(id).quantidade();if(quantidade==0)throw new IllegalArgumentException("Produto já está sem saldo.");return movimentar(id,Movimentacao.Tipo.SAIDA,quantidade,motivo);
     }
 
+
+    public Movimentacao estornarMovimentacao(long id, String motivo) throws IOException {
+        var original=historico().stream().filter(m -> m.id()==id).findFirst().orElseThrow(()->new IllegalArgumentException("Movimentação não encontrada."));
+        String prefixo="Estorno #"+id+": ";if(historico().stream().anyMatch(m -> m.motivo().startsWith(prefixo)))throw new IllegalArgumentException("Movimentação já estornada.");
+        Categoria.validarNome(motivo);return movimentar(original.produtoId(),original.tipo()==Movimentacao.Tipo.ENTRADA?Movimentacao.Tipo.SAIDA:Movimentacao.Tipo.ENTRADA,original.quantidade(),prefixo+motivo);
+    }
+
 }
