@@ -233,4 +233,9 @@ public final class EstoqueService {
         confirmar(new Estado(categorias(),novos,ms,estado.proximaCategoria(),estado.proximoProduto(),proximo));return List.copyOf(gerados);
     }
 
+
+    public List<Movimentacao> saidaLote(Map<Long,Integer> itens, String motivo) throws IOException {
+        return movimentarLote(itens,Movimentacao.Tipo.SAIDA,motivo);
+    }
+
 }
