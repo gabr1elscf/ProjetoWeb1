@@ -137,4 +137,15 @@ public final class TesteOperacoes {
         }
     }
 
+
+    private static void casoUnirCategorias() throws Exception {
+        try(var t=new TesteBase()) {
+            var s=t.estoque;
+            var c=s.salvarCategoria(null,"Geral");
+            var p=s.salvarProduto(null,"Produto",c.id(),new BigDecimal("10.00"),2);
+            s.movimentar(p.id(),Tipo.ENTRADA,10,"Compra");
+            var destino=s.salvarCategoria(null,"Consolidada"); verificar(s.unirCategorias(c.id(),destino.id())==1,"União contabiliza produtos migrados"); verificar(s.produto(p.id()).categoriaId()==destino.id() && s.produto(p.id()).quantidade()==10,"União preserva cadastro e saldo"); rejeitar(IllegalArgumentException.class,()->s.categoria(c.id()));
+        }
+    }
+
 }
