@@ -238,4 +238,11 @@ public final class EstoqueService {
         return movimentarLote(itens,Movimentacao.Tipo.SAIDA,motivo);
     }
 
+
+    public int precosLote(Map<Long,BigDecimal> precos) throws IOException {
+        if(precos==null || precos.isEmpty())throw new IllegalArgumentException("Informe os preços.");for(var id:precos.keySet()){if(id==null)throw new IllegalArgumentException("Código nulo.");produto(id);}
+        var novos=produtos().stream().map(p -> !precos.containsKey(p.id())?p:new Produto(p.id(),p.nome(),p.categoriaId(),precos.get(p.id()),p.quantidade(),p.estoqueMinimo())).toList();
+        confirmar(new Estado(categorias(),novos,historico(),estado.proximaCategoria(),estado.proximoProduto(),estado.proximoMovimento()));return precos.size();
+    }
+
 }
