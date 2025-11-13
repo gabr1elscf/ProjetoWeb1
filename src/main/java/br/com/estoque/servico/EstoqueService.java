@@ -219,4 +219,18 @@ public final class EstoqueService {
         confirmar(new Estado(categorias().stream().filter(c -> c.id()!=origem).toList(),novos,historico(),estado.proximaCategoria(),estado.proximoProduto(),estado.proximoMovimento()));return quantidade;
     }
 
+
+    public List<Movimentacao> movimentarLote(Map<Long,Integer> itens, Movimentacao.Tipo tipo, String motivo) throws IOException {
+        if(itens==null || itens.isEmpty() || tipo==null)throw new IllegalArgumentException("Informe os itens e o tipo de movimentação.");
+        Categoria.validarNome(motivo);var novos=new ArrayList<>(produtos());var ms=new ArrayList<>(historico());var gerados=new ArrayList<Movimentacao>();long proximo=estado.proximoMovimento();
+        for(var item:itens.entrySet()) {
+            if(item.getKey()==null || item.getValue()==null || item.getValue()<=0)throw new IllegalArgumentException("Item inválido no lote.");
+            var p=produto(item.getKey());int quantidade=item.getValue();if(tipo==Movimentacao.Tipo.SAIDA && quantidade>p.quantidade())throw new IllegalArgumentException("Saldo insuficiente no produto #"+p.id());
+            int saldo;try{saldo=tipo==Movimentacao.Tipo.ENTRADA?Math.addExact(p.quantidade(),quantidade):p.quantidade()-quantidade;}catch(ArithmeticException e){throw new IllegalArgumentException("Saldo excede o limite no produto #"+p.id());}
+            var m=new Movimentacao(proximo,p.id(),p.nome(),tipo,quantidade,saldo,relogio.instant(),motivo);proximo=Math.incrementExact(proximo);ms.add(m);gerados.add(m);
+            for(int i=0;i<novos.size();i++)if(novos.get(i).id()==p.id())novos.set(i,p.comQuantidade(saldo));
+        }
+        confirmar(new Estado(categorias(),novos,ms,estado.proximaCategoria(),estado.proximoProduto(),proximo));return List.copyOf(gerados);
+    }
+
 }
