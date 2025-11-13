@@ -101,4 +101,10 @@ public final class OperacoesEstoque extends BaseConsultas {
         var itens=new LinkedHashMap<Long,Integer>();for(String item:texto.split(";",-1)){String[] campos=item.split(":",-1);if(campos.length!=2)throw new IllegalArgumentException("Use produto:quantidade;produto:quantidade.");long id=Long.parseLong(campos[0].strip());if(itens.put(id,Integer.parseInt(campos[1].strip()))!=null)throw new IllegalArgumentException("Produto repetido no lote.");}return itens;
     }
 
+
+    @Consulta(nome="saida-lote", descricao="Registra saídas em lote somente quando todos os saldos são suficientes", campos={"Itens produto:quantidade separados por ponto e vírgula","Motivo"})
+    public Tabela saida_lote(String[] args) throws java.io.IOException {
+        return movimentos(estoque.saidaLote(loteInteiros(args[0]),args[1]));
+    }
+
 }
