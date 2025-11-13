@@ -159,4 +159,15 @@ public final class TesteOperacoes {
         }
     }
 
+
+    private static void casoSaidaLote() throws Exception {
+        try(var t=new TesteBase()) {
+            var s=t.estoque;
+            var c=s.salvarCategoria(null,"Geral");
+            var p=s.salvarProduto(null,"Produto",c.id(),new BigDecimal("10.00"),2);
+            s.movimentar(p.id(),Tipo.ENTRADA,10,"Compra");
+            var outro=s.salvarProduto(null,"Outro",c.id(),BigDecimal.ONE,0);s.movimentar(outro.id(),Tipo.ENTRADA,2,"Compra");rejeitar(IllegalArgumentException.class,()->s.saidaLote(Map.of(p.id(),3,outro.id(),3),"Venda"));verificar(s.produto(p.id()).quantidade()==10,"Saldo insuficiente em um item cancela todo o lote");s.saidaLote(Map.of(p.id(),3,outro.id(),2),"Venda");verificar(s.produto(p.id()).quantidade()==7 && s.produto(outro.id()).quantidade()==0,"Saída em lote valida cada saldo");
+        }
+    }
+
 }
