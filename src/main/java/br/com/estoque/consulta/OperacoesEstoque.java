@@ -86,4 +86,10 @@ public final class OperacoesEstoque extends BaseConsultas {
         return movimentos(List.of(estoque.estornarMovimentacao(Long.parseLong(args[0]),args[1])));
     }
 
+
+    @Consulta(nome="unir-categorias", descricao="Une categorias reclassificando os produtos e removendo a categoria de origem", campos={"Categoria de origem","Categoria de destino"})
+    public Tabela unir_categorias(String[] args) throws java.io.IOException {
+        return Tabela.valor("Produtos reclassificados",estoque.unirCategorias(Long.parseLong(args[0]),Long.parseLong(args[1])));
+    }
+
 }
