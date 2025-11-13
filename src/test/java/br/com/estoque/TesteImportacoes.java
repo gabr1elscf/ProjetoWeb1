@@ -1,6 +1,7 @@
 package br.com.estoque;
 
 import br.com.estoque.modelo.*;
+import br.com.estoque.importacao.*;
 import br.com.estoque.servico.*;
 import java.nio.file.*;
 import java.math.*;
@@ -17,4 +18,9 @@ public final class TesteImportacoes {
         if(args.length>0 && executados==0)throw new AssertionError("Cenário não encontrado");
         System.out.println("OK: importações CSV.");
     }
+
+    private static void casoAspasCsv() throws Exception {
+        var dados=LeitorCsv.ler("\uFEFFnome;motivo\r\n\"Caderno; grande\";\"disse \"\"ok\"\"\"\r\n");verificar(dados.get(1).equals(List.of("Caderno; grande","disse \"ok\"")),"Parser preserva separador e aspas nos campos");rejeitar(IllegalArgumentException.class,()->LeitorCsv.ler("\"não encerrou"));rejeitar(IllegalArgumentException.class,()->LeitorCsv.ler("\"ok\"erro"));
+    }
+
 }
