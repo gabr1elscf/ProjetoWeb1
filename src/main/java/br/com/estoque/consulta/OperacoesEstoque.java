@@ -107,4 +107,10 @@ public final class OperacoesEstoque extends BaseConsultas {
         return movimentos(estoque.saidaLote(loteInteiros(args[0]),args[1]));
     }
 
+
+    @Consulta(nome="precos-lote", descricao="Atualiza uma lista de preços com validação de todos os itens antes de gravar", campos={"Itens produto:preço separados por ponto e vírgula"})
+    public Tabela precos_lote(String[] args) throws java.io.IOException {
+        var precos=new LinkedHashMap<Long,BigDecimal>();for(String item:args[0].split(";",-1)){String[] campos=item.split(":",-1);if(campos.length!=2)throw new IllegalArgumentException("Use produto:preço;produto:preço.");long id=Long.parseLong(campos[0].strip());if(precos.put(id,dinheiro(campos[1]))!=null)throw new IllegalArgumentException("Produto repetido no lote.");}return Tabela.valor("Preços atualizados",estoque.precosLote(precos));
+    }
+
 }
