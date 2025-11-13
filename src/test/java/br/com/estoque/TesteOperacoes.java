@@ -148,4 +148,15 @@ public final class TesteOperacoes {
         }
     }
 
+
+    private static void casoEntradaLote() throws Exception {
+        try(var t=new TesteBase()) {
+            var s=t.estoque;
+            var c=s.salvarCategoria(null,"Geral");
+            var p=s.salvarProduto(null,"Produto",c.id(),new BigDecimal("10.00"),2);
+            s.movimentar(p.id(),Tipo.ENTRADA,10,"Compra");
+            var outro=s.salvarProduto(null,"Outro",c.id(),BigDecimal.ONE,0);var lote=new LinkedHashMap<Long,Integer>();lote.put(p.id(),2);lote.put(999L,3);rejeitar(IllegalArgumentException.class,()->s.movimentarLote(lote,Tipo.ENTRADA,"Compra"));verificar(s.produto(p.id()).quantidade()==10,"Falha no último item não salva o primeiro");s.movimentarLote(Map.of(p.id(),2,outro.id(),3),Tipo.ENTRADA,"Compra");verificar(s.produto(p.id()).quantidade()==12 && s.produto(outro.id()).quantidade()==3,"Entrada em lote confirma todos os itens");
+        }
+    }
+
 }
