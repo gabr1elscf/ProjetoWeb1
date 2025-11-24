@@ -48,4 +48,9 @@ public final class TesteImportacoes {
         try(var t=new TesteBase()){var s=t.estoque;s.salvarCategoria(null,"Geral");var valido=new CadastroProduto("A",1,BigDecimal.ONE,0);var invalido=new CadastroProduto("B",99,BigDecimal.ONE,0);rejeitar(IllegalArgumentException.class,()->s.cadastrarLote(List.of(valido,invalido)));verificar(s.produtos().isEmpty(),"Categoria inválida cancela o lote inteiro");var novos=s.cadastrarLote(List.of(valido,valido));verificar(novos.get(0).id()!=novos.get(1).id() && novos.get(0).quantidade()==0,"Cada cadastro recebe código exclusivo e saldo zero");}
     }
 
+
+    private static void casoPrecosCsv() throws Exception {
+        try(var t=new TesteBase()){var s=t.estoque;s.salvarCategoria(null,"Geral");s.salvarProduto(null,"A",1,BigDecimal.ONE,0);Path csv=t.pasta.resolve("precos.csv");Files.writeString(csv,"produto;preco\n1;2,50\n99;5");rejeitar(IllegalArgumentException.class,()->ImportacaoCsv.precos(csv,s));verificar(s.produto(1).preco().equals(new BigDecimal("1.00")),"Preço de produto ausente cancela todas as alterações");Files.writeString(csv,"produto;preco\n1;2,50");ImportacaoCsv.precos(csv,s);verificar(s.produto(1).preco().equals(new BigDecimal("2.50")),"Preço importado aceita vírgula decimal");}
+    }
+
 }
