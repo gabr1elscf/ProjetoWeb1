@@ -38,4 +38,9 @@ public final class TesteImportacoes {
         var cadastro=new CadastroProduto(" Café ",1,new BigDecimal("1"),0);verificar(cadastro.nome().equals("Café") && cadastro.preco().equals(new BigDecimal("1.00")),"Cadastro de importação usa as regras do produto");rejeitar(IllegalArgumentException.class,()->new CadastroProduto("X",1,new BigDecimal("1.001"),0));
     }
 
+
+    private static void casoPreviaProdutos() throws Exception {
+        try(var t=new TesteBase()){t.estoque.salvarCategoria(null,"Geral");Path csv=t.pasta.resolve("produtos.csv");Files.writeString(csv,"nome;categoria;preco;minimo\nCafé;1;2,50;3");var dados=ImportacaoCsv.produtos(csv,t.estoque);verificar(dados.size()==1 && t.estoque.produtos().isEmpty(),"Prévia valida sem cadastrar");Files.writeString(csv,"nome;categoria;preco;minimo\nCafé;99;2,50;3");rejeitar(IllegalArgumentException.class,()->ImportacaoCsv.produtos(csv,t.estoque));}
+    }
+
 }
