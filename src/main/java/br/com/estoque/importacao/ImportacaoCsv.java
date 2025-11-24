@@ -15,4 +15,11 @@ public final class ImportacaoCsv {
         for(int i=0;i<linhas.size();i++){try{var l=linhas.get(i);long categoria=Long.parseLong(l.get(1).strip());estoque.categoria(categoria);resultado.add(new CadastroProduto(l.get(0),categoria,new BigDecimal(l.get(2).strip().replace(',','.')),Integer.parseInt(l.get(3).strip())));}catch(IllegalArgumentException e){throw new IllegalArgumentException("Linha "+(i+2)+": "+e.getMessage(),e);}}
         return List.copyOf(resultado);
     }
+
+    public static int precos(Path arquivo,EstoqueService estoque) throws IOException {
+        var linhas=LeitorCsv.lerArquivo(arquivo,List.of("produto","preco"));var precos=new LinkedHashMap<Long,BigDecimal>();
+        for(var l:linhas){long id=Long.parseLong(l.get(0).strip());var valor=Produto.validarPreco(new BigDecimal(l.get(1).strip().replace(',','.')));if(precos.put(id,valor)!=null)throw new IllegalArgumentException("Produto repetido no arquivo: "+id);}
+        return estoque.precosLote(precos);
+    }
+
 }
