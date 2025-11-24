@@ -8,14 +8,7 @@ public record Produto(long id, String nome, long categoriaId, BigDecimal preco,
     public Produto {
         if (id <= 0 || categoriaId <= 0) throw new IllegalArgumentException("Código inválido.");
         nome = Categoria.validarNome(nome);
-        if (preco == null || preco.signum() < 0 || preco.precision() > 16) {
-            throw new IllegalArgumentException("Preço inválido ou muito alto.");
-        }
-        try {
-            preco = preco.setScale(2, RoundingMode.UNNECESSARY);
-        } catch (ArithmeticException e) {
-            throw new IllegalArgumentException("O preço deve ter até duas casas decimais.");
-        }
+        preco = validarPreco(preco);
         if (quantidade < 0 || estoqueMinimo < 0) {
             throw new IllegalArgumentException("Quantidade e estoque mínimo não podem ser negativos.");
         }
@@ -27,5 +20,17 @@ public record Produto(long id, String nome, long categoriaId, BigDecimal preco,
 
     public Produto comQuantidade(int novaQuantidade) {
         return new Produto(id, nome, categoriaId, preco, novaQuantidade, estoqueMinimo);
+    }
+
+    public static BigDecimal validarPreco(BigDecimal preco) {
+        if (preco == null || preco.signum() < 0 || preco.precision() > 16) {
+            throw new IllegalArgumentException("Preço inválido ou muito alto.");
+        }
+        try {
+            preco = preco.setScale(2, RoundingMode.UNNECESSARY);
+        } catch (ArithmeticException e) {
+            throw new IllegalArgumentException("O preço deve ter até duas casas decimais.");
+        }
+        return preco;
     }
 }
