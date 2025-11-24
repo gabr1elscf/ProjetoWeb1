@@ -23,4 +23,9 @@ public final class TesteImportacoes {
         var dados=LeitorCsv.ler("\uFEFFnome;motivo\r\n\"Caderno; grande\";\"disse \"\"ok\"\"\"\r\n");verificar(dados.get(1).equals(List.of("Caderno; grande","disse \"ok\"")),"Parser preserva separador e aspas nos campos");rejeitar(IllegalArgumentException.class,()->LeitorCsv.ler("\"não encerrou"));rejeitar(IllegalArgumentException.class,()->LeitorCsv.ler("\"ok\"erro"));
     }
 
+
+    private static void casoCabecalhoCsv() throws Exception {
+        verificar(LeitorCsv.validarCabecalho(LeitorCsv.ler("NOME; preco\nX;1"),List.of("nome","preco")).size()==1,"Cabeçalho aceita caixa e espaços");rejeitar(IllegalArgumentException.class,()->LeitorCsv.validarCabecalho(LeitorCsv.ler("nome;preco\nX"),List.of("nome","preco")));
+    }
+
 }
