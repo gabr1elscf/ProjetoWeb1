@@ -36,4 +36,10 @@ public final class LeitorCsv {
         return List.copyOf(linhas.subList(1,linhas.size()));
     }
 
+
+    public static List<List<String>> lerArquivo(Path arquivo, List<String> cabecalho) throws IOException {
+        if(Files.size(arquivo)>2L*1024*1024)throw new IOException("O CSV deve ter até 2 MiB.");
+        return validarCabecalho(ler(Files.readString(arquivo,StandardCharsets.UTF_8)),cabecalho);
+    }
+
 }
