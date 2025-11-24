@@ -1,0 +1,18 @@
+package br.com.estoque.importacao;
+
+import br.com.estoque.modelo.*;
+import br.com.estoque.servico.EstoqueService;
+import java.math.BigDecimal;
+import java.nio.file.*;
+import java.util.*;
+import java.io.IOException;
+
+public final class ImportacaoCsv {
+    private ImportacaoCsv() { }
+    public static List<CadastroProduto> produtos(Path arquivo,EstoqueService estoque) throws IOException {
+        var linhas=LeitorCsv.lerArquivo(arquivo,List.of("nome","categoria","preco","minimo"));
+        var resultado=new ArrayList<CadastroProduto>();
+        for(int i=0;i<linhas.size();i++){try{var l=linhas.get(i);long categoria=Long.parseLong(l.get(1).strip());estoque.categoria(categoria);resultado.add(new CadastroProduto(l.get(0),categoria,new BigDecimal(l.get(2).strip().replace(',','.')),Integer.parseInt(l.get(3).strip())));}catch(IllegalArgumentException e){throw new IllegalArgumentException("Linha "+(i+2)+": "+e.getMessage(),e);}}
+        return List.copyOf(resultado);
+    }
+}
