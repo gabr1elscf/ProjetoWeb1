@@ -27,4 +27,13 @@ public final class LeitorCsv {
         if(campo.length()>0 || !linha.isEmpty() || fechado){linha.add(campo.toString());if(linha.stream().anyMatch(v -> !v.isBlank()))linhas.add(List.copyOf(linha));}
         return List.copyOf(linhas);
     }
+
+    public static List<List<String>> validarCabecalho(List<List<String>> linhas, List<String> esperado) {
+        if(linhas.isEmpty())throw new IllegalArgumentException("Arquivo CSV vazio.");
+        var atual=linhas.get(0).stream().map(String::strip).map(s -> s.toLowerCase(Locale.ROOT)).toList();
+        if(!atual.equals(esperado))throw new IllegalArgumentException("Cabeçalho esperado: "+String.join(";",esperado));
+        for(int i=1;i<linhas.size();i++)if(linhas.get(i).size()!=esperado.size())throw new IllegalArgumentException("Quantidade de campos inválida na linha "+(i+1));
+        return List.copyOf(linhas.subList(1,linhas.size()));
+    }
+
 }
