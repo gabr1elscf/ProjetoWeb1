@@ -28,4 +28,9 @@ public final class TesteImportacoes {
         verificar(LeitorCsv.validarCabecalho(LeitorCsv.ler("NOME; preco\nX;1"),List.of("nome","preco")).size()==1,"Cabeçalho aceita caixa e espaços");rejeitar(IllegalArgumentException.class,()->LeitorCsv.validarCabecalho(LeitorCsv.ler("nome;preco\nX"),List.of("nome","preco")));
     }
 
+
+    private static void casoArquivoCsv() throws Exception {
+        try(var t=new TesteBase()){Path csv=t.pasta.resolve("entrada.csv");Files.writeString(csv,"nome;preco\nCafé;2,50");verificar(LeitorCsv.lerArquivo(csv,List.of("nome","preco")).get(0).get(0).equals("Café"),"Arquivo UTF-8 preserva acentos");rejeitar(IOException.class,()->LeitorCsv.lerArquivo(t.pasta.resolve("ausente.csv"),List.of("nome")));}
+    }
+
 }
