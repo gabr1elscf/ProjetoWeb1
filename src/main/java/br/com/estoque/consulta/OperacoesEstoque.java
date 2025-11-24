@@ -113,4 +113,10 @@ public final class OperacoesEstoque extends BaseConsultas {
         var precos=new LinkedHashMap<Long,BigDecimal>();for(String item:args[0].split(";",-1)){String[] campos=item.split(":",-1);if(campos.length!=2)throw new IllegalArgumentException("Use produto:preço;produto:preço.");long id=Long.parseLong(campos[0].strip());if(precos.put(id,dinheiro(campos[1]))!=null)throw new IllegalArgumentException("Produto repetido no lote.");}return Tabela.valor("Preços atualizados",estoque.precosLote(precos));
     }
 
+
+    @Consulta(nome="previa-produtos-csv", descricao="Mostra uma prévia dos produtos de um arquivo CSV", campos={"Caminho do arquivo CSV"})
+    public Tabela previa_produtos_csv(String[] args) throws java.io.IOException {
+        var dados=br.com.estoque.importacao.ImportacaoCsv.produtos(java.nio.file.Path.of(args[0]),estoque);return Tabela.criar(new String[]{"Nome","Categoria","Preço","Mínimo"},dados.stream().map(p -> List.of(p.nome(),p.categoriaId(),p.preco(),p.minimo())).toList());
+    }
+
 }
