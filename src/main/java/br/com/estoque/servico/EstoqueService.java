@@ -245,4 +245,12 @@ public final class EstoqueService {
         confirmar(new Estado(categorias(),novos,historico(),estado.proximaCategoria(),estado.proximoProduto(),estado.proximoMovimento()));return precos.size();
     }
 
+
+    public List<Produto> cadastrarLote(List<CadastroProduto> cadastros) throws IOException {
+        if(cadastros==null || cadastros.isEmpty())throw new IllegalArgumentException("Informe ao menos um cadastro.");
+        var novos=new ArrayList<>(produtos());var criados=new ArrayList<Produto>();long proximo=estado.proximoProduto();
+        for(var cadastro:cadastros){if(cadastro==null)throw new IllegalArgumentException("Cadastro nulo.");categoria(cadastro.categoriaId());var p=new Produto(proximo,cadastro.nome(),cadastro.categoriaId(),cadastro.preco(),0,cadastro.minimo());proximo=Math.incrementExact(proximo);novos.add(p);criados.add(p);}
+        confirmar(new Estado(categorias(),novos,historico(),estado.proximaCategoria(),proximo,estado.proximoMovimento()));return List.copyOf(criados);
+    }
+
 }
