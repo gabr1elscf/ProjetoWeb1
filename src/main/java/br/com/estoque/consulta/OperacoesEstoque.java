@@ -119,4 +119,10 @@ public final class OperacoesEstoque extends BaseConsultas {
         var dados=br.com.estoque.importacao.ImportacaoCsv.produtos(java.nio.file.Path.of(args[0]),estoque);return Tabela.criar(new String[]{"Nome","Categoria","Preço","Mínimo"},dados.stream().map(p -> List.of(p.nome(),p.categoriaId(),p.preco(),p.minimo())).toList());
     }
 
+
+    @Consulta(nome="importar-produtos-csv", descricao="Importa os produtos de um CSV após validar todas as linhas", campos={"Caminho do arquivo CSV"})
+    public Tabela importar_produtos_csv(String[] args) throws java.io.IOException {
+        return produtos(estoque.cadastrarLote(br.com.estoque.importacao.ImportacaoCsv.produtos(java.nio.file.Path.of(args[0]),estoque)));
+    }
+
 }
