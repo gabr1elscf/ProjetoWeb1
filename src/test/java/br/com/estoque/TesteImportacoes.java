@@ -33,4 +33,9 @@ public final class TesteImportacoes {
         try(var t=new TesteBase()){Path csv=t.pasta.resolve("entrada.csv");Files.writeString(csv,"nome;preco\nCafé;2,50");verificar(LeitorCsv.lerArquivo(csv,List.of("nome","preco")).get(0).get(0).equals("Café"),"Arquivo UTF-8 preserva acentos");rejeitar(IOException.class,()->LeitorCsv.lerArquivo(t.pasta.resolve("ausente.csv"),List.of("nome")));}
     }
 
+
+    private static void casoCadastroProduto() throws Exception {
+        var cadastro=new CadastroProduto(" Café ",1,new BigDecimal("1"),0);verificar(cadastro.nome().equals("Café") && cadastro.preco().equals(new BigDecimal("1.00")),"Cadastro de importação usa as regras do produto");rejeitar(IllegalArgumentException.class,()->new CadastroProduto("X",1,new BigDecimal("1.001"),0));
+    }
+
 }
