@@ -43,4 +43,9 @@ public final class TesteImportacoes {
         try(var t=new TesteBase()){t.estoque.salvarCategoria(null,"Geral");Path csv=t.pasta.resolve("produtos.csv");Files.writeString(csv,"nome;categoria;preco;minimo\nCafé;1;2,50;3");var dados=ImportacaoCsv.produtos(csv,t.estoque);verificar(dados.size()==1 && t.estoque.produtos().isEmpty(),"Prévia valida sem cadastrar");Files.writeString(csv,"nome;categoria;preco;minimo\nCafé;99;2,50;3");rejeitar(IllegalArgumentException.class,()->ImportacaoCsv.produtos(csv,t.estoque));}
     }
 
+
+    private static void casoCadastrosLote() throws Exception {
+        try(var t=new TesteBase()){var s=t.estoque;s.salvarCategoria(null,"Geral");var valido=new CadastroProduto("A",1,BigDecimal.ONE,0);var invalido=new CadastroProduto("B",99,BigDecimal.ONE,0);rejeitar(IllegalArgumentException.class,()->s.cadastrarLote(List.of(valido,invalido)));verificar(s.produtos().isEmpty(),"Categoria inválida cancela o lote inteiro");var novos=s.cadastrarLote(List.of(valido,valido));verificar(novos.get(0).id()!=novos.get(1).id() && novos.get(0).quantidade()==0,"Cada cadastro recebe código exclusivo e saldo zero");}
+    }
+
 }
