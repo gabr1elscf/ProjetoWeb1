@@ -131,4 +131,10 @@ public final class OperacoesEstoque extends BaseConsultas {
         return Tabela.valor("Preços atualizados",br.com.estoque.importacao.ImportacaoCsv.precos(java.nio.file.Path.of(args[0]),estoque));
     }
 
+
+    @Consulta(nome="importar-minimos-csv", descricao="Importa os estoques mínimos de um CSV", campos={"Caminho do arquivo CSV"})
+    public Tabela importar_minimos_csv(String[] args) throws java.io.IOException {
+        return Tabela.valor("Mínimos atualizados",br.com.estoque.importacao.ImportacaoCsv.minimos(java.nio.file.Path.of(args[0]),estoque));
+    }
+
 }
