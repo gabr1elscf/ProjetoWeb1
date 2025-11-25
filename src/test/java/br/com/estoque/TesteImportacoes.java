@@ -68,4 +68,9 @@ public final class TesteImportacoes {
         try(var t=new TesteBase()){var s=t.estoque;s.salvarCategoria(null,"Geral");s.salvarProduto(null,"A",1,BigDecimal.ONE,0);var entrada=new ItemMovimento(1,Movimentacao.Tipo.ENTRADA,4,"Compra");var saida=new ItemMovimento(1,Movimentacao.Tipo.SAIDA,5,"Venda");rejeitar(IllegalArgumentException.class,()->s.movimentarSequencia(List.of(entrada,saida)));verificar(s.produto(1).quantidade()==0 && s.historico().isEmpty(),"Sequência inválida não deixa a entrada aplicada");s.movimentarSequencia(List.of(entrada,new ItemMovimento(1,Movimentacao.Tipo.SAIDA,3,"Venda")));verificar(s.produto(1).quantidade()==1,"Saída usa o saldo da entrada anterior no mesmo lote");}
     }
 
+
+    private static void casoMovimentosCsv() throws Exception {
+        try(var t=new TesteBase()){var s=t.estoque;s.salvarCategoria(null,"Geral");s.salvarProduto(null,"A",1,BigDecimal.ONE,0);Path csv=t.pasta.resolve("movimentos.csv");Files.writeString(csv,"produto;tipo;quantidade;motivo\n1;entrada;5;Compra\n1;saida;3;Venda");ImportacaoCsv.movimentos(csv,s);verificar(s.produto(1).quantidade()==2 && s.historico().size()==2,"Importação aceita tipos em minúsculas e mantém a sequência");}
+    }
+
 }
