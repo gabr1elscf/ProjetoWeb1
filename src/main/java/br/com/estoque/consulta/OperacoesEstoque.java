@@ -137,4 +137,10 @@ public final class OperacoesEstoque extends BaseConsultas {
         return Tabela.valor("Mínimos atualizados",br.com.estoque.importacao.ImportacaoCsv.minimos(java.nio.file.Path.of(args[0]),estoque));
     }
 
+
+    @Consulta(nome="importar-movimentos-csv", descricao="Importa entradas e saídas de um arquivo CSV em uma transação", campos={"Caminho do arquivo CSV"})
+    public Tabela importar_movimentos_csv(String[] args) throws java.io.IOException {
+        return movimentos(br.com.estoque.importacao.ImportacaoCsv.movimentos(java.nio.file.Path.of(args[0]),estoque));
+    }
+
 }
