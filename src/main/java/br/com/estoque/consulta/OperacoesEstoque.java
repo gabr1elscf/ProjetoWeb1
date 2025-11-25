@@ -125,4 +125,10 @@ public final class OperacoesEstoque extends BaseConsultas {
         return produtos(estoque.cadastrarLote(br.com.estoque.importacao.ImportacaoCsv.produtos(java.nio.file.Path.of(args[0]),estoque)));
     }
 
+
+    @Consulta(nome="importar-precos-csv", descricao="Atualiza os preços a partir de um arquivo CSV", campos={"Caminho do arquivo CSV"})
+    public Tabela importar_precos_csv(String[] args) throws java.io.IOException {
+        return Tabela.valor("Preços atualizados",br.com.estoque.importacao.ImportacaoCsv.precos(java.nio.file.Path.of(args[0]),estoque));
+    }
+
 }
