@@ -22,4 +22,11 @@ public final class ImportacaoCsv {
         return estoque.precosLote(precos);
     }
 
+
+    public static int minimos(Path arquivo,EstoqueService estoque) throws IOException {
+        var dados=LeitorCsv.lerArquivo(arquivo,List.of("produto","minimo"));var minimos=new LinkedHashMap<Long,Integer>();
+        for(var l:dados){long id=Long.parseLong(l.get(0).strip());if(minimos.put(id,Integer.parseInt(l.get(1).strip()))!=null)throw new IllegalArgumentException("Produto repetido: "+id);}
+        return estoque.minimosLote(minimos);
+    }
+
 }

@@ -253,4 +253,12 @@ public final class EstoqueService {
         confirmar(new Estado(categorias(),novos,historico(),estado.proximaCategoria(),proximo,estado.proximoMovimento()));return List.copyOf(criados);
     }
 
+
+    public int minimosLote(Map<Long,Integer> minimos) throws IOException {
+        if(minimos==null || minimos.isEmpty())throw new IllegalArgumentException("Informe os mínimos.");
+        for(var item:minimos.entrySet()){if(item.getKey()==null || item.getValue()==null || item.getValue()<0)throw new IllegalArgumentException("Mínimo inválido no lote.");produto(item.getKey());}
+        var novos=produtos().stream().map(p -> !minimos.containsKey(p.id())?p:new Produto(p.id(),p.nome(),p.categoriaId(),p.preco(),p.quantidade(),minimos.get(p.id()))).toList();
+        confirmar(new Estado(categorias(),novos,historico(),estado.proximaCategoria(),estado.proximoProduto(),estado.proximoMovimento()));return minimos.size();
+    }
+
 }
