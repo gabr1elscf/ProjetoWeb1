@@ -261,4 +261,17 @@ public final class EstoqueService {
         confirmar(new Estado(categorias(),novos,historico(),estado.proximaCategoria(),estado.proximoProduto(),estado.proximoMovimento()));return minimos.size();
     }
 
+
+    public List<Movimentacao> movimentarSequencia(List<ItemMovimento> itens) throws IOException {
+        if(itens==null || itens.isEmpty())throw new IllegalArgumentException("Informe as movimentações.");
+        var novos=new ArrayList<>(produtos());var ms=new ArrayList<>(historico());var gerados=new ArrayList<Movimentacao>();long proximo=estado.proximoMovimento();
+        for(var item:itens){if(item==null)throw new IllegalArgumentException("Movimentação nula.");int indice=-1;for(int i=0;i<novos.size();i++)if(novos.get(i).id()==item.produtoId())indice=i;
+            if(indice<0)throw new IllegalArgumentException("Produto não encontrado: "+item.produtoId());var p=novos.get(indice);
+            if(item.tipo()==Movimentacao.Tipo.SAIDA && item.quantidade()>p.quantidade())throw new IllegalArgumentException("Saldo insuficiente no produto #"+p.id());
+            int saldo;try{saldo=item.tipo()==Movimentacao.Tipo.ENTRADA?Math.addExact(p.quantidade(),item.quantidade()):p.quantidade()-item.quantidade();}catch(ArithmeticException e){throw new IllegalArgumentException("Saldo excede o limite no produto #"+p.id());}
+            var m=new Movimentacao(proximo,p.id(),p.nome(),item.tipo(),item.quantidade(),saldo,relogio.instant(),item.motivo());proximo=Math.incrementExact(proximo);novos.set(indice,p.comQuantidade(saldo));ms.add(m);gerados.add(m);
+        }
+        confirmar(new Estado(categorias(),novos,ms,estado.proximaCategoria(),estado.proximoProduto(),proximo));return List.copyOf(gerados);
+    }
+
 }
