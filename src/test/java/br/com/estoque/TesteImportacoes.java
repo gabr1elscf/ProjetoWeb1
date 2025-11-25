@@ -63,4 +63,9 @@ public final class TesteImportacoes {
         var item=new ItemMovimento(1,Movimentacao.Tipo.ENTRADA,2," Compra ");verificar(item.motivo().equals("Compra"),"Item normaliza o motivo antes de entrar no lote");rejeitar(IllegalArgumentException.class,()->new ItemMovimento(1,null,2,"Compra"));rejeitar(IllegalArgumentException.class,()->new ItemMovimento(1,Movimentacao.Tipo.SAIDA,0,"Venda"));
     }
 
+
+    private static void casoSequenciaAtomica() throws Exception {
+        try(var t=new TesteBase()){var s=t.estoque;s.salvarCategoria(null,"Geral");s.salvarProduto(null,"A",1,BigDecimal.ONE,0);var entrada=new ItemMovimento(1,Movimentacao.Tipo.ENTRADA,4,"Compra");var saida=new ItemMovimento(1,Movimentacao.Tipo.SAIDA,5,"Venda");rejeitar(IllegalArgumentException.class,()->s.movimentarSequencia(List.of(entrada,saida)));verificar(s.produto(1).quantidade()==0 && s.historico().isEmpty(),"Sequência inválida não deixa a entrada aplicada");s.movimentarSequencia(List.of(entrada,new ItemMovimento(1,Movimentacao.Tipo.SAIDA,3,"Venda")));verificar(s.produto(1).quantidade()==1,"Saída usa o saldo da entrada anterior no mesmo lote");}
+    }
+
 }
