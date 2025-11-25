@@ -58,4 +58,9 @@ public final class TesteImportacoes {
         try(var t=new TesteBase()){var s=t.estoque;s.salvarCategoria(null,"Geral");s.salvarProduto(null,"A",1,BigDecimal.ONE,0);Path csv=t.pasta.resolve("minimos.csv");Files.writeString(csv,"produto;minimo\n1;4\n99;3");rejeitar(IllegalArgumentException.class,()->ImportacaoCsv.minimos(csv,s));verificar(s.produto(1).estoqueMinimo()==0,"Mínimo inexistente no lote cancela todo o arquivo");Files.writeString(csv,"produto;minimo\n1;4");ImportacaoCsv.minimos(csv,s);verificar(s.produto(1).estoqueMinimo()==4,"Mínimo importado atualiza o alerta");}
     }
 
+
+    private static void casoItemMovimento() throws Exception {
+        var item=new ItemMovimento(1,Movimentacao.Tipo.ENTRADA,2," Compra ");verificar(item.motivo().equals("Compra"),"Item normaliza o motivo antes de entrar no lote");rejeitar(IllegalArgumentException.class,()->new ItemMovimento(1,null,2,"Compra"));rejeitar(IllegalArgumentException.class,()->new ItemMovimento(1,Movimentacao.Tipo.SAIDA,0,"Venda"));
+    }
+
 }
