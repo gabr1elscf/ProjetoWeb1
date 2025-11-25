@@ -29,4 +29,11 @@ public final class ImportacaoCsv {
         return estoque.minimosLote(minimos);
     }
 
+
+    public static List<Movimentacao> movimentos(Path arquivo,EstoqueService estoque) throws IOException {
+        var linhas=LeitorCsv.lerArquivo(arquivo,List.of("produto","tipo","quantidade","motivo"));var itens=new ArrayList<ItemMovimento>();
+        for(int i=0;i<linhas.size();i++){try{var l=linhas.get(i);itens.add(new ItemMovimento(Long.parseLong(l.get(0).strip()),Movimentacao.Tipo.valueOf(l.get(1).strip().toUpperCase(Locale.ROOT)),Integer.parseInt(l.get(2).strip()),l.get(3)));}catch(IllegalArgumentException e){throw new IllegalArgumentException("Linha "+(i+2)+": "+e.getMessage(),e);}}
+        return estoque.movimentarSequencia(itens);
+    }
+
 }
