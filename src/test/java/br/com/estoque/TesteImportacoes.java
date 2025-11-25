@@ -53,4 +53,9 @@ public final class TesteImportacoes {
         try(var t=new TesteBase()){var s=t.estoque;s.salvarCategoria(null,"Geral");s.salvarProduto(null,"A",1,BigDecimal.ONE,0);Path csv=t.pasta.resolve("precos.csv");Files.writeString(csv,"produto;preco\n1;2,50\n99;5");rejeitar(IllegalArgumentException.class,()->ImportacaoCsv.precos(csv,s));verificar(s.produto(1).preco().equals(new BigDecimal("1.00")),"Preço de produto ausente cancela todas as alterações");Files.writeString(csv,"produto;preco\n1;2,50");ImportacaoCsv.precos(csv,s);verificar(s.produto(1).preco().equals(new BigDecimal("2.50")),"Preço importado aceita vírgula decimal");}
     }
 
+
+    private static void casoMinimosCsv() throws Exception {
+        try(var t=new TesteBase()){var s=t.estoque;s.salvarCategoria(null,"Geral");s.salvarProduto(null,"A",1,BigDecimal.ONE,0);Path csv=t.pasta.resolve("minimos.csv");Files.writeString(csv,"produto;minimo\n1;4\n99;3");rejeitar(IllegalArgumentException.class,()->ImportacaoCsv.minimos(csv,s));verificar(s.produto(1).estoqueMinimo()==0,"Mínimo inexistente no lote cancela todo o arquivo");Files.writeString(csv,"produto;minimo\n1;4");ImportacaoCsv.minimos(csv,s);verificar(s.produto(1).estoqueMinimo()==4,"Mínimo importado atualiza o alerta");}
+    }
+
 }
