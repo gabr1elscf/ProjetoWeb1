@@ -18,4 +18,9 @@ public final class TesteManutencao {
         if(args.length>0 && n==0)throw new AssertionError("Cenário não encontrado");
         System.out.println("OK: integridade e manutenção.");
     }
+
+    private static void casoSerializacao() throws Exception {
+        var bytes=Repositorio.serializar(Repositorio.Estado.vazio());verificar(bytes.length>0,"Estado vazio possui cabeçalho e sequências de códigos");
+    }
+
 }
