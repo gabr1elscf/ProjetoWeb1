@@ -109,6 +109,23 @@ public final class Repositorio implements AutoCloseable {
         Path temporario = Files.createTempFile(arquivo.getParent(), "estoque-", ".tmp");
         try {
             try (var out = new DataOutputStream(new BufferedOutputStream(Files.newOutputStream(temporario)))) {
+                escreverEstado(out,estado);
+            }
+            if (Files.size(temporario) > 64L * 1024 * 1024) throw new IOException("Limite de armazenamento atingido.");
+            try (var gravacao = FileChannel.open(temporario, StandardOpenOption.WRITE)) { gravacao.force(true); }
+            Files.move(temporario, arquivo, StandardCopyOption.ATOMIC_MOVE, StandardCopyOption.REPLACE_EXISTING);
+        } finally { Files.deleteIfExists(temporario); }
+    }
+
+    private void verificarAberto() throws IOException {
+        if (!trava.isValid()) throw new IOException("O repositório já foi fechado.");
+    }
+
+    @Override public void close() throws IOException {
+        try { if (trava.isValid()) trava.release(); } finally { canal.close(); }
+    }
+
+    private static void escreverEstado(DataOutputStream out,Estado estado) throws IOException {
                 out.writeUTF(VERSAO);
                 out.writeLong(estado.proximaCategoria());
                 out.writeLong(estado.proximoProduto());
@@ -126,18 +143,5 @@ public final class Repositorio implements AutoCloseable {
                     out.writeUTF(m.tipo().name()); out.writeInt(m.quantidade()); out.writeInt(m.saldoApos());
                     out.writeUTF(m.instante().toString()); out.writeUTF(m.motivo());
                 }
-            }
-            if (Files.size(temporario) > 64L * 1024 * 1024) throw new IOException("Limite de armazenamento atingido.");
-            try (var gravacao = FileChannel.open(temporario, StandardOpenOption.WRITE)) { gravacao.force(true); }
-            Files.move(temporario, arquivo, StandardCopyOption.ATOMIC_MOVE, StandardCopyOption.REPLACE_EXISTING);
-        } finally { Files.deleteIfExists(temporario); }
-    }
-
-    private void verificarAberto() throws IOException {
-        if (!trava.isValid()) throw new IOException("O repositório já foi fechado.");
-    }
-
-    @Override public void close() throws IOException {
-        try { if (trava.isValid()) trava.release(); } finally { canal.close(); }
     }
 }
