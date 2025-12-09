@@ -73,23 +73,7 @@ public final class Repositorio implements AutoCloseable {
         if (!Files.exists(arquivo)) return Estado.vazio();
         if (Files.size(arquivo) > 64L * 1024 * 1024) throw new IOException("Arquivo excede o limite de 64 MiB.");
         try (var in = new DataInputStream(new BufferedInputStream(Files.newInputStream(arquivo)))) {
-            if (!VERSAO.equals(in.readUTF())) throw new IOException("Formato de dados não reconhecido.");
-            long categoriaId = in.readLong(), produtoId = in.readLong(), movimentoId = in.readLong();
-            List<Categoria> categorias = new ArrayList<>();
-            for (int n = lerContagem(in); n > 0; n--) categorias.add(new Categoria(in.readLong(), in.readUTF()));
-            List<Produto> produtos = new ArrayList<>();
-            for (int n = lerContagem(in); n > 0; n--) {
-                produtos.add(new Produto(in.readLong(), in.readUTF(), in.readLong(),
-                        new BigDecimal(in.readUTF()), in.readInt(), in.readInt()));
-            }
-            List<Movimentacao> movimentos = new ArrayList<>();
-            for (int n = lerContagem(in); n > 0; n--) {
-                movimentos.add(new Movimentacao(in.readLong(), in.readLong(), in.readUTF(),
-                        Movimentacao.Tipo.valueOf(in.readUTF()), in.readInt(), in.readInt(),
-                        Instant.parse(in.readUTF()), in.readUTF()));
-            }
-            if (in.read() != -1) throw new IOException("Conteúdo inesperado no final dos dados.");
-            return new Estado(categorias, produtos, movimentos, categoriaId, produtoId, movimentoId);
+            return lerEstado(in);
         } catch (RuntimeException | EOFException e) {
             throw new IOException("Arquivo de dados inválido ou incompleto; restaure um backup.", e);
         }
@@ -143,5 +127,25 @@ public final class Repositorio implements AutoCloseable {
                     out.writeUTF(m.tipo().name()); out.writeInt(m.quantidade()); out.writeInt(m.saldoApos());
                     out.writeUTF(m.instante().toString()); out.writeUTF(m.motivo());
                 }
+    }
+
+    private static Estado lerEstado(DataInputStream in) throws IOException {
+            if (!VERSAO.equals(in.readUTF())) throw new IOException("Formato de dados não reconhecido.");
+            long categoriaId = in.readLong(), produtoId = in.readLong(), movimentoId = in.readLong();
+            List<Categoria> categorias = new ArrayList<>();
+            for (int n = lerContagem(in); n > 0; n--) categorias.add(new Categoria(in.readLong(), in.readUTF()));
+            List<Produto> produtos = new ArrayList<>();
+            for (int n = lerContagem(in); n > 0; n--) {
+                produtos.add(new Produto(in.readLong(), in.readUTF(), in.readLong(),
+                        new BigDecimal(in.readUTF()), in.readInt(), in.readInt()));
+            }
+            List<Movimentacao> movimentos = new ArrayList<>();
+            for (int n = lerContagem(in); n > 0; n--) {
+                movimentos.add(new Movimentacao(in.readLong(), in.readLong(), in.readUTF(),
+                        Movimentacao.Tipo.valueOf(in.readUTF()), in.readInt(), in.readInt(),
+                        Instant.parse(in.readUTF()), in.readUTF()));
+            }
+            if (in.read() != -1) throw new IOException("Conteúdo inesperado no final dos dados.");
+            return new Estado(categorias, produtos, movimentos, categoriaId, produtoId, movimentoId);
     }
 }
