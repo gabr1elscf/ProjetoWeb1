@@ -148,4 +148,11 @@ public final class Repositorio implements AutoCloseable {
             if (in.read() != -1) throw new IOException("Conteúdo inesperado no final dos dados.");
             return new Estado(categorias, produtos, movimentos, categoriaId, produtoId, movimentoId);
     }
+
+    public static byte[] serializar(Estado estado) throws IOException {
+        if(estado.categorias().size()>LIMITE || estado.produtos().size()>LIMITE || estado.movimentos().size()>LIMITE)throw new IOException("Limite de registros atingido.");
+        var bytes=new ByteArrayOutputStream();try(var out=new DataOutputStream(bytes)){escreverEstado(out,estado);}
+        if(bytes.size()>64L*1024*1024)throw new IOException("Estado excede o limite de armazenamento.");return bytes.toByteArray();
+    }
+
 }
