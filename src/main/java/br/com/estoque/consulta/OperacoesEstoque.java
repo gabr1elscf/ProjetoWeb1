@@ -143,4 +143,10 @@ public final class OperacoesEstoque extends BaseConsultas {
         return movimentos(br.com.estoque.importacao.ImportacaoCsv.movimentos(java.nio.file.Path.of(args[0]),estoque));
     }
 
+
+    @Consulta(nome="modelo-csv", descricao="Salva um modelo de arquivo CSV para preenchimento", campos={"Tipo: produtos, movimentos, precos ou minimos","Caminho de destino"})
+    public Tabela modelo_csv(String[] args) throws java.io.IOException {
+        br.com.estoque.importacao.ImportacaoCsv.modelo(java.nio.file.Path.of(args[1]),args[0]);return Tabela.valor("Modelo salvo",args[1]);
+    }
+
 }
