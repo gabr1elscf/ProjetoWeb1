@@ -36,4 +36,11 @@ public final class ImportacaoCsv {
         return estoque.movimentarSequencia(itens);
     }
 
+
+    public static void modelo(Path destino,String tipo) throws IOException {
+        var modelos=Map.of("produtos","nome;categoria;preco;minimo","movimentos","produto;tipo;quantidade;motivo","precos","produto;preco","minimos","produto;minimo");
+        String cabecalho=modelos.get(tipo.toLowerCase(Locale.ROOT));if(cabecalho==null)throw new IllegalArgumentException("Modelo desconhecido.");
+        Files.createDirectories(destino.toAbsolutePath().getParent());Files.writeString(destino,"\uFEFF"+cabecalho+"\r\n",java.nio.charset.StandardCharsets.UTF_8,StandardOpenOption.CREATE_NEW);
+    }
+
 }
