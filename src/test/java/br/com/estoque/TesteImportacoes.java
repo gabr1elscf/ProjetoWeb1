@@ -73,4 +73,9 @@ public final class TesteImportacoes {
         try(var t=new TesteBase()){var s=t.estoque;s.salvarCategoria(null,"Geral");s.salvarProduto(null,"A",1,BigDecimal.ONE,0);Path csv=t.pasta.resolve("movimentos.csv");Files.writeString(csv,"produto;tipo;quantidade;motivo\n1;entrada;5;Compra\n1;saida;3;Venda");ImportacaoCsv.movimentos(csv,s);verificar(s.produto(1).quantidade()==2 && s.historico().size()==2,"Importação aceita tipos em minúsculas e mantém a sequência");}
     }
 
+
+    private static void casoModelosCsv() throws Exception {
+        try(var t=new TesteBase()){Path modelo=t.pasta.resolve("modelos/produtos.csv");ImportacaoCsv.modelo(modelo,"produtos");verificar(LeitorCsv.lerArquivo(modelo,List.of("nome","categoria","preco","minimo")).isEmpty(),"Modelo contém apenas cabeçalho válido");rejeitar(FileAlreadyExistsException.class,()->ImportacaoCsv.modelo(modelo,"produtos"));}
+    }
+
 }
