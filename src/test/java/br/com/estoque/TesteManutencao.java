@@ -38,4 +38,9 @@ public final class TesteManutencao {
         try(var t=new TesteBase()){var s=t.estoque;s.salvarCategoria(null,"Geral");var p=s.salvarProduto(null,"A",1,BigDecimal.ONE,0);verificar(br.com.estoque.auditoria.AuditoriaEstoque.verificar(s.exportarEstado()).isEmpty(),"Saldo inicial zero concilia");var estado=s.exportarEstado();var adulterado=new Repositorio.Estado(estado.categorias(),List.of(p.comQuantidade(3)),estado.movimentos(),estado.proximaCategoria(),estado.proximoProduto(),estado.proximoMovimento());verificar(!br.com.estoque.auditoria.AuditoriaEstoque.verificar(adulterado).isEmpty(),"Quantidade sem movimentação é detectada");}
     }
 
+
+    private static void casoAberturaInconsistente() throws Exception {
+        try(var t=new TesteBase()){var c=new Categoria(1,"Geral");var p=new Produto(1,"A",1,BigDecimal.ONE,5,0);t.repositorio.salvar(new Repositorio.Estado(List.of(c),List.of(p),List.of(),2,2,1));rejeitar(IOException.class,()->new EstoqueService(t.repositorio));}
+    }
+
 }
