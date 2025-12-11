@@ -43,4 +43,9 @@ public final class TesteManutencao {
         try(var t=new TesteBase()){var c=new Categoria(1,"Geral");var p=new Produto(1,"A",1,BigDecimal.ONE,5,0);t.repositorio.salvar(new Repositorio.Estado(List.of(c),List.of(p),List.of(),2,2,1));rejeitar(IOException.class,()->new EstoqueService(t.repositorio));}
     }
 
+
+    private static void casoRestauracaoAtomica() throws Exception {
+        try(var t=new TesteBase()){var s=t.estoque;s.salvarCategoria(null,"Antes");var snapshot=s.exportarEstado();s.salvarCategoria(null,"Depois");s.restaurarEstado(snapshot);verificar(s.categorias().size()==1 && new EstoqueService(t.repositorio).categorias().size()==1,"Restauração substitui a base em memória e no arquivo");}
+    }
+
 }
