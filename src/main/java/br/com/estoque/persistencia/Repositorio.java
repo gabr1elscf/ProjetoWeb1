@@ -155,4 +155,11 @@ public final class Repositorio implements AutoCloseable {
         if(bytes.size()>64L*1024*1024)throw new IOException("Estado excede o limite de armazenamento.");return bytes.toByteArray();
     }
 
+
+    public static Estado desserializar(byte[] bytes) throws IOException {
+        if(bytes==null || bytes.length>64L*1024*1024)throw new IOException("Tamanho de snapshot inválido.");
+        try(var in=new DataInputStream(new ByteArrayInputStream(bytes))){return lerEstado(in);}
+        catch(RuntimeException | EOFException e){throw new IOException("Snapshot inválido ou incompleto.",e);}
+    }
+
 }
