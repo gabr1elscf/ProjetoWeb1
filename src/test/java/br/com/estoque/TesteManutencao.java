@@ -33,4 +33,9 @@ public final class TesteManutencao {
         try(var t=new TesteBase()){var s=t.estoque;s.salvarCategoria(null,"Geral");var copia=s.exportarEstado();s.salvarCategoria(null,"Outra");verificar(copia.categorias().size()==1 && s.categorias().size()==2,"Snapshot não acompanha alterações posteriores");rejeitar(UnsupportedOperationException.class,()->copia.categorias().clear());}
     }
 
+
+    private static void casoConciliacao() throws Exception {
+        try(var t=new TesteBase()){var s=t.estoque;s.salvarCategoria(null,"Geral");var p=s.salvarProduto(null,"A",1,BigDecimal.ONE,0);verificar(br.com.estoque.auditoria.AuditoriaEstoque.verificar(s.exportarEstado()).isEmpty(),"Saldo inicial zero concilia");var estado=s.exportarEstado();var adulterado=new Repositorio.Estado(estado.categorias(),List.of(p.comQuantidade(3)),estado.movimentos(),estado.proximaCategoria(),estado.proximoProduto(),estado.proximoMovimento());verificar(!br.com.estoque.auditoria.AuditoriaEstoque.verificar(adulterado).isEmpty(),"Quantidade sem movimentação é detectada");}
+    }
+
 }
