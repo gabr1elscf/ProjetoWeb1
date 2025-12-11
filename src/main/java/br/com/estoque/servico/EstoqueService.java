@@ -279,4 +279,9 @@ public final class EstoqueService {
 
     public Estado exportarEstado() { return estado; }
 
+
+    public void restaurarEstado(Estado snapshot) throws IOException {
+        Objects.requireNonNull(snapshot);br.com.estoque.auditoria.AuditoriaEstoque.exigirValido(snapshot);confirmar(snapshot);
+    }
+
 }
