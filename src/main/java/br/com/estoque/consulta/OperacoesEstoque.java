@@ -149,4 +149,10 @@ public final class OperacoesEstoque extends BaseConsultas {
         br.com.estoque.importacao.ImportacaoCsv.modelo(java.nio.file.Path.of(args[1]),args[0]);return Tabela.valor("Modelo salvo",args[1]);
     }
 
+
+    @Consulta(nome="auditar-estoque", descricao="Executa uma conciliação dos saldos e do histórico", campos={})
+    public Tabela auditar_estoque(String[] args) throws java.io.IOException {
+        var erros=br.com.estoque.auditoria.AuditoriaEstoque.verificar(estoque.exportarEstado());return Tabela.criar(new String[]{"Diagnóstico"},erros.isEmpty()?List.of(List.of("Estoque íntegro")):erros.stream().map(List::of).toList());
+    }
+
 }
