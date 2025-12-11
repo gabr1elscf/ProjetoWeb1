@@ -28,4 +28,9 @@ public final class TesteManutencao {
         var original=Repositorio.Estado.vazio();var bytes=Repositorio.serializar(original);verificar(Repositorio.desserializar(bytes).equals(original),"Snapshot preserva os contadores");rejeitar(IOException.class,()->Repositorio.desserializar(Arrays.copyOf(bytes,bytes.length-1)));
     }
 
+
+    private static void casoSnapshotImutavel() throws Exception {
+        try(var t=new TesteBase()){var s=t.estoque;s.salvarCategoria(null,"Geral");var copia=s.exportarEstado();s.salvarCategoria(null,"Outra");verificar(copia.categorias().size()==1 && s.categorias().size()==2,"Snapshot não acompanha alterações posteriores");rejeitar(UnsupportedOperationException.class,()->copia.categorias().clear());}
+    }
+
 }
