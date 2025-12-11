@@ -155,4 +155,10 @@ public final class OperacoesEstoque extends BaseConsultas {
         var erros=br.com.estoque.auditoria.AuditoriaEstoque.verificar(estoque.exportarEstado());return Tabela.criar(new String[]{"Diagnóstico"},erros.isEmpty()?List.of(List.of("Estoque íntegro")):erros.stream().map(List::of).toList());
     }
 
+
+    @Consulta(nome="criar-backup", descricao="Salva uma cópia ZIP do estoque com verificação SHA-256", campos={"Caminho de destino ZIP"})
+    public Tabela criar_backup(String[] args) throws java.io.IOException {
+        br.com.estoque.manutencao.Backups.criar(java.nio.file.Path.of(args[0]),estoque);return Tabela.valor("Backup salvo",args[0]);
+    }
+
 }
