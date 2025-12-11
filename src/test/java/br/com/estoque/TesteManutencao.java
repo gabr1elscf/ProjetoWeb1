@@ -48,4 +48,9 @@ public final class TesteManutencao {
         try(var t=new TesteBase()){var s=t.estoque;s.salvarCategoria(null,"Antes");var snapshot=s.exportarEstado();s.salvarCategoria(null,"Depois");s.restaurarEstado(snapshot);verificar(s.categorias().size()==1 && new EstoqueService(t.repositorio).categorias().size()==1,"Restauração substitui a base em memória e no arquivo");}
     }
 
+
+    private static void casoCriacaoBackup() throws Exception {
+        try(var t=new TesteBase()){Path zip=t.pasta.resolve("copia.zip");br.com.estoque.manutencao.Backups.criar(zip,t.estoque);verificar(Files.size(zip)>0,"Backup é criado mesmo para base vazia");rejeitar(FileAlreadyExistsException.class,()->br.com.estoque.manutencao.Backups.criar(zip,t.estoque));}
+    }
+
 }
