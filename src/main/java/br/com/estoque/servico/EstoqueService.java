@@ -23,6 +23,8 @@ public final class EstoqueService {
         this.repositorio = Objects.requireNonNull(repositorio);
         this.relogio = Objects.requireNonNull(relogio);
         estado = repositorio.carregar();
+        var erros=br.com.estoque.auditoria.AuditoriaEstoque.verificar(estado);
+        if(!erros.isEmpty())throw new IOException("Dados inconsistentes: "+String.join("; ",erros));
     }
 
     public List<Categoria> categorias() { return estado.categorias(); }
