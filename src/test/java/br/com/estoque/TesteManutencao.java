@@ -23,4 +23,9 @@ public final class TesteManutencao {
         var bytes=Repositorio.serializar(Repositorio.Estado.vazio());verificar(bytes.length>0,"Estado vazio possui cabeçalho e sequências de códigos");
     }
 
+
+    private static void casoSnapshotBinario() throws Exception {
+        var original=Repositorio.Estado.vazio();var bytes=Repositorio.serializar(original);verificar(Repositorio.desserializar(bytes).equals(original),"Snapshot preserva os contadores");rejeitar(IOException.class,()->Repositorio.desserializar(Arrays.copyOf(bytes,bytes.length-1)));
+    }
+
 }
