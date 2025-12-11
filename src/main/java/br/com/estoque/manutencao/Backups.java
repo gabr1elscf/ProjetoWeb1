@@ -24,4 +24,18 @@ public final class Backups {
         }
         Files.createDirectories(destino.toAbsolutePath().getParent());Files.write(destino,bytes.toByteArray(),StandardOpenOption.CREATE_NEW);
     }
+
+    public static Repositorio.Estado validar(Path arquivo) throws IOException {
+        if(Files.size(arquivo)>65L*1024*1024)throw new IOException("Backup excede o limite de tamanho.");byte[] dados=null;String esperado=null;var nomes=new HashSet<String>();
+        try(var zip=new ZipInputStream(Files.newInputStream(arquivo),StandardCharsets.UTF_8)){
+            ZipEntry entry;while((entry=zip.getNextEntry())!=null){
+                if(entry.isDirectory() || !Set.of("estoque.dat","sha256.txt").contains(entry.getName()) || !nomes.add(entry.getName()))throw new IOException("Conteúdo inesperado no backup.");
+                int limite=entry.getName().equals("estoque.dat")?64*1024*1024:128;byte[] conteudo=zip.readNBytes(limite+1);if(conteudo.length>limite)throw new IOException("Entrada do backup excede o limite.");
+                if(entry.getName().equals("estoque.dat"))dados=conteudo;else esperado=new String(conteudo,StandardCharsets.US_ASCII).strip();zip.closeEntry();
+            }
+        }
+        if(dados==null || esperado==null || !esperado.matches("[0-9a-f]{64}") || !sha(dados).equals(esperado))throw new IOException("Backup incompleto ou checksum divergente.");
+        var estado=Repositorio.desserializar(dados);try{AuditoriaEstoque.exigirValido(estado);}catch(IllegalArgumentException e){throw new IOException("Backup com estoque inconsistente.",e);}return estado;
+    }
+
 }
