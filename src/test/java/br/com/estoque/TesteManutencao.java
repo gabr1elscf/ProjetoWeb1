@@ -53,4 +53,9 @@ public final class TesteManutencao {
         try(var t=new TesteBase()){Path zip=t.pasta.resolve("copia.zip");br.com.estoque.manutencao.Backups.criar(zip,t.estoque);verificar(Files.size(zip)>0,"Backup é criado mesmo para base vazia");rejeitar(FileAlreadyExistsException.class,()->br.com.estoque.manutencao.Backups.criar(zip,t.estoque));}
     }
 
+
+    private static void casoValidacaoBackup() throws Exception {
+        try(var t=new TesteBase()){Path zip=t.pasta.resolve("copia.zip");br.com.estoque.manutencao.Backups.criar(zip,t.estoque);verificar(br.com.estoque.manutencao.Backups.validar(zip).equals(t.estoque.exportarEstado()),"Backup válido preserva todo o estado");Path ruim=t.pasta.resolve("ruim.zip");try(var out=new java.util.zip.ZipOutputStream(Files.newOutputStream(ruim))){out.putNextEntry(new java.util.zip.ZipEntry("../fora"));out.write(1);}rejeitar(IOException.class,()->br.com.estoque.manutencao.Backups.validar(ruim));}
+    }
+
 }
