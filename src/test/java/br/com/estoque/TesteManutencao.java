@@ -63,4 +63,9 @@ public final class TesteManutencao {
         try(var t=new TesteBase()){var s=t.estoque;s.salvarCategoria(null,"Antes");Path zip=t.pasta.resolve("copia.zip");br.com.estoque.manutencao.Backups.criar(zip,s);s.salvarCategoria(null,"Depois");br.com.estoque.manutencao.Backups.restaurar(zip,s);verificar(s.categorias().size()==1 && new EstoqueService(t.repositorio).categorias().size()==1,"Restauração confirma o conteúdo da cópia em disco");}
     }
 
+
+    private static void casoListaBackups() throws Exception {
+        try(var t=new TesteBase()){br.com.estoque.manutencao.Backups.criar(t.pasta.resolve("b.zip"),t.estoque);br.com.estoque.manutencao.Backups.criar(t.pasta.resolve("a.zip"),t.estoque);Files.writeString(t.pasta.resolve("nota.txt"),"Nota");Files.createDirectory(t.pasta.resolve("pasta.zip"));var lista=br.com.estoque.manutencao.Backups.listar(t.pasta);verificar(lista.size()==2 && lista.get(0).getFileName().toString().equals("a.zip"),"Listagem ordena arquivos e ignora diretórios e outras extensões");}
+    }
+
 }
