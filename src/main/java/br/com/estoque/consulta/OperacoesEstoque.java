@@ -161,4 +161,10 @@ public final class OperacoesEstoque extends BaseConsultas {
         br.com.estoque.manutencao.Backups.criar(java.nio.file.Path.of(args[0]),estoque);return Tabela.valor("Backup salvo",args[0]);
     }
 
+
+    @Consulta(nome="verificar-backup", descricao="Valida o checksum e a consistência de uma cópia ZIP", campos={"Caminho do backup"})
+    public Tabela verificar_backup(String[] args) throws java.io.IOException {
+        var s=br.com.estoque.manutencao.Backups.validar(java.nio.file.Path.of(args[0]));return Tabela.criar(new String[]{"Situação","Categorias","Produtos","Movimentos"},List.of(List.of("Íntegro",s.categorias().size(),s.produtos().size(),s.movimentos().size())));
+    }
+
 }
