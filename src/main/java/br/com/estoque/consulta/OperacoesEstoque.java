@@ -167,4 +167,10 @@ public final class OperacoesEstoque extends BaseConsultas {
         var s=br.com.estoque.manutencao.Backups.validar(java.nio.file.Path.of(args[0]));return Tabela.criar(new String[]{"Situação","Categorias","Produtos","Movimentos"},List.of(List.of("Íntegro",s.categorias().size(),s.produtos().size(),s.movimentos().size())));
     }
 
+
+    @Consulta(nome="restaurar-backup", descricao="Substitui o estoque atual pelos dados de um backup validado", campos={"Caminho do backup ZIP"})
+    public Tabela restaurar_backup(String[] args) throws java.io.IOException {
+        br.com.estoque.manutencao.Backups.restaurar(java.nio.file.Path.of(args[0]),estoque);return Tabela.valor("Restauração","Concluída");
+    }
+
 }
