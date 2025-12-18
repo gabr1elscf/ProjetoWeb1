@@ -43,4 +43,9 @@ public final class Backups {
         estoque.restaurarEstado(validar(arquivo));
     }
 
+
+    public static List<Path> listar(Path diretorio) throws IOException {
+        try(var arquivos=Files.list(diretorio)){return arquivos.filter(Files::isRegularFile).filter(p -> p.getFileName().toString().toLowerCase(Locale.ROOT).endsWith(".zip")).sorted().toList();}
+    }
+
 }
