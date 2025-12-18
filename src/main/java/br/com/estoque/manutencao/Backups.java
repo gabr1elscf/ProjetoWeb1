@@ -38,4 +38,9 @@ public final class Backups {
         var estado=Repositorio.desserializar(dados);try{AuditoriaEstoque.exigirValido(estado);}catch(IllegalArgumentException e){throw new IOException("Backup com estoque inconsistente.",e);}return estado;
     }
 
+
+    public static void restaurar(Path arquivo,EstoqueService estoque) throws IOException {
+        estoque.restaurarEstado(validar(arquivo));
+    }
+
 }
