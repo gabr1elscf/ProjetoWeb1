@@ -179,4 +179,10 @@ public final class OperacoesEstoque extends BaseConsultas {
         return Tabela.criar(new String[]{"Arquivo"},br.com.estoque.manutencao.Backups.listar(java.nio.file.Path.of(args[0])).stream().map(p -> List.of(p.toAbsolutePath())).toList());
     }
 
+
+    @Consulta(nome="impressao-backup", descricao="Mostra o SHA-256 de um arquivo para comparar cópias", campos={"Caminho do arquivo"})
+    public Tabela impressao_backup(String[] args) throws java.io.IOException {
+        return Tabela.valor("SHA-256",br.com.estoque.manutencao.Backups.impressao(java.nio.file.Path.of(args[0])));
+    }
+
 }
