@@ -173,4 +173,10 @@ public final class OperacoesEstoque extends BaseConsultas {
         br.com.estoque.manutencao.Backups.restaurar(java.nio.file.Path.of(args[0]),estoque);return Tabela.valor("Restauração","Concluída");
     }
 
+
+    @Consulta(nome="listar-backups", descricao="Lista os arquivos ZIP de uma pasta de cópias", campos={"Diretório de backups"})
+    public Tabela listar_backups(String[] args) throws java.io.IOException {
+        return Tabela.criar(new String[]{"Arquivo"},br.com.estoque.manutencao.Backups.listar(java.nio.file.Path.of(args[0])).stream().map(p -> List.of(p.toAbsolutePath())).toList());
+    }
+
 }
