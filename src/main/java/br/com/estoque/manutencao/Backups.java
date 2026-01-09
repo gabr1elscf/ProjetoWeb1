@@ -48,4 +48,10 @@ public final class Backups {
         try(var arquivos=Files.list(diretorio)){return arquivos.filter(Files::isRegularFile).filter(p -> p.getFileName().toString().toLowerCase(Locale.ROOT).endsWith(".zip")).sorted().toList();}
     }
 
+
+    public static String impressao(Path arquivo) throws IOException {
+        try{var digest=MessageDigest.getInstance("SHA-256");try(var in=Files.newInputStream(arquivo)){byte[] buffer=new byte[8192];int n;while((n=in.read(buffer))!=-1)digest.update(buffer,0,n);}return HexFormat.of().formatHex(digest.digest());}
+        catch(NoSuchAlgorithmException e){throw new IllegalStateException(e);}
+    }
+
 }
