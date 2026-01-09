@@ -68,4 +68,9 @@ public final class TesteManutencao {
         try(var t=new TesteBase()){br.com.estoque.manutencao.Backups.criar(t.pasta.resolve("b.zip"),t.estoque);br.com.estoque.manutencao.Backups.criar(t.pasta.resolve("a.zip"),t.estoque);Files.writeString(t.pasta.resolve("nota.txt"),"Nota");Files.createDirectory(t.pasta.resolve("pasta.zip"));var lista=br.com.estoque.manutencao.Backups.listar(t.pasta);verificar(lista.size()==2 && lista.get(0).getFileName().toString().equals("a.zip"),"Listagem ordena arquivos e ignora diretórios e outras extensões");}
     }
 
+
+    private static void casoImpressaoArquivo() throws Exception {
+        try(var t=new TesteBase()){Path arquivo=t.pasta.resolve("hash.txt");Files.writeString(arquivo,"abc");verificar(br.com.estoque.manutencao.Backups.impressao(arquivo).equals("ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad"),"Impressão corresponde ao vetor conhecido de SHA-256");}
+    }
+
 }
