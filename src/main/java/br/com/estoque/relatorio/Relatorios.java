@@ -53,4 +53,9 @@ public final class Relatorios {
         }
         gravar(destino, csv);
     }
+
+    public static void categorias(Path destino,List<Categoria> categorias) throws IOException {
+        var csv=new StringBuilder("\uFEFF");linha(csv,"Código","Categoria");for(var c:categorias)linha(csv,c.id(),c.nome());gravar(destino,csv);
+    }
+
 }
