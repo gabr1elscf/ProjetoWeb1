@@ -89,6 +89,21 @@ public final class TesteEstoque {
       verificar(s.categorias().isEmpty(), "Excluir categoria sem vínculo");
       rejeitar(UnsupportedOperationException.class, () -> s.historico().clear());
     }
+    verificar(
+        Produto.validarPreco(new BigDecimal("99999999999999.99"))
+            .equals(new BigDecimal("99999999999999.99")),
+        "Preço máximo inclui o último centavo permitido");
+    verificar(
+        Produto.validarPreco(new BigDecimal("1.000000000000000000000"))
+            .equals(new BigDecimal("1.00")),
+        "Zeros redundantes não alteram o preço");
+    rejeitar(IllegalArgumentException.class, () -> Produto.validarPreco(new BigDecimal("1E+14")));
+    rejeitar(
+        IllegalArgumentException.class,
+        () -> Produto.validarPreco(new BigDecimal("1E+1000000000")));
+    rejeitar(
+        IllegalArgumentException.class,
+        () -> Produto.validarPreco(new BigDecimal("1E-1000000000")));
     System.out.println("OK: cadastros, consultas, validações, saldos e histórico.");
   }
 }
