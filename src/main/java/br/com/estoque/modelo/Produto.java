@@ -27,14 +27,16 @@ public record Produto(
   }
 
   public static BigDecimal validarPreco(BigDecimal preco) {
-    if (preco == null || preco.signum() < 0 || preco.precision() > 16) {
+    if (preco == null || preco.signum() < 0) {
       throw new IllegalArgumentException("Preço inválido ou muito alto.");
     }
-    try {
-      preco = preco.setScale(2, RoundingMode.UNNECESSARY);
-    } catch (ArithmeticException e) {
+    preco = preco.stripTrailingZeros();
+    if (preco.scale() > 2) {
       throw new IllegalArgumentException("O preço deve ter até duas casas decimais.");
     }
-    return preco;
+    if ((long) preco.precision() - preco.scale() > 14) {
+      throw new IllegalArgumentException("Preço máximo permitido: 99999999999999,99.");
+    }
+    return preco.setScale(2, RoundingMode.UNNECESSARY);
   }
 }
