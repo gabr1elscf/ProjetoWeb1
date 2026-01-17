@@ -275,4 +275,10 @@ public record Tabela(List<String> colunas, List<List<String>> linhas) {
         var todas=new ArrayList<List<String>>();todas.add(colunas);todas.addAll(linhas);var texto=new StringBuilder();for(var l:todas){for(int i=0;i<l.size();i++){if(i>0)texto.append(" | ");texto.append(l.get(i)).append(" ".repeat(larguras[i]-l.get(i).length()));}texto.append(System.lineSeparator());}return texto.toString();
     }
 
+
+    public void salvar(java.nio.file.Path destino,String formato) throws java.io.IOException {
+        String conteudo=switch(formato.toLowerCase(Locale.ROOT)){case "csv" -> csv();case "json" -> json();case "md","markdown" -> markdown();case "html" -> html();case "tsv" -> tsv();case "txt" -> alinhado();default -> throw new IllegalArgumentException("Formato de relatório desconhecido.");};
+        java.nio.file.Files.createDirectories(destino.toAbsolutePath().getParent());java.nio.file.Files.writeString(destino,conteudo,java.nio.charset.StandardCharsets.UTF_8,java.nio.file.StandardOpenOption.CREATE_NEW);
+    }
+
 }
