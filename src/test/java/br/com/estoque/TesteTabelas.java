@@ -54,6 +54,7 @@ public final class TesteTabelas {
         { var t = exemplo(); verificar(t.acumulado("Valor").linhas().get(3).get(2).equals("19.50"),"Acumulado inclui valores negativos na ordem atual"); }
         { var t = exemplo(); verificar(t.combinar("Código","Cor",":").linhas().get(1).get(0).equals("A:vermelho"),"Combinação mantém a segunda coluna disponível"); }
         { var t = exemplo(); verificar(t.alinhado().contains("Código | Cor"),"Largura considera o cabeçalho além dos dados"); }
+        try(var b=new TesteBase()) {var tabela=exemplo();var arquivo=b.pasta.resolve("relatorio.json");tabela.salvar(arquivo,"json");verificar(java.nio.file.Files.readString(arquivo).equals(tabela.json()),"Arquivo contém a visualização atual");rejeitar(java.nio.file.FileAlreadyExistsException.class,()->tabela.salvar(arquivo,"csv"));rejeitar(IllegalArgumentException.class,()->tabela.salvar(b.pasta.resolve("invalido"),"desconhecido"));}
         System.out.println("OK: transformações de relatórios.");
     }
 }
