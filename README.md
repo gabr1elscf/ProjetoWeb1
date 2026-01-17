@@ -34,6 +34,9 @@ depois de revisar os arquivos: `powershell -ExecutionPolicy Bypass -File ./run.p
 - Resumo de categorias, produtos, unidades, valor atual em estoque e movimentações.
 - Relatórios CSV de produtos e movimentações, usando os mesmos filtros das consultas.
 - Gravação automática após cada alteração confirmada.
+- Consultas avançadas, indicadores de reposição e análise do capital em estoque.
+- Filtros, ordenação, paginação e transformação de relatórios sem alterar os cadastros.
+- Gravação de visualizações em CSV, JSON, Markdown, HTML, TSV e texto alinhado.
 
 ## Primeiro uso
 
@@ -115,3 +118,25 @@ package.ps1           Testes e geração do JAR
 ```
 
 Repositório: <https://github.com/gabr1elscf/ProjetoWeb1>
+
+## Consultas avançadas e ferramentas de relatório
+
+Na opção **16**, o sistema lista os nomes das consultas disponíveis. Digite um nome,
+como `produtos-reposicao`, `categorias-resumo`, `movimentos-por-dia` ou `taxa-ruptura`,
+e preencha os parâmetros solicitados. Os resultados incluem análise de rupturas,
+necessidade de reposição, preços, saldos, movimentações e participação no capital.
+As consultas consideram a base local inteira, salvo quando possuem parâmetros de filtro.
+
+Depois de consultar, digite `ajuda` para listar as ferramentas. Por exemplo:
+
+- `pagina`: informe número da página e tamanho.
+- `ordenar-numero`: informe o nome exato de uma coluna numérica.
+- `selecionar`: informe os nomes das colunas separados por vírgula.
+- `somar-por`: escolha a coluna de grupo e a coluna numérica a totalizar.
+- `salvar`: informe `csv`, `json`, `md`, `html`, `tsv` ou `txt`, e o caminho de um arquivo novo.
+
+As ferramentas podem ser aplicadas em sequência e afetam somente a visualização atual.
+Células numéricas devem conter números, com ponto ou vírgula decimal. Colunas de texto
+podem ser filtradas com `igual`, `contem` e `expressao`. CSV inclui proteção contra fórmulas.
+JSON preserva os valores como texto; formatos HTML e Markdown escapam os caracteres de marcação.
+Digite uma linha vazia para voltar ao menu principal.
