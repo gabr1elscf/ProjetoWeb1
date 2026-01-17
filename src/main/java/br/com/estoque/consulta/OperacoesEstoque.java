@@ -191,4 +191,10 @@ public final class OperacoesEstoque extends BaseConsultas {
         br.com.estoque.relatorio.Relatorios.categorias(java.nio.file.Path.of(args[0]),estoque.categorias());return Tabela.valor("Relatório salvo",args[0]);
     }
 
+
+    @Consulta(nome="exportar-relatorios", descricao="Gera os relatórios completos em um novo diretório", campos={"Caminho de uma pasta nova"})
+    public Tabela exportar_relatorios(String[] args) throws java.io.IOException {
+        br.com.estoque.manutencao.Backups.exportarRelatorios(java.nio.file.Path.of(args[0]),estoque);return Tabela.valor("Relatórios salvos",args[0]);
+    }
+
 }
