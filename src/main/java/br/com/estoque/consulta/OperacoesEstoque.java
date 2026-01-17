@@ -185,4 +185,10 @@ public final class OperacoesEstoque extends BaseConsultas {
         return Tabela.valor("SHA-256",br.com.estoque.manutencao.Backups.impressao(java.nio.file.Path.of(args[0])));
     }
 
+
+    @Consulta(nome="relatorio-categorias", descricao="Exporta as categorias para um arquivo CSV", campos={"Caminho do relatório CSV"})
+    public Tabela relatorio_categorias(String[] args) throws java.io.IOException {
+        br.com.estoque.relatorio.Relatorios.categorias(java.nio.file.Path.of(args[0]),estoque.categorias());return Tabela.valor("Relatório salvo",args[0]);
+    }
+
 }
