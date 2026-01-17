@@ -186,4 +186,9 @@ public final class TesteOperacoes {
         try(var t=new TesteBase()){var s=t.estoque;s.salvarCategoria(null,"Geral");var a=s.salvarProduto(null,"A",1,BigDecimal.ONE,0);var b=s.salvarProduto(null,"B",1,BigDecimal.ONE,0);s.movimentar(a.id(),Tipo.ENTRADA,3,"Compra");rejeitar(IllegalArgumentException.class,()->s.transferirSaldo(a.id(),b.id(),1," "));verificar(s.produto(a.id()).quantidade()==3 && s.produto(b.id()).quantidade()==0,"Motivo vazio não deixa uma transferência parcial");}
     }
 
+
+    private static void casoContagemSemMotivo() throws Exception {
+        try(var t=new TesteBase()){var s=t.estoque;s.salvarCategoria(null,"Geral");var p=s.salvarProduto(null,"A",1,BigDecimal.ONE,0);rejeitar(IllegalArgumentException.class,()->s.conferirContagem(p.id(),5," "));verificar(s.produto(p.id()).quantidade()==0 && s.historico().isEmpty(),"Contagem inválida não cria movimentação");}
+    }
+
 }
