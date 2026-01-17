@@ -78,4 +78,9 @@ public final class TesteManutencao {
         try(var t=new TesteBase()){t.estoque.salvarCategoria(null,"Geral; especiais");Path csv=t.pasta.resolve("categorias.csv");br.com.estoque.relatorio.Relatorios.categorias(csv,t.estoque.categorias());String texto=Files.readString(csv);verificar(texto.contains("\"Geral; especiais\""),"Nome com separador é escapado no CSV de categorias");}
     }
 
+
+    private static void casoExportacaoCompleta() throws Exception {
+        try(var t=new TesteBase()){Path pasta=t.pasta.resolve("relatorios");br.com.estoque.manutencao.Backups.exportarRelatorios(pasta,t.estoque);try(var arquivos=Files.list(pasta)){verificar(arquivos.count()==3,"Exportação contém categorias produtos e movimentos");}rejeitar(FileAlreadyExistsException.class,()->br.com.estoque.manutencao.Backups.exportarRelatorios(pasta,t.estoque));}
+    }
+
 }
