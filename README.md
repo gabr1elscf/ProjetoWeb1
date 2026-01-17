@@ -55,6 +55,7 @@ quando estiver sem saldo; suas movimentações permanecem no histórico, com o n
 Os códigos excluídos não são reutilizados.
 
 Preços aceitam ponto ou vírgula decimal, sem separador de milhar, com até duas casas decimais.
+O maior preço permitido é `99999999999999,99`; zeros decimais redundantes são aceitos.
 Quantidades são inteiras e positivas nas movimentações; o estoque mínimo pode ser zero.
 Nomes e motivos têm entre 1 e 120 caracteres. Datas usam `AAAA-MM-DD`; filtros vazios
 consideram todos os registros. Ao editar, informe novamente os campos solicitados.
