@@ -18,11 +18,12 @@ public final class FerramentasTabela {
         if (!operacoes.containsKey(nome)) throw new IllegalArgumentException("Ferramenta desconhecida.");
         return operacoes.get(nome).getAnnotation(Consulta.class);
     }
-    public Object executar(String nome, String... args) {
+    public Object executar(String nome, String... args) throws java.io.IOException {
         if (descricao(nome).campos().length != args.length) throw new IllegalArgumentException("Argumentos incorretos.");
         try { return operacoes.get(nome).invoke(this,(Object)args); }
         catch (IllegalAccessException e) { throw new IllegalStateException(e); }
         catch (InvocationTargetException e) {
+            if (e.getCause() instanceof java.io.IOException causa) throw causa;
             if (e.getCause() instanceof RuntimeException causa) throw causa;
             throw new IllegalStateException(e.getCause());
         }
@@ -187,4 +188,9 @@ public final class FerramentasTabela {
     @Consulta(nome="alinhado", descricao="Alinha as colunas usando a largura dos dados e cabeçalhos")
     public Object alinhado(String[] args) { return tabela.alinhado(); }
 
+
+    @Consulta(nome="salvar",descricao="Salva a visualização atual em um novo arquivo",campos={"Formato: csv, json, md, html, tsv ou txt","Caminho do relatório"})
+    public Object salvar(String[] args) throws java.io.IOException {
+        tabela.salvar(java.nio.file.Path.of(args[1]),args[0]);return "Relatório salvo em "+java.nio.file.Path.of(args[1]).toAbsolutePath();
+    }
 }

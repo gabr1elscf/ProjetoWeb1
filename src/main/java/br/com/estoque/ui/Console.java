@@ -104,7 +104,7 @@ public final class Console {
 
     private void sucesso() { saida.println("Operação realizada e salva."); }
 
-    private void consultaAvancada() {
+    private void consultaAvancada() throws IOException {
         var consultas = new Consultas(estoque);
         consultas.catalogo().forEach(c -> saida.println(c.nome() + " | " + c.descricao()));
         String nome = ler("Nome da consulta (vazio para voltar)");
