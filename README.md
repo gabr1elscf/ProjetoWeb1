@@ -189,3 +189,28 @@ com novos códigos e saldo zero. Para movimentações, os produtos já devem exi
 permitindo uma entrada seguida de saída do mesmo produto. Todo o arquivo é validado antes
 da confirmação. Produtos repetidos são rejeitados nos arquivos de preços e mínimos.
 Os formatos de exportação de relatório e de importação têm finalidades e cabeçalhos diferentes.
+
+## Auditoria, cópias e recuperação
+
+Os comandos a seguir estão na opção **17**:
+
+| Comando | Uso |
+| --- | --- |
+| `auditar-estoque` | Concilia cada saldo com o histórico e verifica a ordem das movimentações. |
+| `criar-backup` | Salva os dados completos e seu SHA-256 em um ZIP novo. |
+| `verificar-backup` | Verifica conteúdo, tamanho, checksum e consistência, sem modificar a base. |
+| `listar-backups` | Lista os arquivos ZIP de um diretório; use a verificação para validar cada cópia. |
+| `impressao-backup` | Mostra o SHA-256 de um arquivo para comparar cópias transferidas. |
+| `restaurar-backup` | Substitui a base atual pelos dados de uma cópia validada. |
+| `relatorio-categorias` | Exporta o cadastro de categorias para CSV. |
+| `exportar-relatorios` | Gera categorias, produtos e movimentações em uma pasta nova. |
+
+Antes de restaurar uma cópia anterior, crie um backup da base atual. A restauração requer
+confirmação `SIM` e substitui também os contadores de códigos. Os ZIPs não são extraídos
+no diretório de trabalho: somente os dois arquivos esperados são aceitos, com tamanho limitado.
+Backups não são criptografados; armazene-os em um local apropriado aos seus dados.
+Relatórios CSV são arquivos para consulta; a restauração completa utiliza o backup ZIP.
+
+Os módulos `consulta/`, `importacao/`, `auditoria/` e `manutencao/` complementam a organização
+original de modelos, persistência, serviços e terminal. A suíte de testes é descoberta
+automaticamente e cobre também os novos comandos, importações, transformações e recuperação.
