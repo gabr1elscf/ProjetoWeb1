@@ -54,4 +54,12 @@ public final class Backups {
         catch(NoSuchAlgorithmException e){throw new IllegalStateException(e);}
     }
 
+
+    public static void exportarRelatorios(Path pasta,EstoqueService estoque) throws IOException {
+        Files.createDirectories(pasta.toAbsolutePath().getParent());Files.createDirectory(pasta);
+        br.com.estoque.relatorio.Relatorios.categorias(pasta.resolve("categorias.csv"),estoque.categorias());
+        br.com.estoque.relatorio.Relatorios.produtos(pasta.resolve("produtos.csv"),estoque,estoque.produtos());
+        br.com.estoque.relatorio.Relatorios.movimentos(pasta.resolve("movimentacoes.csv"),estoque.historico(),java.time.ZoneId.of("America/Sao_Paulo"));
+    }
+
 }
