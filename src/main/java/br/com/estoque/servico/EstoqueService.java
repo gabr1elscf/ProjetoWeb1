@@ -185,6 +185,7 @@ public final class EstoqueService {
 
     public List<Movimentacao> transferirSaldo(long origem, long destino, int quantidade, String motivo) throws IOException {
         if(origem==destino || quantidade<=0)throw new IllegalArgumentException("Informe produtos diferentes e quantidade positiva.");
+        Categoria.validarNome(motivo);
         var de=produto(origem);var para=produto(destino);if(de.quantidade()<quantidade)throw new IllegalArgumentException("Saldo insuficiente na origem.");
         int saldo;try{saldo=Math.addExact(para.quantidade(),quantidade);}catch(ArithmeticException e){throw new IllegalArgumentException("Saldo de destino excede o limite.");}
         long proximo=Math.addExact(estado.proximoMovimento(),2);
