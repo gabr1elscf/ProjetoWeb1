@@ -197,6 +197,7 @@ public final class EstoqueService {
 
 
     public Movimentacao conferirContagem(long id, int contado, String motivo) throws IOException {
+        Categoria.validarNome(motivo);
         if(contado<0)throw new IllegalArgumentException("Contagem não pode ser negativa.");int diferenca=contado-produto(id).quantidade();
         if(diferenca==0)throw new IllegalArgumentException("Contagem confere com o saldo; nenhum ajuste necessário.");
         return movimentar(id,diferenca>0?Movimentacao.Tipo.ENTRADA:Movimentacao.Tipo.SAIDA,Math.abs(diferenca),"Contagem: "+motivo);
