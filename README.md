@@ -140,3 +140,23 @@ Células numéricas devem conter números, com ponto ou vírgula decimal. Coluna
 podem ser filtradas com `igual`, `contem` e `expressao`. CSV inclui proteção contra fórmulas.
 JSON preserva os valores como texto; formatos HTML e Markdown escapam os caracteres de marcação.
 Digite uma linha vazia para voltar ao menu principal.
+
+## Operações de estoque
+
+A opção **17** lista os comandos operacionais. Informe o nome do comando, preencha os
+campos e digite `SIM` para confirmar. Digitar outra resposta cancela a operação.
+
+- `alterar-preco`, `alterar-minimo`, `renomear-produto` e `trocar-categoria` atualizam um campo do cadastro.
+- `duplicar-produto` reaproveita o cadastro, com novo código e saldo zero.
+- `reajustar-categoria` aplica um percentual ao preço; percentuais negativos concedem desconto.
+- `minimo-categoria` define a política de mínimo dos produtos de uma categoria.
+- `transferir-saldo` reclassifica unidades entre dois cadastros; ambas as movimentações são gravadas juntas.
+- `conferir-contagem` ajusta a quantidade registrada à contagem física, movimentando somente a diferença.
+- `zerar-produto` registra a baixa completa, com motivo obrigatório.
+- `estornar` cria a movimentação inversa e preserva a original. O estorno exige saldo suficiente quando produzir uma saída.
+- `unir-categorias` reclassifica os produtos e remove a categoria de origem.
+- `entrada-lote` e `saida-lote` aceitam `1:5;2:3`, no formato produto:quantidade, mais um motivo comum.
+- `precos-lote` aceita `1:12,50;2:3,99`, no formato produto:preço.
+
+Os lotes são confirmados integralmente. Um produto ausente, preço inválido ou saldo
+insuficiente cancela o lote inteiro. Reajustes usam arredondamento para centavos.
