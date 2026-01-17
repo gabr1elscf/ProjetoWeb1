@@ -160,3 +160,32 @@ campos e digite `SIM` para confirmar. Digitar outra resposta cancela a operaçã
 
 Os lotes são confirmados integralmente. Um produto ausente, preço inválido ou saldo
 insuficiente cancela o lote inteiro. Reajustes usam arredondamento para centavos.
+
+## Importação CSV
+
+Na opção **17**, use `modelo-csv` para gerar um arquivo de cabeçalho e preenchê-lo.
+Arquivos devem usar UTF-8, separador `;` e ter até **2 MiB**. Campos com separadores ou
+aspas devem estar entre aspas duplas; uma aspa interna é representada por duas aspas.
+Linhas vazias são ignoradas. Os cabeçalhos aceitam maiúsculas e espaços nas extremidades.
+
+| Tipo de modelo | Cabeçalho | Comando de importação |
+| --- | --- | --- |
+| `produtos` | `nome;categoria;preco;minimo` | `importar-produtos-csv` |
+| `movimentos` | `produto;tipo;quantidade;motivo` | `importar-movimentos-csv` |
+| `precos` | `produto;preco` | `importar-precos-csv` |
+| `minimos` | `produto;minimo` | `importar-minimos-csv` |
+
+Exemplo de produtos, usando códigos de categorias já cadastradas:
+
+```csv
+nome;categoria;preco;minimo
+Caderno;1;12,50;2
+Caneta;1;2,00;5
+```
+
+`previa-produtos-csv` valida e exibe os cadastros sem salvar. A importação cria produtos
+com novos códigos e saldo zero. Para movimentações, os produtos já devem existir; use
+`ENTRADA` ou `SAIDA` no campo `tipo`. As linhas são processadas na ordem do arquivo,
+permitindo uma entrada seguida de saída do mesmo produto. Todo o arquivo é validado antes
+da confirmação. Produtos repetidos são rejeitados nos arquivos de preços e mínimos.
+Os formatos de exportação de relatório e de importação têm finalidades e cabeçalhos diferentes.
