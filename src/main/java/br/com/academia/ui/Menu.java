@@ -20,6 +20,7 @@ public final class Menu {
         this.saida = saida;
         registrar(1, "Alunos", this::menuAlunos);
         registrar(2, "Instrutores", this::menuInstrutores);
+        registrar(3, "Planos", this::menuPlanos);
         // MENUS
     }
 
@@ -91,6 +92,16 @@ public final class Menu {
                         entrada.obrigatorio("Nova especialidade")); saida.println("Instrutor atualizado."); },
             () -> { int id = entrada.inteiro("Código do instrutor"); saida.println(academia.instrutor(id));
                     if (entrada.confirmar("Excluir este instrutor?")) { academia.excluirInstrutor(id); saida.println("Instrutor excluído."); } });
+    }
+
+
+
+    private void menuPlanos() {
+        submenu("Planos", new String[]{"Cadastrar", "Listar", "Consultar por código"},
+            () -> saida.println("Plano cadastrado: " + academia.cadastrarPlano(entrada.obrigatorio("Nome do plano"),
+                    entrada.dinheiro("Valor total do plano em reais"), entrada.inteiro("Duração em meses (1 a 120)"))),
+            () -> listar(academia.planos()),
+            () -> saida.println(academia.plano(entrada.inteiro("Código do plano"))));
     }
 
 }
