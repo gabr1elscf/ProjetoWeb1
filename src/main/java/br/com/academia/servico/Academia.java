@@ -56,4 +56,21 @@ public final class Academia implements Serializable {
     public Plano plano(int id) { return buscar(planos, id, "Plano"); }
     public List<Plano> planos() { return List.copyOf(planos.values()); }
 
+
+
+    private final Map<Integer, Modalidade> modalidades = new LinkedHashMap<>();
+    private int proximaModalidade = 1;
+
+    public Modalidade cadastrarModalidade(String nome) {
+        String normalizado = Validacao.texto(nome, "Nome da modalidade");
+        if (modalidades.values().stream().anyMatch(m -> m.getNome().equalsIgnoreCase(normalizado))) {
+            throw new IllegalArgumentException("Essa modalidade já foi cadastrada.");
+        }
+        Modalidade modalidade = new Modalidade(proximaModalidade, normalizado);
+        modalidades.put(proximaModalidade++, modalidade);
+        return modalidade;
+    }
+    public Modalidade modalidade(int id) { return buscar(modalidades, id, "Modalidade"); }
+    public List<Modalidade> modalidades() { return List.copyOf(modalidades.values()); }
+
 }
