@@ -26,4 +26,21 @@ public final class Academia implements Serializable {
     public List<Aluno> alunos() { return List.copyOf(alunos.values()); }
     public void editarAluno(int id, String nome, String telefone) { aluno(id).editar(nome, telefone); }
     public void excluirAluno(int id) { aluno(id); alunos.remove(id); }
+
+
+    private final Map<Integer, Instrutor> instrutores = new LinkedHashMap<>();
+    private int proximoInstrutor = 1;
+
+    public Instrutor cadastrarInstrutor(String nome, String telefone, String especialidade) {
+        Instrutor instrutor = new Instrutor(proximoInstrutor, nome, telefone, especialidade);
+        instrutores.put(proximoInstrutor++, instrutor);
+        return instrutor;
+    }
+    public Instrutor instrutor(int id) { return buscar(instrutores, id, "Instrutor"); }
+    public List<Instrutor> instrutores() { return List.copyOf(instrutores.values()); }
+    public void editarInstrutor(int id, String nome, String telefone, String especialidade) {
+        instrutor(id).editar(nome, telefone, especialidade);
+    }
+    public void excluirInstrutor(int id) { instrutor(id); instrutores.remove(id); }
+
 }
