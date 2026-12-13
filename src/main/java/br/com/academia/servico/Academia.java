@@ -43,4 +43,17 @@ public final class Academia implements Serializable {
     }
     public void excluirInstrutor(int id) { instrutor(id); instrutores.remove(id); }
 
+
+
+    private final Map<Integer, Plano> planos = new LinkedHashMap<>();
+    private int proximoPlano = 1;
+
+    public Plano cadastrarPlano(String nome, BigDecimal valor, int meses) {
+        Plano plano = new Plano(proximoPlano, nome, valor, meses);
+        planos.put(proximoPlano++, plano);
+        return plano;
+    }
+    public Plano plano(int id) { return buscar(planos, id, "Plano"); }
+    public List<Plano> planos() { return List.copyOf(planos.values()); }
+
 }
