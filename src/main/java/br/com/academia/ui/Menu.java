@@ -18,6 +18,7 @@ public final class Menu {
         this.academia = academia;
         this.entrada = entrada;
         this.saida = saida;
+        registrar(1, "Alunos", this::menuAlunos);
         // MENUS
     }
 
@@ -59,4 +60,21 @@ public final class Menu {
         if (registros.isEmpty()) saida.println("Nenhum registro encontrado.");
         else registros.forEach(saida::println);
     }
+
+
+    private void menuAlunos() {
+        submenu("Alunos", new String[]{"Cadastrar", "Listar", "Consultar por código", "Editar", "Excluir"},
+            () -> { Aluno a = academia.cadastrarAluno(entrada.obrigatorio("Nome"), entrada.obrigatorio("Telefone"));
+                    saida.println("Aluno cadastrado: " + a); },
+            () -> listar(academia.alunos()),
+            () -> saida.println(academia.aluno(entrada.inteiro("Código do aluno"))),
+            () -> { int id = entrada.inteiro("Código do aluno");
+                    saida.println(academia.aluno(id));
+                    academia.editarAluno(id, entrada.obrigatorio("Novo nome"), entrada.obrigatorio("Novo telefone"));
+                    saida.println("Aluno atualizado."); },
+            () -> { int id = entrada.inteiro("Código do aluno");
+                    saida.println(academia.aluno(id));
+                    if (entrada.confirmar("Excluir este aluno?")) { academia.excluirAluno(id); saida.println("Aluno excluído."); } });
+    }
+
 }
