@@ -21,6 +21,7 @@ public final class Menu {
         registrar(1, "Alunos", this::menuAlunos);
         registrar(2, "Instrutores", this::menuInstrutores);
         registrar(3, "Planos", this::menuPlanos);
+        registrar(4, "Modalidades", this::menuModalidades);
         // MENUS
     }
 
@@ -102,6 +103,15 @@ public final class Menu {
                     entrada.dinheiro("Valor total do plano em reais"), entrada.inteiro("Duração em meses (1 a 120)"))),
             () -> listar(academia.planos()),
             () -> saida.println(academia.plano(entrada.inteiro("Código do plano"))));
+    }
+
+
+
+    private void menuModalidades() {
+        submenu("Modalidades", new String[]{"Cadastrar", "Listar"},
+            () -> saida.println("Modalidade cadastrada: " + academia.cadastrarModalidade(
+                    entrada.obrigatorio("Nome (ex.: Musculação, Funcional, Spinning)"))),
+            () -> listar(academia.modalidades()));
     }
 
 }
