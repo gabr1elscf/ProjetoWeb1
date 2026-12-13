@@ -73,4 +73,17 @@ public final class Academia implements Serializable {
     public Modalidade modalidade(int id) { return buscar(modalidades, id, "Modalidade"); }
     public List<Modalidade> modalidades() { return List.copyOf(modalidades.values()); }
 
+
+
+    private final Map<Integer, Turma> turmas = new LinkedHashMap<>();
+    private int proximaTurma = 1;
+
+    public Turma cadastrarTurma(String nome, int modalidadeId, int instrutorId, String horario, int capacidade) {
+        Turma turma = new Turma(proximaTurma, nome, modalidade(modalidadeId), instrutor(instrutorId), horario, capacidade);
+        turmas.put(proximaTurma++, turma);
+        return turma;
+    }
+    public Turma turma(int id) { return buscar(turmas, id, "Turma"); }
+    public List<Turma> turmas() { return List.copyOf(turmas.values()); }
+
 }
