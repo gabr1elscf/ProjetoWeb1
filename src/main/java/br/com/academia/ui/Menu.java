@@ -22,6 +22,7 @@ public final class Menu {
         registrar(2, "Instrutores", this::menuInstrutores);
         registrar(3, "Planos", this::menuPlanos);
         registrar(4, "Modalidades", this::menuModalidades);
+        registrar(5, "Turmas", this::menuTurmas);
         // MENUS
     }
 
@@ -112,6 +113,28 @@ public final class Menu {
             () -> saida.println("Modalidade cadastrada: " + academia.cadastrarModalidade(
                     entrada.obrigatorio("Nome (ex.: Musculação, Funcional, Spinning)"))),
             () -> listar(academia.modalidades()));
+    }
+
+
+
+    private void menuTurmas() {
+        submenu("Turmas", new String[]{"Cadastrar", "Listar com vagas hoje", "Consultar por código"},
+            () -> {
+                if (academia.modalidades().isEmpty() || academia.instrutores().isEmpty()) {
+                    saida.println("Cadastre ao menos uma modalidade e um instrutor antes da turma."); return;
+                }
+                String nome = entrada.obrigatorio("Nome da turma");
+                listar(academia.modalidades()); int modalidade = entrada.inteiro("Código da modalidade");
+                listar(academia.instrutores()); int instrutor = entrada.inteiro("Código do instrutor");
+                Turma turma = academia.cadastrarTurma(nome, modalidade, instrutor,
+                        entrada.obrigatorio("Dias e horário (ex.: seg/qua 18h)"), entrada.inteiro("Capacidade"));
+                saida.println("Turma cadastrada: " + turma);
+            },
+            () -> {
+                if (academia.turmas().isEmpty()) saida.println("Nenhuma turma cadastrada.");
+                for (Turma t : academia.turmas()) saida.println(t + " | Vagas hoje: " + academia.vagas(t.getId(), LocalDate.now()));
+            },
+            () -> saida.println(academia.turma(entrada.inteiro("Código da turma"))));
     }
 
 }
