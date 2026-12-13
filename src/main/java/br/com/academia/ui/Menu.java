@@ -19,6 +19,7 @@ public final class Menu {
         this.entrada = entrada;
         this.saida = saida;
         registrar(1, "Alunos", this::menuAlunos);
+        registrar(2, "Instrutores", this::menuInstrutores);
         // MENUS
     }
 
@@ -75,6 +76,21 @@ public final class Menu {
             () -> { int id = entrada.inteiro("Código do aluno");
                     saida.println(academia.aluno(id));
                     if (entrada.confirmar("Excluir este aluno?")) { academia.excluirAluno(id); saida.println("Aluno excluído."); } });
+    }
+
+
+
+    private void menuInstrutores() {
+        submenu("Instrutores", new String[]{"Cadastrar", "Listar", "Consultar por código", "Editar", "Excluir"},
+            () -> { Instrutor i = academia.cadastrarInstrutor(entrada.obrigatorio("Nome"), entrada.obrigatorio("Telefone"),
+                    entrada.obrigatorio("Especialidade")); saida.println("Instrutor cadastrado: " + i); },
+            () -> listar(academia.instrutores()),
+            () -> saida.println(academia.instrutor(entrada.inteiro("Código do instrutor"))),
+            () -> { int id = entrada.inteiro("Código do instrutor"); saida.println(academia.instrutor(id));
+                    academia.editarInstrutor(id, entrada.obrigatorio("Novo nome"), entrada.obrigatorio("Novo telefone"),
+                        entrada.obrigatorio("Nova especialidade")); saida.println("Instrutor atualizado."); },
+            () -> { int id = entrada.inteiro("Código do instrutor"); saida.println(academia.instrutor(id));
+                    if (entrada.confirmar("Excluir este instrutor?")) { academia.excluirInstrutor(id); saida.println("Instrutor excluído."); } });
     }
 
 }
