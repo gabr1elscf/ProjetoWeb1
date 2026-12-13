@@ -130,4 +130,27 @@ public final class Academia implements Serializable {
         m.cancelar();
     }
 
+
+
+    public int vagas(int turmaId, LocalDate data) {
+        Turma turma = turma(turmaId);
+        long ocupadas = matriculas.values().stream()
+                .filter(m -> m.getTurma().getId() == turmaId && m.ativaEm(data)).count();
+        return turma.getCapacidade() - (int) ocupadas;
+    }
+    public List<Matricula> matriculasDoAluno(int alunoId) {
+        aluno(alunoId);
+        return matriculas.values().stream().filter(m -> m.getAluno().getId() == alunoId).toList();
+    }
+    public List<Aluno> alunosDaTurma(int turmaId, LocalDate data) {
+        turma(turmaId);
+        return matriculas.values().stream()
+                .filter(m -> m.getTurma().getId() == turmaId && m.ativaEm(data))
+                .map(Matricula::getAluno).distinct().toList();
+    }
+    public long alunosMatriculados(LocalDate data) {
+        return matriculas.values().stream().filter(m -> m.ativaEm(data))
+                .map(m -> m.getAluno().getId()).distinct().count();
+    }
+
 }
