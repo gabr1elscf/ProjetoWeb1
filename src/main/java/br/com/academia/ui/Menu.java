@@ -24,6 +24,7 @@ public final class Menu {
         registrar(4, "Modalidades", this::menuModalidades);
         registrar(5, "Turmas", this::menuTurmas);
         registrar(6, "Matrículas", this::menuMatriculas);
+        registrar(7, "Consultas gerais", this::menuConsultas);
         // MENUS
     }
 
@@ -172,6 +173,26 @@ public final class Menu {
                 + " | Turma: " + m.getTurma().getNome() + " | " + m.getInicio().format(formato) + " a "
                 + m.getFim().format(formato) + " | Valor total: R$ " + m.getValorContratado().toPlainString().replace('.', ',')
                 + " | " + m.situacao(LocalDate.now()));
+    }
+
+
+
+    private void menuConsultas() {
+        submenu("Consultas", new String[]{"Resumo da academia", "Matrículas de um aluno", "Alunos de uma turma por data", "Vagas por data"},
+            () -> {
+                saida.println("Alunos cadastrados: " + academia.alunos().size());
+                saida.println("Instrutores: " + academia.instrutores().size());
+                saida.println("Planos: " + academia.planos().size());
+                saida.println("Modalidades: " + academia.modalidades().size());
+                saida.println("Turmas: " + academia.turmas().size());
+                saida.println("Matrículas no histórico: " + academia.matriculas().size());
+                saida.println("Alunos com matrícula ativa hoje: " + academia.alunosMatriculados(LocalDate.now()));
+            },
+            () -> { listar(academia.alunos()); imprimirMatriculas(academia.matriculasDoAluno(entrada.inteiro("Código do aluno"))); },
+            () -> { listar(academia.turmas()); int id = entrada.inteiro("Código da turma");
+                listar(academia.alunosDaTurma(id, entrada.data("Data da consulta"))); },
+            () -> { listar(academia.turmas()); int id = entrada.inteiro("Código da turma");
+                saida.println("Vagas disponíveis: " + academia.vagas(id, entrada.data("Data da consulta"))); });
     }
 
 }
