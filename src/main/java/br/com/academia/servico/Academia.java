@@ -86,4 +86,48 @@ public final class Academia implements Serializable {
     public Turma turma(int id) { return buscar(turmas, id, "Turma"); }
     public List<Turma> turmas() { return List.copyOf(turmas.values()); }
 
+
+
+    private final Map<Integer, Matricula> matriculas = new LinkedHashMap<>();
+    private int proximaMatricula = 1;
+
+    public Matricula matricular(int alunoId, int planoId, int turmaId, LocalDate inicio) {
+        if (inicio == null || inicio.getYear() < 1900 || inicio.getYear() > 9990) {
+            throw new IllegalArgumentException("Informe uma data entre os anos 1900 e 9990.");
+        }
+        Matricula nova = new Matricula(proximaMatricula, aluno(alunoId), plano(planoId), turma(turmaId), inicio);
+        List<Matricula> existentes = matriculas.values().stream()
+                .filter(m -> !m.isCancelada() && m.getTurma().getId() == turmaId).toList();
+        for (Matricula m : existentes) {
+            if (m.getAluno().getId() == alunoId && sobrepoe(m, nova)) {
+                throw new IllegalArgumentException("O aluno já possui matrícula nessa turma nesse período.");
+            }
+        }
+        // A ocupação só aumenta no início de uma matrícula. Conferir essas datas
+        // garante capacidade inclusive em reservas futuras com vigências diferentes.
+        Set<LocalDate> datas = new HashSet<>();
+        datas.add(inicio);
+        existentes.stream().map(Matricula::getInicio)
+                .filter(d -> !d.isBefore(inicio) && !d.isAfter(nova.getFim())).forEach(datas::add);
+        for (LocalDate data : datas) {
+            long ocupacao = existentes.stream().filter(m -> m.ativaEm(data)).count();
+            if (ocupacao >= nova.getTurma().getCapacidade()) {
+                throw new IllegalArgumentException("Turma sem vagas no período solicitado.");
+            }
+        }
+        matriculas.put(proximaMatricula++, nova);
+        return nova;
+    }
+
+    private boolean sobrepoe(Matricula a, Matricula b) {
+        return !a.getFim().isBefore(b.getInicio()) && !b.getFim().isBefore(a.getInicio());
+    }
+    public Matricula matricula(int id) { return buscar(matriculas, id, "Matrícula"); }
+    public List<Matricula> matriculas() { return List.copyOf(matriculas.values()); }
+    public void cancelarMatricula(int id) {
+        Matricula m = matricula(id);
+        if (m.isCancelada()) throw new IllegalArgumentException("A matrícula já está cancelada.");
+        m.cancelar();
+    }
+
 }
