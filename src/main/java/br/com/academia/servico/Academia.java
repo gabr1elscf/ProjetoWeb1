@@ -25,7 +25,13 @@ public final class Academia implements Serializable {
     public Aluno aluno(int id) { return buscar(alunos, id, "Aluno"); }
     public List<Aluno> alunos() { return List.copyOf(alunos.values()); }
     public void editarAluno(int id, String nome, String telefone) { aluno(id).editar(nome, telefone); }
-    public void excluirAluno(int id) { aluno(id); alunos.remove(id); }
+    public void excluirAluno(int id) {
+        aluno(id);
+        if (matriculas.values().stream().anyMatch(m -> m.getAluno().getId() == id)) {
+            throw new IllegalArgumentException("Aluno possui histórico de matrículas e não pode ser excluído.");
+        }
+        alunos.remove(id);
+    }
 
 
     private final Map<Integer, Instrutor> instrutores = new LinkedHashMap<>();
@@ -41,7 +47,13 @@ public final class Academia implements Serializable {
     public void editarInstrutor(int id, String nome, String telefone, String especialidade) {
         instrutor(id).editar(nome, telefone, especialidade);
     }
-    public void excluirInstrutor(int id) { instrutor(id); instrutores.remove(id); }
+    public void excluirInstrutor(int id) {
+        instrutor(id);
+        if (turmas.values().stream().anyMatch(t -> t.getInstrutor().getId() == id)) {
+            throw new IllegalArgumentException("Instrutor é responsável por uma turma e não pode ser excluído.");
+        }
+        instrutores.remove(id);
+    }
 
 
 
