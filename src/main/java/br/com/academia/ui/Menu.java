@@ -23,6 +23,7 @@ public final class Menu {
         registrar(3, "Planos", this::menuPlanos);
         registrar(4, "Modalidades", this::menuModalidades);
         registrar(5, "Turmas", this::menuTurmas);
+        registrar(6, "Matrículas", this::menuMatriculas);
         // MENUS
     }
 
@@ -135,6 +136,42 @@ public final class Menu {
                 for (Turma t : academia.turmas()) saida.println(t + " | Vagas hoje: " + academia.vagas(t.getId(), LocalDate.now()));
             },
             () -> saida.println(academia.turma(entrada.inteiro("Código da turma"))));
+    }
+
+
+
+    private void menuMatriculas() {
+        submenu("Matrículas", new String[]{"Registrar", "Listar", "Consultar por código", "Cancelar"},
+            () -> {
+                if (academia.alunos().isEmpty() || academia.planos().isEmpty() || academia.turmas().isEmpty()) {
+                    saida.println("Cadastre aluno, plano e turma antes da matrícula."); return;
+                }
+                listar(academia.alunos()); int aluno = entrada.inteiro("Código do aluno");
+                listar(academia.planos()); int plano = entrada.inteiro("Código do plano");
+                listar(academia.turmas()); int turma = entrada.inteiro("Código da turma");
+                Matricula m = academia.matricular(aluno, plano, turma, entrada.data("Data de início"));
+                saida.println("Matrícula registrada."); imprimirMatricula(m);
+            },
+            () -> imprimirMatriculas(academia.matriculas()),
+            () -> imprimirMatricula(academia.matricula(entrada.inteiro("Código da matrícula"))),
+            () -> { int id = entrada.inteiro("Código da matrícula"); imprimirMatricula(academia.matricula(id));
+                if (entrada.confirmar("Cancelar esta matrícula e liberar a vaga?")) {
+                    academia.cancelarMatricula(id); saida.println("Matrícula cancelada.");
+                }
+            });
+    }
+
+    private void imprimirMatriculas(List<Matricula> matriculas) {
+        if (matriculas.isEmpty()) saida.println("Nenhuma matrícula encontrada.");
+        else matriculas.forEach(this::imprimirMatricula);
+    }
+
+    private void imprimirMatricula(Matricula m) {
+        DateTimeFormatter formato = DateTimeFormatter.ofPattern("dd/MM/uuuu");
+        saida.println(m.getId() + " - Aluno: " + m.getAluno().getNome() + " | Plano: " + m.getPlano().getNome()
+                + " | Turma: " + m.getTurma().getNome() + " | " + m.getInicio().format(formato) + " a "
+                + m.getFim().format(formato) + " | Valor total: R$ " + m.getValorContratado().toPlainString().replace('.', ',')
+                + " | " + m.situacao(LocalDate.now()));
     }
 
 }
